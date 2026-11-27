@@ -5,6 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+export * from './dialog';
 export * from './branch';
 export * from './form.utils';
 export * from './tabbedForm.styles';
