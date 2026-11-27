@@ -6,3 +6,6 @@
  */
 
 export * from './ModificationDialog';
+export * from './FreeEntryVoltageLevelCreationPane';
+export * from './FreeEntryVoltageLevelModificationPane';
+export * from './getEditableModificationDialogs';
