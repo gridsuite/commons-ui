@@ -11,7 +11,7 @@ import { FormSubSection } from './FormSubSection';
 import { ParameterLineDirectoryItemsInput } from '../../parameters';
 import { getProcessConfigTypeDefinition } from './process-config-type.definitions';
 import { ProcessConfigFormValues } from './process-config-form.types';
-import { FieldConstants } from '../../../utils';
+import { EquipmentType, FieldConstants } from '../../../utils';
 
 const commonDirectoryItemsInputProps = {
     allowMultiSelect: true,
@@ -37,6 +37,7 @@ export function PccMinGeneratorsSubSection() {
                     key={watchedGenerators.field}
                     label={watchedGenerators.label}
                     elementType={watchedGenerators.elementType}
+                    equipmentTypes={[EquipmentType.GENERATOR]}
                     name={watchedGenerators.field}
                     {...commonDirectoryItemsInputProps}
                 />
