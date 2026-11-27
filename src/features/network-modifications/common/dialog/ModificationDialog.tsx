@@ -11,7 +11,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { ObjectSchema } from 'yup';
 import { Breakpoint } from '@mui/material';
 import { CustomMuiDialog, CustomMuiDialogProps } from '../../../../components';
-import { useSnackMessage, useTabs } from '../../../../hooks';
+import { useSnackMessage, useTabs, UseTabsProps } from '../../../../hooks';
 import { fetchNetworkModification, updateModification } from '../../../../services';
 import { removeNullFields, snackWithFallback } from '../../../../utils';
 
@@ -30,16 +30,11 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     unscrollableFullHeight?: boolean;
     dialogWidth?: Breakpoint;
     getExtraFormProps?: (dto: ModificationData) => Record<string, unknown>;
-    tabsProps?: UseTabsProps;
+    tabsProps?: UseTabsProps<string | number>;
     subtitle?: ReactNode;
     onUpdated?: () => void;
     isReadOnly?: boolean;
 }
-
-export type UseTabsProps = {
-    defaultTab: any;
-    tabFields: Partial<Record<number, string[]>>;
-};
 
 interface WithId {
     uuid: UUID;
@@ -75,9 +70,9 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     const { errors } = formMethods.formState;
 
     const useTabsReturn = useTabs({
-        defaultTab: tabsProps?.defaultTab,
+        ...tabsProps,
+        defaultTab: tabsProps?.defaultTab ?? 0,
         errors,
-        tabFields: tabsProps?.tabFields,
     });
 
     useEffect(() => {

@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-export * from './ModificationDialog';
+export * from './FreeEntryLineCreationPane';
 export * from './FreeEntryVoltageLevelCreationPane';
-export * from './FreeEntryVoltageLevelModificationPane';
 export * from './getEditableModificationDialogs';
+export * from './ModificationDialog';
