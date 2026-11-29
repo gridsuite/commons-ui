@@ -70,7 +70,7 @@ export function hasElementPermission(elementUuid: UUID, permission: PermissionTy
         });
 }
 
-export function fetchElementsPermissions(elementUuids: UUID[]): Promise<Map<UUID, PermissionType>> {
+export function fetchElementsPermissions(elementUuids: UUID[]): Promise<Record<string, PermissionType>> {
     console.info("fetch elements' permission");
 
     let url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/elements/permissions`;
