@@ -55,7 +55,7 @@ export function VoltageLevelInvalidityForm({ voltageLevelToModify }: Readonly<Vo
         <Box sx={{ width: '100%' }}>
             <GridSection title="VoltageLevelInvaliditySection" />
             <Grid container spacing={2}>
-                <Grid size={4} sx={{marginLeft: '18px'}}>
+                <Grid size={4} sx={{ marginLeft: '18px' }}>
                     <CheckboxNullableInput
                         name={FieldConstants.INVALIDITY_ON}
                         label="VoltageLevelInvalidityOn"
