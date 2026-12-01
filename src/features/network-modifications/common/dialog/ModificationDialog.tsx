@@ -19,7 +19,7 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     open: CustomMuiDialogProps['open'];
     onClose: CustomMuiDialogProps['onClose'];
     titleId: CustomMuiDialogProps['titleId'];
-    modificationUuid: UUID;
+    modificationUuid?: UUID;
     ModificationForm: FunctionComponent<any>;
     formSchema: ObjectSchema<FormData>;
     dtoToForm: (dto: ModificationData) => FormData;
@@ -34,6 +34,7 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     subtitle?: ReactNode;
     onUpdated?: () => void;
     isReadOnly?: boolean;
+    onCreate?: (dto: Omit<ModificationData, 'uuid'>) => Promise<unknown>;
 }
 
 interface WithId {
@@ -58,6 +59,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     getExtraFormProps,
     subtitle,
     onUpdated,
+    onCreate,
     isReadOnly = false,
 }: Readonly<ModificationDialogProps<FormData, ModificationData>>) {
     const { snackError } = useSnackMessage();
@@ -76,12 +78,22 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     });
 
     useEffect(() => {
+        if (!modificationUuid && onCreate) {
+            // TODO DBR in creation case, should we reset with empty form ?
+        }
+    }, []);
+
+
+    useEffect(() => {
         if (modificationData) {
             formMethods.reset(dtoToForm(modificationData));
         }
     }, [formMethods, modificationData, dtoToForm]);
 
     useEffect(() => {
+        if(!modificationUuid) {
+            return;
+        }
         fetchNetworkModification(modificationUuid)
             .then((res) => res.json())
             .then((res) => setModificationData(removeNullFields(res)))
@@ -94,19 +106,25 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     }, [modificationUuid, onClose, snackError]);
 
     const onSubmit = useCallback(
-        (form: FormData) => {
-            if (modificationData) {
-                updateModification({
-                    modificationUuid: modificationData.uuid,
-                    body: JSON.stringify(formToDto(form, modificationData)),
-                })
-                    .then(() => onUpdated?.())
-                    .catch((error) => {
-                        snackWithFallback(snackError, error, { headerId: errorHeaderId });
+        async (form: FormData) => {
+            try {
+                if (modificationUuid) {
+                    if (!modificationData) {
+                        return;
+                    }
+                    await updateModification({
+                        modificationUuid: modificationData.uuid,
+                        body: JSON.stringify(formToDto(form, modificationData)),
                     });
+                } else if (onCreate) {
+                    await onCreate(formToDto(form));
+                }
+                onUpdated?.();
+            } catch (error) {
+                snackWithFallback(snackError, error, { headerId: errorHeaderId });
             }
         },
-        [modificationData, formToDto, snackError, errorHeaderId, onUpdated]
+        [modificationUuid, modificationData, formToDto, onCreate, onUpdated, snackError, errorHeaderId]
     );
 
     return (
@@ -122,7 +140,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
             onSave={onSubmit}
             onValidationError={useTabsReturn?.onError}
             titleId={titleId}
-            isDataFetching={!modificationData}
+            isDataFetching={modificationUuid && !modificationData}
             unscrollableFullHeight={unscrollableFullHeight}
             dialogWidth={dialogWidth}
             subtitle={subtitle}
