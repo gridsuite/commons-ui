@@ -35,6 +35,7 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     onUpdated?: () => void;
     isReadOnly?: boolean;
     onCreate?: (dto: Omit<ModificationData, 'uuid'>) => Promise<unknown>;
+    emptyFormData?: FormData;
 }
 
 interface WithId {
@@ -60,6 +61,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     subtitle,
     onUpdated,
     onCreate,
+    emptyFormData,
     isReadOnly = false,
 }: Readonly<ModificationDialogProps<FormData, ModificationData>>) {
     const { snackError } = useSnackMessage();
@@ -77,12 +79,13 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
         errors,
     });
 
-    useEffect(() => {
-        if (!modificationUuid && onCreate) {
-            // TODO DBR in creation case, should we reset with empty form ?
-        }
-    }, []);
+    const creationMode = !modificationUuid && !!onCreate;
 
+    useEffect(() => {
+        if (creationMode && emptyFormData) {
+            formMethods.reset(emptyFormData);
+        }
+    }, [creationMode, emptyFormData]);
 
     useEffect(() => {
         if (modificationData) {
@@ -91,7 +94,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     }, [formMethods, modificationData, dtoToForm]);
 
     useEffect(() => {
-        if(!modificationUuid) {
+        if (!modificationUuid) {
             return;
         }
         fetchNetworkModification(modificationUuid)

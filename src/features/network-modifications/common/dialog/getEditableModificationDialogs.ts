@@ -43,6 +43,7 @@ import {
     VOLTAGE_LEVEL_TAB_FIELDS,
     VoltageLevelTab,
     VoltageLevelCreationForm,
+    voltageLevelCreationEmptyFormData,
     voltageLevelCreationFormSchema,
     voltageLevelCreationFormToDto,
     voltageLevelCreationDtoToForm,
@@ -265,6 +266,7 @@ export type SpecificModificationDialogProps = Pick<
     | 'getExtraFormProps'
     | 'tabsProps'
     | 'subtitle'
+    | 'emptyFormData'
 >;
 
 const getVoltageLevelTopologyExtraFormProps = (dto: CreateVoltageLevelTopologyDto) => ({
@@ -597,6 +599,7 @@ export const getEditableModificationDialogs = (
                 unscrollableFullHeight: true,
                 removeOptional: false,
                 tabsProps: { defaultTab: VoltageLevelTab.SUBSTATION_TAB, tabFields: VOLTAGE_LEVEL_TAB_FIELDS },
+                emptyFormData: voltageLevelCreationEmptyFormData,
             },
         ],
         [
