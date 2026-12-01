@@ -25,7 +25,7 @@ import { OPERATOR_OPTIONS } from '../filter/expert/expertFilterConstants';
 import { FieldType } from '../../../utils/types/fieldType';
 import { ElementAttributes } from '../../../utils';
 import type { MuiStyles } from '../../../utils/styles';
-import { OnlyCouplingSwitchValueEditor } from './OnlyCouplingSwitchValueEditor';
+import { ValueEditorWithTooltipInfo } from './ValueEditorWithTooltipInfo';
 
 const styles = {
     noArrows: {
@@ -152,9 +152,9 @@ export function ValueEditor(props: ValueEditorProps) {
 
     if (field === FieldType.ONLY_COUPLING_SWITCH) {
         return (
-            <OnlyCouplingSwitchValueEditor tooltipTitle={intl.formatMessage({ id: 'onlyCouplingSwitchesMessage' })}>
+            <ValueEditorWithTooltipInfo tooltipTitle={intl.formatMessage({ id: 'onlyCouplingSwitchesMessage' })}>
                 {materialValueEditor}
-            </OnlyCouplingSwitchValueEditor>
+            </ValueEditorWithTooltipInfo>
         );
     }
 

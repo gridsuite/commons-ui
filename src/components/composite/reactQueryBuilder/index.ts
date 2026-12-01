@@ -16,5 +16,5 @@ export * from './TranslatedValueEditor';
 export * from './ValueEditor';
 export * from './ValueSelector';
 export * from './compositeRuleEditor';
-export * from './OnlyCouplingSwitchValueEditor';
+export * from './ValueEditorWithTooltipInfo';
 export * from './hooks';

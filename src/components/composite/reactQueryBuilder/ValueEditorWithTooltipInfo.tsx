@@ -8,12 +8,12 @@ import { ReactNode } from 'react';
 import { Box } from '@mui/material';
 import { CustomTooltipInfo } from '../../ui';
 
-interface OnlyCouplingSwitchValueEditorProps {
+interface ValueEditorWithTooltipInfoProps {
     children: ReactNode;
     tooltipTitle: string;
 }
 
-export function OnlyCouplingSwitchValueEditor(props: OnlyCouplingSwitchValueEditorProps) {
+export function ValueEditorWithTooltipInfo(props: ValueEditorWithTooltipInfoProps) {
     const { children, tooltipTitle } = props;
 
     return (
