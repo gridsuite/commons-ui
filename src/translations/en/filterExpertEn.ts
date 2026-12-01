@@ -198,6 +198,6 @@ export const filterExpertEn = {
     switchState: 'State',
     opened: 'Opened',
     closed: 'Closed',
-    only_coupling_switch: 'Coupler only',
+    onlyCouplingSwitch: 'Coupler only',
     onlyCouplingSwitchesMessage: 'Select switches that exclusively connect busbar sections together',
 };

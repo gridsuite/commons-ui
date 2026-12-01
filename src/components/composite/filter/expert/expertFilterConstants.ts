@@ -1172,7 +1172,7 @@ export const FIELDS_OPTIONS = {
     },
     ONLY_COUPLING_SWITCH: {
         name: FieldType.ONLY_COUPLING_SWITCH,
-        label: 'only_coupling_switch',
+        label: 'onlyCouplingSwitch',
         dataType: DataType.BOOLEAN,
         defaultValue: true,
         valueEditorType: 'switch',
