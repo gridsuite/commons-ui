@@ -119,7 +119,10 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
                         modificationUuid: modificationData.uuid,
                         body: JSON.stringify(formToDto(form, modificationData)),
                     });
-                } else if (onCreate) {
+                } else {
+                    if (!onCreate) {
+                        return;
+                    }
                     await onCreate(formToDto(form));
                 }
                 onUpdated?.();
@@ -151,6 +154,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
             <ModificationForm
                 isModification={isModification}
                 useTabsReturn={useTabsReturn}
+                equipmentIdPrefilled={!creationMode}
                 {...(modificationData && getExtraFormProps?.(modificationData))}
             />
         </CustomMuiDialog>
