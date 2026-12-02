@@ -3,17 +3,22 @@ name: CI
 on:
   workflow_dispatch:
     inputs:
-      patchBranch:
-        description: Patch branch (patch-vX.Y.Z)
+      releaseBranch:
+        description: Patch branch (patch-vX.Y)
+        required: true
+        type: string
+      patchVersion:
+        description: Patch version (X.Y.Z)
         required: true
         type: string
 
 jobs:
   run-patch:
-    uses: powsybl/github-ci/.github/workflows/patch-frontend-lib-generic.yml@105035ee4552bc518b72ae2f2d1be01f9fc6b3b7
+    uses: powsybl/github-ci/.github/workflows/patch-frontend-lib-generic.yml@349ac2388b9c5776235b034e337246ff7283f3db
     with:
-      patchBranch: ${{ github.event.inputs.patchBranch }}
+      releaseBranch: ${{ github.event.inputs.releaseBranch }}
       githubappId: ${{ vars.GRIDSUITE_ACTIONS_APPID }}
+      patchVersion: ${{ github.event.inputs.patchVersion }}
     secrets:
       VERSIONBUMP_GHAPP_PRIVATE_KEY: ${{ secrets.VERSIONBUMP_GHAPP_PRIVATE_KEY }}
       sonar-token: ${{ secrets.SONAR_TOKEN }}
