@@ -9,6 +9,7 @@ import { useController } from 'react-hook-form';
 import { Select, SelectChangeEvent, MenuItem, FormControl, InputLabel } from '@mui/material';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { PopupConfirmationDialog } from '../../../ui/dialogs/popupConfirmationDialog';
+import { useCustomFormContext } from '../provider';
 
 interface SelectWithConfirmationInputProps {
     name: string;
@@ -16,6 +17,7 @@ interface SelectWithConfirmationInputProps {
     onValidate: () => void;
     getOptionLabel?: (option: string) => string;
     label: string;
+    disabled?: boolean;
 }
 
 export function SelectWithConfirmationInput({
@@ -24,6 +26,7 @@ export function SelectWithConfirmationInput({
     onValidate,
     getOptionLabel,
     label,
+    disabled = false,
 }: Readonly<SelectWithConfirmationInputProps>) {
     const intl = useIntl();
     const [openConfirmationDialog, setOpenConfirmationDialog] = useState(false);
@@ -33,6 +36,7 @@ export function SelectWithConfirmationInput({
     } = useController({
         name,
     });
+    const { isReadOnly } = useCustomFormContext();
 
     const handleChange = (event: SelectChangeEvent) => {
         if (value) {
@@ -61,6 +65,8 @@ export function SelectWithConfirmationInput({
                     fullWidth
                     onChange={handleChange}
                     label={<FormattedMessage id={label} />}
+                    disabled={disabled}
+                    inputProps={{ readOnly: isReadOnly }}
                 >
                     {options.map((option) => (
                         <MenuItem key={option} value={option}>
