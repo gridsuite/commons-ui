@@ -156,8 +156,6 @@ export function updateElement(
     elementType: ElementType | null,
     element: Partial<ElementAttributes>
 ) {
-    console.log('elementType : ', elementType);
-    console.log('element : ', element);
     const urlSearchParams = new URLSearchParams();
     if (elementType) {
         urlSearchParams.append('type', elementType);
