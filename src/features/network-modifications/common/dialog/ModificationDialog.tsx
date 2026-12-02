@@ -85,7 +85,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
         if (creationMode && emptyFormData) {
             formMethods.reset(emptyFormData);
         }
-    }, [creationMode, emptyFormData]);
+    }, [creationMode, emptyFormData, formMethods]);
 
     useEffect(() => {
         if (modificationData) {

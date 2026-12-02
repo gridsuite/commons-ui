@@ -5,8 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import ListItemText from '@mui/material/ListItemText';
-import Typography from '@mui/material/Typography';
+import { ListItemText, Typography } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 import { MuiStyles } from '../../../utils';
 import { CustomMenuItem } from './custom-nested-menu';

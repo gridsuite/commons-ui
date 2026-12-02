@@ -54,18 +54,17 @@ export function NetworkModificationsMenu({
                         ))}
                 </CustomNestedMenuItem>
             );
-        } else {
-            return (
-                <ChildMenuItem
-                    key={menuItem.id}
-                    item={{
-                        id: menuItem.label,
-                        action: () => onItemClick(menuItem.id),
-                        disabled: false,
-                    }}
-                />
-            );
         }
+        return (
+            <ChildMenuItem
+                key={menuItem.id}
+                item={{
+                    id: menuItem.label,
+                    action: () => onItemClick(menuItem.id),
+                    disabled: false,
+                }}
+            />
+        );
     };
 
     const renderMenuSections = (sections: MenuSection[]) => {
