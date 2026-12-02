@@ -15,31 +15,38 @@ import { VscHvdcLineInfo } from '../vscHvdcLine.types';
 export interface VscHvdcLineDialogHeaderProps {
     hvdcLineToModify?: VscHvdcLineInfo | null;
     isModification?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function VscHvdcLineDialogHeader({
     hvdcLineToModify,
     isModification = false,
+    equipmentIdPrefilled = true,
 }: Readonly<VscHvdcLineDialogHeaderProps>) {
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const lineIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{
-                input: {
-                    readOnly: true,
-                },
-            }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
-    );
+    const lineIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{
+                    input: {
+                        readOnly: true,
+                    },
+                }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput
+                name={FieldConstants.EQUIPMENT_ID}
+                label="ID"
+                formProps={{ autoFocus: true, ...filledTextField }}
+            />
+        );
 
     const lineNameField = (
         <TextInput

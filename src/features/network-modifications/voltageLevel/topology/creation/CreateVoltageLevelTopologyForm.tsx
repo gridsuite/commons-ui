@@ -9,7 +9,7 @@ import { Box, Button, Grid, Stack, TextField, Tooltip } from '@mui/material';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { InfoOutlined } from '@mui/icons-material';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { IntegerInput, useCustomFormContext } from '../../../../../components/ui';
+import { IntegerInput, TextInput, useCustomFormContext } from '../../../../../components/ui';
 import { SwitchesBetweenSections } from '../../creation';
 import { FieldConstants } from '../../../../../utils';
 import { filledTextField, PositionDiagramPaneType } from '../../../common';
@@ -17,11 +17,13 @@ import { filledTextField, PositionDiagramPaneType } from '../../../common';
 export interface CreateVoltageLevelTopologyFormProps {
     voltageLevelId: string;
     PositionDiagramPane?: PositionDiagramPaneType;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function CreateVoltageLevelTopologyForm({
     voltageLevelId,
     PositionDiagramPane,
+    equipmentIdPrefilled = true,
 }: Readonly<CreateVoltageLevelTopologyFormProps>) {
     const [isDiagramPaneOpen, setIsDiagramPaneOpen] = useState(false);
     const intl = useIntl();
@@ -50,22 +52,29 @@ export function CreateVoltageLevelTopologyForm({
     };
 
     const voltageLevelIdField = useMemo(
-        () => (
-            <TextField
-                size="small"
-                fullWidth
-                label={intl.formatMessage({ id: 'VoltageLevelId' })}
-                value={voltageLevelId ?? ''}
-                slotProps={{
-                    input: {
-                        readOnly: true,
-                    },
-                }}
-                disabled
-                {...filledTextField}
-            />
-        ),
-        [intl, voltageLevelId]
+        () =>
+            equipmentIdPrefilled ? (
+                <TextField
+                    size="small"
+                    fullWidth
+                    label={intl.formatMessage({ id: 'VoltageLevelId' })}
+                    value={voltageLevelId ?? ''}
+                    slotProps={{
+                        input: {
+                            readOnly: true,
+                        },
+                    }}
+                    disabled
+                    {...filledTextField}
+                />
+            ) : (
+                <TextInput
+                    name={FieldConstants.EQUIPMENT_ID}
+                    label="ID"
+                    formProps={{ autoFocus: true, ...filledTextField }}
+                />
+            ),
+        [intl, voltageLevelId, equipmentIdPrefilled]
     );
 
     return (
