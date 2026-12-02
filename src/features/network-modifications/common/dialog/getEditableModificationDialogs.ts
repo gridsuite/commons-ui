@@ -16,11 +16,13 @@ import {
     DeleteVoltageLevelOnLineForm,
     DeleteVoltageLevelOnLineIllustration,
     deleteVoltageLevelOnLineFormSchema,
+    deleteVoltageLevelOnLineEmptyFormData,
     deleteVoltageLevelOnLineFormToDto,
     deleteVoltageLevelOnLineDtoToForm,
 } from '../../deleteVoltageLevelOnLine';
 import {
     equipmentDeletionFormSchema,
+    equipmentDeletionEmptyFormData,
     equipmentDeletionFormToDto,
     equipmentDeletionDtoToForm,
     EquipmentDeletionForm,
@@ -30,14 +32,17 @@ import {
     substationCreationFormToDto,
     substationCreationDtoToForm,
     substationCreationFormSchema,
+    substationCreationEmptyFormData,
     SubstationModificationForm,
     substationModificationFormSchema,
+    substationModificationEmptyFormData,
     substationModificationFormToDto,
     substationModificationDtoToForm,
 } from '../../substation';
 import {
     CouplingDeviceCreationForm,
     couplingDeviceCreationFormSchema,
+    emptyCouplingDeviceCreationFormData,
     couplingDeviceCreationDtoToForm,
     couplingDeviceCreationFormToDto,
     VOLTAGE_LEVEL_TAB_FIELDS,
@@ -49,23 +54,28 @@ import {
     voltageLevelCreationDtoToForm,
     VoltageLevelModificationForm,
     voltageLevelModificationWithMeasurementsFormSchema,
+    voltageLevelModificationEmptyFormData,
     voltageLevelModificationWithMeasurementsDtoToForm,
     voltageLevelModificationWithMeasurementsFormToDto,
     CreateVoltageLevelTopologyDto,
     createVoltageLevelTopologyFormSchema,
+    createVoltageLevelTopologyEmptyFormData,
     createVoltageLevelTopologyDtoToForm,
     createVoltageLevelTopologyFormToDto,
     CreateVoltageLevelTopologyForm,
     voltageLevelTopologyModificationFormSchema,
+    voltageLevelTopologyModificationEmptyFormData,
     voltageLevelTopologyModificationFormToDto,
     voltageLevelTopologyModificationDtoToForm,
     VoltageLevelTopologyModificationForm,
     TopologyVoltageLevelModificationDto,
     VoltageLevelSectionCreationForm,
     voltageLevelSectionCreationFormSchema,
+    voltageLevelSectionCreationEmptyFormData,
     voltageLevelSectionCreationDtoToForm,
     voltageLevelSectionCreationFormToDto,
     moveVoltageLevelFeederBaysFormSchema,
+    emptyMoveVoltageLevelFeederBaysFormData,
     moveVoltageLevelFeederBaysDtoToForm,
     moveVoltageLevelFeederBaysFormToDto,
     MoveVoltageLevelFeederBaysForm,
@@ -75,32 +85,39 @@ import {
     LOAD_TAB_FIELDS,
     LoadForm,
     loadCreationFormSchema,
+    loadCreationEmptyFormData,
     loadCreationDtoToForm,
     loadCreationFormToDto,
     loadModificationFormSchema,
+    loadModificationEmptyFormData,
     loadModificationDtoToForm,
     loadModificationFormToDto,
 } from '../../load';
 import {
     ByFilterDeletionForm,
     byFilterDeletionFormSchema,
+    emptyFormData as byFilterDeletionEmptyFormData,
     byFilterDeletionDtoToForm,
     byFilterDeletionFormToDto,
     ModificationByAssignmentForm,
     modificationByAssignmentFormSchema,
+    emptyModificationByAssignmentFormData,
     modificationByAssignmentDtoToForm,
     modificationByAssignmentFormToDto,
     ModificationByFormulaForm,
     modificationByFormulaFormSchema,
+    emptyModificationByFormulaFormData,
     modificationByFormulaDtoToForm,
     modificationByFormulaFormToDto,
 } from '../../by-filter';
 import {
     generatorCreationFormSchema,
+    generatorCreationEmptyFormData,
     generatorCreationDtoToForm,
     generatorCreationFormToDto,
     GeneratorCreationForm,
     generatorModificationFormSchema,
+    generatorModificationEmptyFormData,
     generatorModificationDtoToForm,
     generatorModificationFormToDto,
     GeneratorDialogTab,
@@ -109,10 +126,12 @@ import {
 } from '../../generator';
 import {
     batteryCreationFormSchema,
+    batteryCreationEmptyFormData,
     batteryCreationDtoToForm,
     batteryCreationFormToDto,
     BatteryCreationForm,
     batteryModificationFormSchema,
+    batteryModificationEmptyFormData,
     batteryModificationDtoToForm,
     batteryModificationFormToDto,
     BatteryDialogTab,
@@ -122,10 +141,12 @@ import {
 import {
     ShuntCompensatorCreationForm,
     shuntCompensatorCreationFormSchema,
+    shuntCompensatorCreationEmptyFormData,
     shuntCompensatorCreationDtoToForm,
     shuntCompensatorCreationFormToDto,
     ShuntCompensatorModificationForm,
     shuntCompensatorModificationFormSchema,
+    shuntCompensatorModificationEmptyFormData,
     shuntCompensatorModificationDtoToForm,
     shuntCompensatorModificationFormToDto,
 } from '../../shunt-compensator';
@@ -134,18 +155,22 @@ import {
     LccHvdcLineDialogTab,
     HVDC_LCC_LINE_TAB_FIELDS,
     lccHvdcLineCreationFormSchema,
+    lccHvdcLineCreationEmptyFormData,
     lccHvdcLineCreationDtoToForm,
     lccHvdcLineCreationFormToDto,
     lccHvdcLineModificationFormSchema,
+    lccHvdcLineModificationEmptyFormData,
     lccHvdcLineModificationDtoToForm,
     lccHvdcLineModificationFormToDto,
     VscHvdcLineDialogTab,
     HVDC_LINE_TAB_FIELDS,
     VscHvdcLineForm,
     vscHvdcLineCreationFormSchema,
+    vscHvdcLineCreationEmptyFormData,
     vscHvdcLineCreationDtoToForm,
     vscHvdcLineCreationFormToDto,
     vscHvdcLineModificationFormSchema,
+    vscHvdcLineModificationEmptyFormData,
     vscHvdcLineModificationDtoToForm,
     vscHvdcLineModificationFormToDto,
 } from '../../hvdcLine';
@@ -154,14 +179,17 @@ import {
     LINE_TAB_FIELDS,
     LineForm,
     lineCreationFormSchema,
+    lineCreationEmptyFormData,
     lineCreationDtoToForm,
     lineCreationFormToDto,
     lineModificationFormSchema,
+    lineModificationEmptyFormData,
     lineModificationDtoToForm,
     lineModificationFormToDto,
 } from '../../line';
 import {
     linesAttachToSplittingLinesFormSchema,
+    linesAttachToSplittingLinesEmptyFormData,
     linesAttachToSplittingLinesDtoToForm,
     linesAttachToSplittingLinesFormToDto,
     LinesAttachToSplittingLinesForm,
@@ -171,11 +199,13 @@ import {
     LineAttachToVoltageLevelCreationForm,
     LineAttachToVoltageLevelIllustration,
     lineAttachToVoltageLevelCreationFormSchema,
+    lineAttachToVoltageLevelCreationEmptyFormData,
     lineAttachToVoltageLevelCreationDtoToForm,
     lineAttachToVoltageLevelCreationFormToDto,
     DeleteAttachingLineForm,
     DeleteAttachingLineIllustration,
     deleteAttachingLineFormSchema,
+    deleteAttachingLineEmptyFormData,
     deleteAttachingLineDtoToForm,
     deleteAttachingLineFormToDto,
 } from '../../lineAttachToVoltageLevel';
@@ -183,6 +213,7 @@ import {
     LineSplitWithVoltageLevelCreationForm,
     LineSplitWithVoltageLevelIllustration,
     lineSplitWithVoltageLevelCreationFormSchema,
+    lineSplitWithVoltageLevelCreationEmptyFormData,
     lineSplitWithVoltageLevelCreationDtoToForm,
     lineSplitWithVoltageLevelCreationFormToDto,
 } from '../../lineSplitWithVoltageLevel';
@@ -191,9 +222,11 @@ import {
     TWT_TAB_FIELDS,
     TwoWindingsTransformerForm,
     twoWindingsTransformerCreationFormSchema,
+    twoWindingsTransformerCreationEmptyFormData,
     twoWindingsTransformerCreationDtoToForm,
     twoWindingsTransformerCreationFormToDto,
     twoWindingsTransformerModificationFormSchema,
+    twoWindingsTransformerModificationEmptyFormData,
     twoWindingsTransformerModificationDtoToForm,
     twoWindingsTransformerModificationFormToDto,
 } from '../../twoWindingsTransformer';
@@ -202,26 +235,32 @@ import {
     StaticVarCompensatorDialogTab,
     STATIC_VAR_COMPENSATOR_TAB_FIELDS,
     staticVarCompensatorCreationFormSchema,
+    staticVarCompensatorCreationEmptyFormData,
     staticVarCompensatorDtoToForm,
     staticVarCompensatorCreationFormToDto,
 } from '../../static-var-compensator';
 import {
     TabularModificationType,
     tabularFormSchema,
+    getEmptyTabularFormData,
     tabularCreationDtoToForm,
     tabularCreationFormToDto,
     tabularModificationDtoToForm,
     tabularModificationFormToDto,
     TabularForm,
+    TABULAR_CREATION_FIELDS,
+    TABULAR_MODIFICATION_FIELDS,
 } from '../../tabular';
 import {
     generationDispatchFormSchema,
+    generationDispatchEmptyFormData,
     generationDispatchDtoToForm,
     generationDispatchFormToDto,
     GenerationDispatchForm,
 } from '../../generationDispatch';
 import {
     limitSetsTabularModificationFormSchema,
+    limitSetsTabularModificationEmptyFormData,
     limitSetsTabularModificationDtoToForm,
     limitSetsTabularModificationFormToDto,
     LimitSetsTabularModificationForm,
@@ -230,6 +269,7 @@ import {
     generatorScalingFormToDto,
     generatorScalingDtoToForm,
     generatorScalingFormSchema,
+    emptyVariationScalingFormData,
     GeneratorScalingForm,
     loadScalingFormToDto,
     loadScalingDtoToForm,
@@ -240,12 +280,14 @@ import {
     BalancesAdjustmentTab,
     BALANCES_ADJUSTMENT_TAB_FIELDS,
     balancesAdjustmentFormSchema,
+    balancesAdjustmentEmptyFormData,
     balancesAdjustmentDtoToForm,
     balancesAdjustmentFormToDto,
     BalancesAdjustmentForm,
 } from '../../balancesAdjustment';
 import {
     networkReductionFormSchema,
+    emptyNetworkReductionFormData,
     networkReductionDtoToForm,
     networkReductionFormToDto,
     NetworkReductionForm,
@@ -304,6 +346,7 @@ export const getEditableModificationDialogs = (
             ModificationType.GENERATION_DISPATCH,
             {
                 formSchema: generationDispatchFormSchema,
+                emptyFormData: generationDispatchEmptyFormData,
                 dtoToForm: generationDispatchDtoToForm,
                 formToDto: generationDispatchFormToDto,
                 errorHeaderId: 'GenerationDispatchError',
@@ -317,6 +360,7 @@ export const getEditableModificationDialogs = (
             ModificationType.EQUIPMENT_DELETION,
             {
                 formSchema: equipmentDeletionFormSchema,
+                emptyFormData: equipmentDeletionEmptyFormData,
                 dtoToForm: equipmentDeletionDtoToForm,
                 formToDto: equipmentDeletionFormToDto,
                 errorHeaderId: 'UnableToDeleteEquipment',
@@ -330,6 +374,7 @@ export const getEditableModificationDialogs = (
             ModificationType.SUBSTATION_CREATION,
             {
                 formSchema: substationCreationFormSchema,
+                emptyFormData: substationCreationEmptyFormData,
                 dtoToForm: substationCreationDtoToForm,
                 formToDto: substationCreationFormToDto,
                 errorHeaderId: 'SubstationCreationError',
@@ -343,6 +388,7 @@ export const getEditableModificationDialogs = (
             ModificationType.SUBSTATION_MODIFICATION,
             {
                 formSchema: substationModificationFormSchema,
+                emptyFormData: substationModificationEmptyFormData,
                 dtoToForm: (substationDto) => substationModificationDtoToForm(substationDto, false),
                 formToDto: substationModificationFormToDto,
                 errorHeaderId: 'SubstationModificationError',
@@ -355,6 +401,7 @@ export const getEditableModificationDialogs = (
             ModificationType.VSC_CREATION,
             {
                 formSchema: vscHvdcLineCreationFormSchema,
+                emptyFormData: vscHvdcLineCreationEmptyFormData,
                 dtoToForm: vscHvdcLineCreationDtoToForm,
                 formToDto: vscHvdcLineCreationFormToDto,
                 errorHeaderId: 'HvdcCreationError',
@@ -374,6 +421,7 @@ export const getEditableModificationDialogs = (
             ModificationType.VSC_MODIFICATION,
             {
                 formSchema: vscHvdcLineModificationFormSchema,
+                emptyFormData: vscHvdcLineModificationEmptyFormData,
                 dtoToForm: (lineDto) => vscHvdcLineModificationDtoToForm(lineDto, false),
                 formToDto: vscHvdcLineModificationFormToDto,
                 errorHeaderId: 'HvdcModificationError',
@@ -393,6 +441,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LCC_CREATION,
             {
                 formSchema: lccHvdcLineCreationFormSchema,
+                emptyFormData: lccHvdcLineCreationEmptyFormData,
                 dtoToForm: lccHvdcLineCreationDtoToForm,
                 formToDto: lccHvdcLineCreationFormToDto,
                 errorHeaderId: 'HvdcLccCreationError',
@@ -412,6 +461,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LCC_MODIFICATION,
             {
                 formSchema: lccHvdcLineModificationFormSchema,
+                emptyFormData: lccHvdcLineModificationEmptyFormData,
                 dtoToForm: (lineDto) => lccHvdcLineModificationDtoToForm(lineDto, false),
                 formToDto: lccHvdcLineModificationFormToDto,
                 errorHeaderId: 'HvdcLccModificationError',
@@ -431,6 +481,7 @@ export const getEditableModificationDialogs = (
             ModificationType.TWO_WINDINGS_TRANSFORMER_CREATION,
             {
                 formSchema: twoWindingsTransformerCreationFormSchema,
+                emptyFormData: twoWindingsTransformerCreationEmptyFormData,
                 dtoToForm: twoWindingsTransformerCreationDtoToForm,
                 formToDto: twoWindingsTransformerCreationFormToDto,
                 errorHeaderId: 'TwoWindingsTransformerCreationError',
@@ -450,6 +501,7 @@ export const getEditableModificationDialogs = (
             ModificationType.TWO_WINDINGS_TRANSFORMER_MODIFICATION,
             {
                 formSchema: twoWindingsTransformerModificationFormSchema,
+                emptyFormData: twoWindingsTransformerModificationEmptyFormData,
                 dtoToForm: (twtDto) => twoWindingsTransformerModificationDtoToForm(twtDto, false),
                 formToDto: (twtForm, editData) =>
                     twoWindingsTransformerModificationFormToDto(twtForm, editData, intl, null),
@@ -470,6 +522,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LINE_CREATION,
             {
                 formSchema: lineCreationFormSchema(true),
+                emptyFormData: lineCreationEmptyFormData,
                 dtoToForm: lineCreationDtoToForm,
                 formToDto: lineCreationFormToDto,
                 errorHeaderId: 'LineCreationError',
@@ -486,6 +539,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LINE_MODIFICATION,
             {
                 formSchema: lineModificationFormSchema,
+                emptyFormData: lineModificationEmptyFormData,
                 dtoToForm: (lineDto) => lineModificationDtoToForm(lineDto, false),
                 formToDto: (lineForm) => lineModificationFormToDto(lineForm, intl),
                 errorHeaderId: 'LineModificationError',
@@ -502,6 +556,7 @@ export const getEditableModificationDialogs = (
             ModificationType.BATTERY_CREATION,
             {
                 formSchema: batteryCreationFormSchema,
+                emptyFormData: batteryCreationEmptyFormData,
                 dtoToForm: batteryCreationDtoToForm,
                 formToDto: batteryCreationFormToDto,
                 errorHeaderId: 'BatteryCreationError',
@@ -515,6 +570,7 @@ export const getEditableModificationDialogs = (
             ModificationType.BATTERY_MODIFICATION,
             {
                 formSchema: batteryModificationFormSchema,
+                emptyFormData: batteryModificationEmptyFormData,
                 dtoToForm: (batteryDto) => batteryModificationDtoToForm(batteryDto, false),
                 formToDto: batteryModificationFormToDto,
                 errorHeaderId: 'BatteryModificationError',
@@ -530,6 +586,7 @@ export const getEditableModificationDialogs = (
             ModificationType.GENERATOR_CREATION,
             {
                 formSchema: generatorCreationFormSchema,
+                emptyFormData: generatorCreationEmptyFormData,
                 dtoToForm: generatorCreationDtoToForm,
                 formToDto: generatorCreationFormToDto,
                 errorHeaderId: 'GeneratorCreationError',
@@ -543,6 +600,7 @@ export const getEditableModificationDialogs = (
             ModificationType.GENERATOR_MODIFICATION,
             {
                 formSchema: generatorModificationFormSchema,
+                emptyFormData: generatorModificationEmptyFormData,
                 dtoToForm: (generatorDto) => generatorModificationDtoToForm(generatorDto, false),
                 formToDto: generatorModificationFormToDto,
                 errorHeaderId: 'GeneratorModificationError',
@@ -558,6 +616,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LOAD_CREATION,
             {
                 formSchema: loadCreationFormSchema,
+                emptyFormData: loadCreationEmptyFormData,
                 dtoToForm: loadCreationDtoToForm,
                 formToDto: loadCreationFormToDto,
                 errorHeaderId: 'LoadCreationError',
@@ -574,6 +633,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LOAD_MODIFICATION,
             {
                 formSchema: loadModificationFormSchema,
+                emptyFormData: loadModificationEmptyFormData,
                 dtoToForm: (loadDto) => loadModificationDtoToForm(loadDto, false),
                 formToDto: loadModificationFormToDto,
                 errorHeaderId: 'LoadModificationError',
@@ -590,6 +650,7 @@ export const getEditableModificationDialogs = (
             ModificationType.VOLTAGE_LEVEL_CREATION,
             {
                 formSchema: voltageLevelCreationFormSchema,
+                emptyFormData: voltageLevelCreationEmptyFormData,
                 dtoToForm: (dto) => voltageLevelCreationDtoToForm(dto, intl, false),
                 formToDto: voltageLevelCreationFormToDto,
                 errorHeaderId: 'VoltageLevelCreationError',
@@ -599,13 +660,13 @@ export const getEditableModificationDialogs = (
                 unscrollableFullHeight: true,
                 removeOptional: false,
                 tabsProps: { defaultTab: VoltageLevelTab.SUBSTATION_TAB, tabFields: VOLTAGE_LEVEL_TAB_FIELDS },
-                emptyFormData: voltageLevelCreationEmptyFormData,
             },
         ],
         [
             ModificationType.BALANCES_ADJUSTMENT,
             {
                 formSchema: balancesAdjustmentFormSchema,
+                emptyFormData: balancesAdjustmentEmptyFormData,
                 dtoToForm: balancesAdjustmentDtoToForm,
                 formToDto: (form, dto) => balancesAdjustmentFormToDto(form, dto?.loadFlowParametersId ?? null),
                 errorHeaderId: 'BalancesAdjustmentError',
@@ -623,6 +684,10 @@ export const getEditableModificationDialogs = (
             ModificationType.VOLTAGE_LEVEL_MODIFICATION,
             {
                 formSchema: voltageLevelModificationWithMeasurementsFormSchema,
+                emptyFormData: {
+                    ...voltageLevelModificationEmptyFormData,
+                    busbarSectionVMeasurements: [],
+                },
                 dtoToForm: (dto) => voltageLevelModificationWithMeasurementsDtoToForm(dto, false),
                 formToDto: voltageLevelModificationWithMeasurementsFormToDto,
                 errorHeaderId: 'VoltageLevelModificationError',
@@ -637,6 +702,7 @@ export const getEditableModificationDialogs = (
             ModificationType.VOLTAGE_LEVEL_TOPOLOGY_MODIFICATION,
             {
                 formSchema: voltageLevelTopologyModificationFormSchema,
+                emptyFormData: voltageLevelTopologyModificationEmptyFormData,
                 dtoToForm: (dto) => voltageLevelTopologyModificationDtoToForm(dto, false),
                 formToDto: voltageLevelTopologyModificationFormToDto,
                 errorHeaderId: 'VoltageLevelTopologyModificationError',
@@ -654,6 +720,7 @@ export const getEditableModificationDialogs = (
             ModificationType.CREATE_VOLTAGE_LEVEL_TOPOLOGY,
             {
                 formSchema: createVoltageLevelTopologyFormSchema,
+                emptyFormData: createVoltageLevelTopologyEmptyFormData,
                 dtoToForm: (dto) => createVoltageLevelTopologyDtoToForm(dto, intl),
                 formToDto: (form, dto: CreateVoltageLevelTopologyDto) =>
                     createVoltageLevelTopologyFormToDto(form, dto.voltageLevelId),
@@ -670,6 +737,7 @@ export const getEditableModificationDialogs = (
             ModificationType.SHUNT_COMPENSATOR_CREATION,
             {
                 formSchema: shuntCompensatorCreationFormSchema,
+                emptyFormData: shuntCompensatorCreationEmptyFormData,
                 dtoToForm: shuntCompensatorCreationDtoToForm,
                 formToDto: shuntCompensatorCreationFormToDto,
                 errorHeaderId: 'ShuntCompensatorCreationError',
@@ -683,6 +751,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LINE_SPLIT_WITH_VOLTAGE_LEVEL,
             {
                 formSchema: lineSplitWithVoltageLevelCreationFormSchema,
+                emptyFormData: lineSplitWithVoltageLevelCreationEmptyFormData,
                 dtoToForm: lineSplitWithVoltageLevelCreationDtoToForm,
                 formToDto: lineSplitWithVoltageLevelCreationFormToDto,
                 errorHeaderId: 'LineDivisionError',
@@ -698,6 +767,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LINE_ATTACH_TO_VOLTAGE_LEVEL,
             {
                 formSchema: lineAttachToVoltageLevelCreationFormSchema,
+                emptyFormData: lineAttachToVoltageLevelCreationEmptyFormData,
                 dtoToForm: lineAttachToVoltageLevelCreationDtoToForm,
                 formToDto: lineAttachToVoltageLevelCreationFormToDto,
                 errorHeaderId: 'LineAttachmentError',
@@ -713,6 +783,7 @@ export const getEditableModificationDialogs = (
             ModificationType.DELETE_ATTACHING_LINE,
             {
                 formSchema: deleteAttachingLineFormSchema,
+                emptyFormData: deleteAttachingLineEmptyFormData,
                 dtoToForm: deleteAttachingLineDtoToForm,
                 formToDto: deleteAttachingLineFormToDto,
                 errorHeaderId: 'DeleteAttachingLineError',
@@ -727,6 +798,7 @@ export const getEditableModificationDialogs = (
             ModificationType.SHUNT_COMPENSATOR_MODIFICATION,
             {
                 formSchema: shuntCompensatorModificationFormSchema,
+                emptyFormData: shuntCompensatorModificationEmptyFormData,
                 dtoToForm: (shuntDto) => shuntCompensatorModificationDtoToForm(shuntDto, false),
                 formToDto: shuntCompensatorModificationFormToDto,
                 errorHeaderId: 'ShuntCompensatorModificationError',
@@ -741,6 +813,7 @@ export const getEditableModificationDialogs = (
             ModificationType.STATIC_VAR_COMPENSATOR_CREATION,
             {
                 formSchema: staticVarCompensatorCreationFormSchema,
+                emptyFormData: staticVarCompensatorCreationEmptyFormData,
                 dtoToForm: staticVarCompensatorDtoToForm,
                 formToDto: staticVarCompensatorCreationFormToDto,
                 errorHeaderId: 'StaticVarCompensatorCreationError',
@@ -759,6 +832,7 @@ export const getEditableModificationDialogs = (
             ModificationType.CREATE_COUPLING_DEVICE,
             {
                 formSchema: couplingDeviceCreationFormSchema,
+                emptyFormData: emptyCouplingDeviceCreationFormData,
                 dtoToForm: couplingDeviceCreationDtoToForm,
                 formToDto: couplingDeviceCreationFormToDto,
                 errorHeaderId: 'CreateCouplingDeviceError',
@@ -772,6 +846,7 @@ export const getEditableModificationDialogs = (
             ModificationType.MOVE_VOLTAGE_LEVEL_FEEDER_BAYS,
             {
                 formSchema: moveVoltageLevelFeederBaysFormSchema,
+                emptyFormData: emptyMoveVoltageLevelFeederBaysFormData,
                 dtoToForm: moveVoltageLevelFeederBaysDtoToForm,
                 formToDto: moveVoltageLevelFeederBaysFormToDto,
                 errorHeaderId: 'MoveVoltageLevelFeederBaysError',
@@ -786,6 +861,7 @@ export const getEditableModificationDialogs = (
             ModificationType.MODIFICATION_BY_ASSIGNMENT,
             {
                 formSchema: modificationByAssignmentFormSchema,
+                emptyFormData: emptyModificationByAssignmentFormData,
                 dtoToForm: modificationByAssignmentDtoToForm,
                 formToDto: modificationByAssignmentFormToDto,
                 errorHeaderId: 'ModifyByAssignment',
@@ -798,6 +874,7 @@ export const getEditableModificationDialogs = (
             ModificationType.BY_FORMULA_MODIFICATION,
             {
                 formSchema: modificationByFormulaFormSchema,
+                emptyFormData: emptyModificationByFormulaFormData,
                 dtoToForm: modificationByFormulaDtoToForm,
                 formToDto: modificationByFormulaFormToDto,
                 errorHeaderId: 'ModifyByFormula',
@@ -812,6 +889,7 @@ export const getEditableModificationDialogs = (
             ModificationType.BY_FILTER_DELETION,
             {
                 formSchema: byFilterDeletionFormSchema,
+                emptyFormData: byFilterDeletionEmptyFormData,
                 dtoToForm: byFilterDeletionDtoToForm,
                 formToDto: byFilterDeletionFormToDto,
                 errorHeaderId: 'UnableToDeleteEquipment',
@@ -825,6 +903,7 @@ export const getEditableModificationDialogs = (
             ModificationType.TABULAR_CREATION,
             {
                 formSchema: tabularFormSchema,
+                emptyFormData: getEmptyTabularFormData(Object.keys(TABULAR_CREATION_FIELDS).at(0) ?? ''),
                 dtoToForm: tabularCreationDtoToForm,
                 formToDto: tabularCreationFormToDto,
                 errorHeaderId: 'TabularCreationError',
@@ -839,6 +918,7 @@ export const getEditableModificationDialogs = (
             ModificationType.TABULAR_MODIFICATION,
             {
                 formSchema: tabularFormSchema,
+                emptyFormData: getEmptyTabularFormData(Object.keys(TABULAR_MODIFICATION_FIELDS).at(0) ?? ''),
                 dtoToForm: tabularModificationDtoToForm,
                 formToDto: tabularModificationFormToDto,
                 errorHeaderId: 'TabularModificationError',
@@ -853,6 +933,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LIMIT_SETS_TABULAR_MODIFICATION,
             {
                 formSchema: limitSetsTabularModificationFormSchema,
+                emptyFormData: limitSetsTabularModificationEmptyFormData,
                 dtoToForm: limitSetsTabularModificationDtoToForm,
                 formToDto: limitSetsTabularModificationFormToDto,
                 errorHeaderId: 'TabularModificationError',
@@ -866,6 +947,7 @@ export const getEditableModificationDialogs = (
             ModificationType.CREATE_VOLTAGE_LEVEL_SECTION,
             {
                 formSchema: voltageLevelSectionCreationFormSchema,
+                emptyFormData: voltageLevelSectionCreationEmptyFormData,
                 dtoToForm: voltageLevelSectionCreationDtoToForm,
                 formToDto: (form) => voltageLevelSectionCreationFormToDto(form),
                 errorHeaderId: 'VoltageLevelSectionCreationError',
@@ -879,6 +961,7 @@ export const getEditableModificationDialogs = (
             ModificationType.DELETE_VOLTAGE_LEVEL_ON_LINE,
             {
                 formSchema: deleteVoltageLevelOnLineFormSchema,
+                emptyFormData: deleteVoltageLevelOnLineEmptyFormData,
                 dtoToForm: deleteVoltageLevelOnLineDtoToForm,
                 formToDto: deleteVoltageLevelOnLineFormToDto,
                 errorHeaderId: 'DeleteVoltageLevelOnLineError',
@@ -893,6 +976,7 @@ export const getEditableModificationDialogs = (
             ModificationType.GENERATOR_SCALING,
             {
                 formSchema: generatorScalingFormSchema,
+                emptyFormData: emptyVariationScalingFormData,
                 dtoToForm: generatorScalingDtoToForm,
                 formToDto: generatorScalingFormToDto,
                 errorHeaderId: 'GeneratorScalingError',
@@ -906,6 +990,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LOAD_SCALING,
             {
                 formSchema: loadScalingFormSchema,
+                emptyFormData: emptyVariationScalingFormData,
                 dtoToForm: loadScalingDtoToForm,
                 formToDto: loadScalingFormToDto,
                 errorHeaderId: 'LoadScalingError',
@@ -919,6 +1004,7 @@ export const getEditableModificationDialogs = (
             ModificationType.LINES_ATTACH_TO_SPLIT_LINES,
             {
                 formSchema: linesAttachToSplittingLinesFormSchema,
+                emptyFormData: linesAttachToSplittingLinesEmptyFormData,
                 dtoToForm: linesAttachToSplittingLinesDtoToForm,
                 formToDto: linesAttachToSplittingLinesFormToDto,
                 errorHeaderId: 'LinesAttachToSplitLinesError',
@@ -933,6 +1019,7 @@ export const getEditableModificationDialogs = (
             ModificationType.NETWORK_REDUCTION,
             {
                 formSchema: networkReductionFormSchema,
+                emptyFormData: emptyNetworkReductionFormData,
                 dtoToForm: networkReductionDtoToForm,
                 formToDto: networkReductionFormToDto,
                 errorHeaderId: 'NetworkReductionError',
