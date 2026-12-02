@@ -17,6 +17,7 @@ import GeneratorSvg from '../../../images/equipments/generator.svg?react';
 import HvdcSvg from '../../../images/equipments/hvdc.svg?react';
 import ThreeWindingsTransformerSvg from '../../../images/equipments/threeWindingsTransformer.svg?react';
 import ShuntCompensatorSvg from '../../../images/equipments/shuntCompensator.svg?react';
+import LoadSvg from '../../../images/equipments/load.svg?react';
 import StaticVarCompensatorSvg from '../../../images/equipments/StaticVarCompensator.svg?react';
 import SwitchSvg from '../../../images/equipments/switch.svg?react';
 import TwoWindingsTransformerSvg from '../../../images/equipments/twoWindingsTransformer.svg?react';
@@ -75,4 +76,8 @@ export function SwitchIcon(props: SvgIconProps) {
 
 export function TwoWindingsTransformerIcon(props: SvgIconProps) {
     return <SvgIcon component={TwoWindingsTransformerSvg} inheritViewBox {...props} />;
+}
+
+export function LoadIcon(props: SvgIconProps) {
+    return <SvgIcon component={LoadSvg} inheritViewBox {...props} />;
 }
