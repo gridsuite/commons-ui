@@ -15,7 +15,6 @@ import type { ParseConfig, ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
 import {
     AutocompleteInput,
-    BooleanNullableCellRenderer,
     CsvDownloadButton,
     CsvPicker,
     type CsvProps,
@@ -23,11 +22,13 @@ import {
     DefaultCellRenderer,
     InputWithPopupConfirmation,
     IntegerInput,
+    NumericEditor,
+    suppressNonNumericKeyboardEvent,
     useCustomFormContext,
 } from '../../../components';
 import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
-import { TABULAR_BOOLEAN, TabularFieldConstants } from '../tabular/tabular.constants';
+import { TABULAR_BOOLEAN, TABULAR_ENUM, TABULAR_NUMBER, TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
 import { isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
 import {
@@ -236,13 +237,39 @@ export function LimitSetsTabularModificationForm({
 
     const columnDefs = useMemo<ColDef[]>(
         () =>
-            csvColumns.map(({ id, name, type, index }) => ({
-                field: id,
-                pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
-                headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
-                cellRenderer: type === TABULAR_BOOLEAN ? BooleanNullableCellRenderer : DefaultCellRenderer,
-            })),
-        [csvColumns, intl]
+            csvColumns.map(({ id, name, type, index, options }) => {
+                const columnDef: ColDef = {
+                    field: id,
+                    pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
+                    headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
+                    cellRenderer: type === TABULAR_BOOLEAN ? 'agCheckboxCellRenderer' : DefaultCellRenderer,
+                    editable: !isReadOnly,
+                    singleClickEdit: true,
+                };
+
+                switch (type) {
+                    case TABULAR_BOOLEAN:
+                        columnDef.cellDataType = TABULAR_BOOLEAN;
+                        columnDef.cellEditor = 'agCheckboxCellEditor';
+                        break;
+                    case TABULAR_NUMBER:
+                        columnDef.cellDataType = TABULAR_NUMBER;
+                        columnDef.cellEditor = NumericEditor;
+                        columnDef.cellEditorParams = { allowNegativeValues: true };
+                        columnDef.suppressKeyboardEvent = suppressNonNumericKeyboardEvent;
+                        break;
+                    case TABULAR_ENUM:
+                        columnDef.cellDataType = 'text';
+                        columnDef.cellEditor = 'agSelectCellEditor';
+                        columnDef.cellEditorParams = { values: [null, ...(options ?? [])] };
+                        break;
+                    default:
+                        break;
+                }
+
+                return columnDef;
+            }),
+        [csvColumns, intl, isReadOnly]
     );
 
     const limitSetModificationsDefaultColDef = useMemo(
