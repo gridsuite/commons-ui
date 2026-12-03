@@ -17,7 +17,7 @@ import {
     setLoadFlowParameters,
 } from '../../../services';
 import { OptionalServicesStatus, useParametersBackend } from '../../../hooks';
-import { ComputingType, ElementType, LANG_ENGLISH } from '../../../utils';
+import { ComputingType, ElementType } from '../../../utils';
 import { LoadFlowProvider } from './load-flow-parameters-provider';
 import { useLoadFlowParametersForm } from './use-load-flow-parameters-form';
 import { LoadFlowParametersForm } from './load-flow-parameters-form';
@@ -33,7 +33,6 @@ export function LoadFlowParametersEditionDialog({
     description,
     activeDirectory,
     userProfile,
-    language = LANG_ENGLISH,
     isDeveloperMode = false,
 }: Readonly<ParametersEditionDialogProps>) {
     const parametersBackend = useParametersBackend(
@@ -67,7 +66,6 @@ export function LoadFlowParametersEditionDialog({
                 ...loadflowMethods.formMethods,
                 validationSchema: loadflowMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}

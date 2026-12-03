@@ -22,7 +22,6 @@ export function PccMinParametersEditionDialog({
     name,
     description,
     activeDirectory,
-    language,
 }: Readonly<ParametersEditionDialogProps>) {
     const pccMinMethods = UsePccMinParametersForm({
         parametersUuid: id,
@@ -45,7 +44,6 @@ export function PccMinParametersEditionDialog({
                 ...pccMinMethods.formMethods,
                 validationSchema: pccMinMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}

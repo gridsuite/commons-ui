@@ -45,6 +45,7 @@ export interface FilterEditionProps {
         [FILTER_EQUIPMENTS_ATTRIBUTES]?: EquipmentsFilter[];
     }>;
     activeDirectory?: UUID;
+    /** @deprecated The language is taken from IntlProvider. */
     language?: GsLang;
     description?: string;
     isDeveloperMode: boolean;

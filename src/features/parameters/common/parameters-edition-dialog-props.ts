@@ -19,6 +19,7 @@ export interface ParametersEditionDialogProps {
     description: string | null;
     activeDirectory: UUID;
     isRootNode?: boolean;
+    /** @deprecated The language is taken from IntlProvider. */
     language?: GsLang;
     userProfile: UserProfile | null;
     globalBuildStatus?: BuildStatus;

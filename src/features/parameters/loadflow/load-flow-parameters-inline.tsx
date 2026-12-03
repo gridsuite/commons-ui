@@ -21,12 +21,12 @@ import { CustomFormProvider } from '../../../components/ui';
 
 export function LoadFlowParametersInline({
     studyUuid,
-    language,
     parametersBackend,
     setHaveDirtyFields,
     isDeveloperMode,
 }: Readonly<{
     studyUuid: UUID | null;
+    /** @deprecated The language is taken from IntlProvider. */
     language: GsLang;
     parametersBackend: UseParametersBackendReturnProps<ComputingType.LOAD_FLOW>;
     setHaveDirtyFields: (isDirty: boolean) => void;
@@ -67,7 +67,6 @@ export function LoadFlowParametersInline({
                 validationSchema={loadflowMethods.formSchema}
                 {...loadflowMethods.formMethods}
                 removeOptional
-                language={language}
             >
                 <ParameterLayout
                     title="LoadFlow"

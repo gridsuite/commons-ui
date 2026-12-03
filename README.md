@@ -27,6 +27,11 @@ The commons-ui Storybook is also available at https://www.gridsuite.org/commons-
 It is the reference place to document and preview reusable UI components from `src/components/ui`.
 When you add a new component under `src/components/ui`, also add the corresponding story so it is available in Storybook.
 
+`CustomFormContext` no longer exposes `language`. Its former consumers use the locale from `IntlProvider`,
+including for country names and filter CSV separators. The `language` props on filter and parameter dialogs
+and on `LoadFlowParametersInline` remain temporarily available for compatibility but no longer affect the
+form language. Applications reading `language` from the form context should use `useIntl().locale` instead.
+
 ##### Development Scripts
 
 Developers can use these scripts to perform check actions instead of executing local tsc, eslint, etc...

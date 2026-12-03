@@ -53,6 +53,9 @@ export interface FilterCreationDialogProps {
     open: boolean;
     onClose: () => void;
     activeDirectory?: UUID;
+    /** @deprecated The language is taken from IntlProvider. */
+    // Kept for compatibility with existing callers.
+    // eslint-disable-next-line react/no-unused-prop-types
     language?: GsLang;
     sourceFilterForExplicitNamingConversion?: {
         id: UUID;
@@ -66,7 +69,6 @@ export function FilterCreationDialog({
     open,
     onClose,
     activeDirectory,
-    language,
     sourceFilterForExplicitNamingConversion = undefined,
     filterType,
     isDeveloperMode,
@@ -136,7 +138,6 @@ export function FilterCreationDialog({
                 ...formMethods,
                 validationSchema: formSchema,
                 removeOptional: true,
-                language,
                 isDeveloperMode,
             }}
             titleId={titleId}
