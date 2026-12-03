@@ -40,6 +40,7 @@ export function getProcessConfigFormDefaultValues(mode: ProcessConfigMode): Proc
         [FieldConstants.DESCRIPTION]: '',
         [FieldConstants.MODIFICATIONS]: [],
         ...getEmptyParameterValues(),
+        [FieldConstants.PCC_MIN_WATCHED_GENERATORS]: [],
     };
 
     if (mode === 'create') {
