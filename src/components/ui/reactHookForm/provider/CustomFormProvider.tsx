@@ -9,13 +9,10 @@ import { createContext, PropsWithChildren, useMemo } from 'react';
 import { type FieldValues, FormProvider, type UseFormReturn } from 'react-hook-form';
 import * as yup from 'yup';
 import { type ObjectSchema } from 'yup';
-import { getSystemLanguage } from '../../../../utils/langs';
-import { GsLang } from '../../../../utils';
 
 type CustomFormContextProps<TFieldValues extends FieldValues = FieldValues> = {
     removeOptional?: boolean;
     validationSchema: ObjectSchema<TFieldValues>;
-    language?: GsLang;
     isNodeBuilt?: boolean;
     isUpdate?: boolean;
     isDeveloperMode?: boolean;
@@ -34,7 +31,6 @@ export type MergedFormContextProps<TFieldValues extends FieldValues = FieldValue
 export const CustomFormContext = createContext<CustomFormContextProps>({
     removeOptional: false,
     validationSchema: yup.object(),
-    language: getSystemLanguage(),
     isNodeBuilt: false,
     isUpdate: false,
     isDeveloperMode: false,
@@ -48,7 +44,6 @@ export function CustomFormProvider<TFieldValues extends FieldValues = FieldValue
     const {
         validationSchema,
         removeOptional,
-        language,
         isNodeBuilt,
         isUpdate,
         isDeveloperMode,
@@ -64,13 +59,12 @@ export function CustomFormProvider<TFieldValues extends FieldValues = FieldValue
                     () => ({
                         validationSchema,
                         removeOptional,
-                        language,
                         isNodeBuilt,
                         isUpdate,
                         isDeveloperMode,
                         isReadOnly,
                     }),
-                    [validationSchema, removeOptional, language, isNodeBuilt, isUpdate, isDeveloperMode, isReadOnly]
+                    [validationSchema, removeOptional, isNodeBuilt, isUpdate, isDeveloperMode, isReadOnly]
                 )}
             >
                 {children}
