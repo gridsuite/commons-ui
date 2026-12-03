@@ -28,6 +28,7 @@ import { FILTER_EQUIPMENTS_ATTRIBUTES } from './ExplicitNamingFilterConstants';
 import { snackWithFallback } from '../../../../utils/error';
 import { isDisabledValidationButton, isOnlyNameOrDescriptionModified } from '../../../../utils/form-utils';
 import { updateElement } from '../../../../services/explore';
+import { ElementType } from '../../../../utils';
 
 const formSchema = yup
     .object()
@@ -94,10 +95,14 @@ export function ExplicitNamingFilterEditionDialog({
     const onSubmit = useCallback<SubmitHandler<FormSchemaType>>(
         (filterForm) => {
             if (isOnlyNameOrDescriptionModified(formMethods.getValues(), formMethods.formState.defaultValues)) {
-                updateElement(id as UUID, {
-                    elementName: filterForm[FieldConstants.NAME],
-                    description: filterForm[FieldConstants.DESCRIPTION] ?? '',
-                })
+                updateElement(
+                    id as UUID,
+                    {
+                        elementName: filterForm[FieldConstants.NAME],
+                        description: filterForm[FieldConstants.DESCRIPTION] ?? '',
+                    },
+                    ElementType.FILTER
+                )
                     .then(onClose)
                     .catch((error) => {
                         snackWithFallback(snackError, error);
