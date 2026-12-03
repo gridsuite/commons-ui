@@ -83,14 +83,14 @@ export function hasElementPermission(elementUuid: UUID, permission: PermissionTy
  */
 export function fetchElementNames(
     elementUuids: Set<string>,
-    elementType: ElementType | null
+    elementType?: ElementType
 ): Promise<Record<string, string>> {
     console.info('fetch directory element names');
 
     const params = new URLSearchParams();
     elementUuids.forEach((id) => {
         params.append('ids', id);
-        if (elementType !== null) {
+        if (elementType) {
             params.append('elementType', elementType);
         }
     });

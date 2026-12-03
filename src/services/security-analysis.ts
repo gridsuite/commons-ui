@@ -35,8 +35,7 @@ function collectElementIds(params: SAParameters): Set<string> {
 export function enrichSecurityAnalysisParameters(parameters: SAParameters): Promise<SAParametersEnriched> {
     const allElementIds = collectElementIds(parameters);
 
-    const elementNamesPromise =
-        allElementIds.size === 0 ? Promise.resolve(null) : fetchElementNames(allElementIds, null);
+    const elementNamesPromise = allElementIds.size === 0 ? Promise.resolve(null) : fetchElementNames(allElementIds);
 
     return elementNamesPromise.then((elementNames) => {
         const mapIdsToIdNames = (ids: UUID[] | undefined): IdName[] => {
