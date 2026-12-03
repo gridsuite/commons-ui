@@ -10,6 +10,7 @@ import { FormattedMessage } from 'react-intl';
 import { FormSection } from './FormSection';
 import { ModificationsSubSection } from './ModificationsSubSection';
 import { ProvidersParametersSubSection } from './ProvidersParametersSubSection';
+import { WatchedGeneratorsSubSection } from './WatchedGeneratorsSubSection';
 
 type SpecificInformationSectionProps = {
     onPrefill?: () => void;
@@ -36,6 +37,7 @@ export function SpecificInformationSection({ onPrefill }: Readonly<SpecificInfor
         >
             <ModificationsSubSection />
             <ProvidersParametersSubSection />
+            <WatchedGeneratorsSubSection />
         </FormSection>
     );
 }
