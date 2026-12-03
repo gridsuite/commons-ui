@@ -62,10 +62,14 @@ export function ProcessConfigEditionDialog({
         async (values) => {
             try {
                 if (isOnlyNameOrDescriptionModified(formMethods.getValues(), formMethods.formState.defaultValues)) {
-                    await updateElement(processConfigUuid, ElementType.PROCESS_CONFIG, {
-                        elementName: values[FieldConstants.NAME] ?? '',
-                        description: values[FieldConstants.DESCRIPTION] ?? '',
-                    });
+                    await updateElement(
+                        processConfigUuid,
+                        {
+                            elementName: values[FieldConstants.NAME] ?? '',
+                            description: values[FieldConstants.DESCRIPTION] ?? '',
+                        },
+                        ElementType.PROCESS_CONFIG
+                    );
                 } else {
                     await updateProcessConfig(
                         processConfigUuid,

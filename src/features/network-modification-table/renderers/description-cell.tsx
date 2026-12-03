@@ -46,15 +46,23 @@ export function DescriptionCell(props: Readonly<DescriptionCellProps>) {
             setIsLoading(true);
             try {
                 if (isReferenceModification(data)) {
-                    await updateElement(data.referencedId, ElementType.MODIFICATION, {
-                        elementUuid: data.referencedId,
-                        description: descriptionRecord.description,
-                    });
+                    await updateElement(
+                        data.referencedId,
+                        {
+                            elementUuid: data.referencedId,
+                            description: descriptionRecord.description,
+                        },
+                        ElementType.MODIFICATION
+                    );
                 } else if (data.parentSharedUuid) {
-                    await updateElement(data.parentSharedUuid, ElementType.MODIFICATION, {
-                        elementUuid: data.uuid,
-                        description: descriptionRecord.description,
-                    });
+                    await updateElement(
+                        data.parentSharedUuid,
+                        {
+                            elementUuid: data.uuid,
+                            description: descriptionRecord.description,
+                        },
+                        ElementType.MODIFICATION
+                    );
                 } else {
                     await onUpdateModificationNameAndDescription?.(modificationUuid, {
                         description: descriptionRecord.description,

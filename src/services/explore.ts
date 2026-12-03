@@ -148,13 +148,13 @@ export function elementAlreadyExists(
 
 /**
  * @param elementUuid
- * @param elementType type of the updated element. Not required but providing it will slightly improve performance
  * @param element
+ * @param elementType type of the updated element. Not required but providing it will slightly improve performance
  */
 export function updateElement(
     elementUuid: UUID | undefined,
-    elementType: ElementType | null,
-    element: Partial<ElementAttributes>
+    element: Partial<ElementAttributes>,
+    elementType?: ElementType
 ) {
     const urlSearchParams = new URLSearchParams();
     if (elementType) {
