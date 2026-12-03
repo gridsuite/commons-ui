@@ -6,7 +6,7 @@
  */
 
 import type { UUID } from 'node:crypto';
-import { ElementType, FieldConstants } from '../../../utils';
+import { ElementType, EquipmentType, FieldConstants } from '../../../utils';
 import { ProcessType } from './process-config.type';
 
 export type ProcessConfigParameterField =
@@ -36,6 +36,7 @@ export type ProcessConfigWatchedGeneratorsProperties = {
 export type WatchedGeneratorsDefinition = {
     field: FieldConstants.PCC_MIN_WATCHED_GENERATORS;
     elementType: ElementType;
+    equipmentType: EquipmentType;
     label: string;
     backendProperty: keyof ProcessConfigWatchedGeneratorsProperties;
 };
@@ -105,6 +106,7 @@ export const PROCESS_CONFIG_TYPE_DEFINITIONS = {
         watchedGenerators: {
             field: FieldConstants.PCC_MIN_WATCHED_GENERATORS,
             elementType: ElementType.FILTER,
+            equipmentType: EquipmentType.GENERATOR,
             label: 'process_config/pccMinGenerators',
             backendProperty: 'watchedGenerators',
         },

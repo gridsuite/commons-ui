@@ -39,13 +39,7 @@ export function getProcessConfigFormSchema(mode: ProcessConfigMode) {
         parameterFields[field] = parameterField(field);
     });
 
-    const watchedGeneratorsFields: Record<string, yup.AnySchema> = {};
-    Object.values(PROCESS_CONFIG_TYPE_DEFINITIONS).forEach((definition) => {
-        if ('watchedGenerators' in definition && definition.watchedGenerators) {
-            const { watchedGenerators } = definition;
-            watchedGeneratorsFields[watchedGenerators.field] = yup.array().of(parameterSelectionSchema).optional();
-        }
-    });
+    const watchedGeneratorsField = PROCESS_CONFIG_TYPE_DEFINITIONS[ProcessType.PCC_MIN].watchedGenerators.field;
 
     return yup.object().shape({
         processType: yup.string().oneOf(Object.values(ProcessType)).required(),
@@ -57,7 +51,7 @@ export function getProcessConfigFormSchema(mode: ProcessConfigMode) {
         ...processConfigModificationsShape,
 
         ...parameterFields,
-        ...watchedGeneratorsFields,
+        [watchedGeneratorsField]: yup.array().of(parameterSelectionSchema).optional(),
 
         ...(mode === 'create'
             ? {
