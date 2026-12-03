@@ -11,7 +11,7 @@ import { LoadFlowProvider } from './load-flow-parameters-provider';
 import { UseParametersBackendReturnProps } from '../../../utils/types/parameters.type';
 import { TreeViewFinderNodeProps } from '../../../components/ui/treeViewFinder';
 import { useSnackMessage } from '../../../hooks';
-import { ComputingType, ElementType, GsLang } from '../../../utils';
+import { ComputingType, ElementType } from '../../../utils';
 import { fetchLoadFlowParameters } from '../../../services/loadflow';
 import { useLoadFlowParametersForm } from './use-load-flow-parameters-form';
 import { LoadFlowParametersForm } from './load-flow-parameters-form';
@@ -26,8 +26,6 @@ export function LoadFlowParametersInline({
     isDeveloperMode,
 }: Readonly<{
     studyUuid: UUID | null;
-    /** @deprecated The language is taken from IntlProvider. */
-    language: GsLang;
     parametersBackend: UseParametersBackendReturnProps<ComputingType.LOAD_FLOW>;
     setHaveDirtyFields: (isDirty: boolean) => void;
     isDeveloperMode: boolean;

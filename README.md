@@ -29,8 +29,8 @@ When you add a new component under `src/components/ui`, also add the correspondi
 
 `CustomFormContext` no longer exposes `language`. Its former consumers use the locale from `IntlProvider`,
 including for country names and filter CSV separators. The `language` props on filter and parameter dialogs
-and on `LoadFlowParametersInline` remain temporarily available for compatibility but no longer affect the
-form language. Applications reading `language` from the form context should use `useIntl().locale` instead.
+and on `LoadFlowParametersInline` have also been removed. Applications should remove these props and replace
+reads of `language` from the form context with `useIntl().locale`.
 
 ##### Development Scripts
 

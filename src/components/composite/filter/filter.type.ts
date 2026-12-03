@@ -6,7 +6,7 @@
  */
 
 import type { UUID } from 'node:crypto';
-import { EquipmentType, FieldConstants, GsLang } from '../../../utils';
+import { EquipmentType, FieldConstants } from '../../../utils';
 import { ItemSelectionForCopy } from '../../../utils/types/types';
 import { RuleGroupTypeExport } from './expert/expertFilter.type';
 import { EXPERT_FILTER_QUERY } from './expert/expertFilterConstants';
@@ -45,8 +45,6 @@ export interface FilterEditionProps {
         [FILTER_EQUIPMENTS_ATTRIBUTES]?: EquipmentsFilter[];
     }>;
     activeDirectory?: UUID;
-    /** @deprecated The language is taken from IntlProvider. */
-    language?: GsLang;
     description?: string;
     isDeveloperMode: boolean;
 }

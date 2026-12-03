@@ -36,13 +36,12 @@ jest.mock('../FilterForm', () => ({
     },
 }));
 
-it('accepts the legacy language prop without passing it to the form context', () => {
+it('uses the intl locale without passing a language to the form context', () => {
     render(
         <IntlProvider locale="fr-FR">
             <FilterCreationDialog
                 open
                 onClose={jest.fn()}
-                language="en"
                 filterType={FilterType.EXPLICIT_NAMING}
                 isDeveloperMode={false}
             />

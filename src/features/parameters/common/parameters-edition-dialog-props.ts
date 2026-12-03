@@ -7,7 +7,6 @@
 
 import type { UUID } from 'node:crypto';
 import type { UserProfile } from 'oidc-client-ts';
-import { GsLang } from '../../../utils';
 import { BuildStatus } from '../../node/constant';
 
 export interface ParametersEditionDialogProps {
@@ -19,8 +18,6 @@ export interface ParametersEditionDialogProps {
     description: string | null;
     activeDirectory: UUID;
     isRootNode?: boolean;
-    /** @deprecated The language is taken from IntlProvider. */
-    language?: GsLang;
     userProfile: UserProfile | null;
     globalBuildStatus?: BuildStatus;
     isDeveloperMode?: boolean;

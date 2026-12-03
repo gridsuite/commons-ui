@@ -24,7 +24,7 @@ import { FilterType } from './constants/FilterConstants';
 import { MAX_CHAR_DESCRIPTION } from '../../../utils/constants/uiConstants';
 import { EXPERT_FILTER_QUERY } from './expert/expertFilterConstants';
 import { FILTER_EQUIPMENTS_ATTRIBUTES } from './explicitNaming/ExplicitNamingFilterConstants';
-import { DESCRIPTION_LIMIT_ERROR, GsLang, NAME_EMPTY } from '../../../utils';
+import { DESCRIPTION_LIMIT_ERROR, NAME_EMPTY } from '../../../utils';
 import { snackWithFallback } from '../../../utils/error';
 import { isDisabledValidationButton } from '../../../utils/form-utils';
 
@@ -53,10 +53,6 @@ export interface FilterCreationDialogProps {
     open: boolean;
     onClose: () => void;
     activeDirectory?: UUID;
-    /** @deprecated The language is taken from IntlProvider. */
-    // Kept for compatibility with existing callers.
-    // eslint-disable-next-line react/no-unused-prop-types
-    language?: GsLang;
     sourceFilterForExplicitNamingConversion?: {
         id: UUID;
         equipmentType: string;
