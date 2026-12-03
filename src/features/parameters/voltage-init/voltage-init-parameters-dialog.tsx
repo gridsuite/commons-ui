@@ -22,7 +22,6 @@ export function VoltageInitParametersEditionDialog({
     name,
     description,
     activeDirectory,
-    language,
     isDeveloperMode = false,
 }: Readonly<ParametersEditionDialogProps>) {
     const voltageInitMethods = useVoltageInitParametersForm({
@@ -48,7 +47,6 @@ export function VoltageInitParametersEditionDialog({
                 ...voltageInitMethods.formMethods,
                 validationSchema: voltageInitMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             disabledSave={isDisabledValidationButton(errors)}
             slotProps={{
