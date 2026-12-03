@@ -28,5 +28,5 @@ jobs:
       githubappId: ${{ vars.GRIDSUITE_ACTIONS_APPID }}
       patchVersion: ${{ github.event.inputs.patchVersion }}
     secrets:
-      VERSIONBUMP_GHAPP_PRIVATE_KEY: ${{ secrets.VERSIONBUMP_GHAPP_PRIVATE_KEY }}
+      # VERSIONBUMP_GHAPP_PRIVATE_KEY: ${{ secrets.VERSIONBUMP_GHAPP_PRIVATE_KEY }}
       sonar-token: ${{ secrets.SONAR_TOKEN }}
