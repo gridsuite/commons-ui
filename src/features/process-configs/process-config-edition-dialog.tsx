@@ -10,17 +10,18 @@ import { SubmitHandler, useWatch } from 'react-hook-form';
 import { CustomMuiDialog } from '../../components';
 import { useSnackMessage } from '../../hooks';
 import {
+    ElementType,
     FieldConstants,
     isDisabledValidationButton,
     isOnlyNameOrDescriptionModified,
     snackWithFallback,
 } from '../../utils';
 import { updateElement } from '../../services';
-import { ProcessType } from './common';
 import {
     getProcessConfigBackendFromFormData,
     type ProcessConfigEditionDialogProps,
     type ProcessConfigFormValues,
+    ProcessType,
 } from './common';
 import { ProcessConfigForm } from './form/process-config-form';
 import { useProcessConfigForm } from './form/hooks/useProcessConfigForm';
@@ -29,6 +30,7 @@ const PROCESS_CONFIG_EDIT_TITLE_IDS: Record<string, string> = {
     [ProcessType.LOADFLOW]: 'process_config/editLFProcessConfigTitle',
     [ProcessType.SECURITY_ANALYSIS]: 'process_config/editSAProcessConfigTitle',
     [ProcessType.SHORT_CIRCUIT]: 'process_config/editSCProcessConfigTitle',
+    [ProcessType.PCC_MIN]: 'process_config/editPccMinProcessConfigTitle',
 };
 
 export function ProcessConfigEditionDialog({
@@ -61,10 +63,14 @@ export function ProcessConfigEditionDialog({
         async (values) => {
             try {
                 if (isOnlyNameOrDescriptionModified(formMethods.getValues(), formMethods.formState.defaultValues)) {
-                    await updateElement(processConfigUuid, {
-                        elementName: values[FieldConstants.NAME] ?? '',
-                        description: values[FieldConstants.DESCRIPTION] ?? '',
-                    });
+                    await updateElement(
+                        processConfigUuid,
+                        {
+                            elementName: values[FieldConstants.NAME] ?? '',
+                            description: values[FieldConstants.DESCRIPTION] ?? '',
+                        },
+                        ElementType.PROCESS_CONFIG
+                    );
                 } else {
                     await updateProcessConfig(
                         processConfigUuid,
