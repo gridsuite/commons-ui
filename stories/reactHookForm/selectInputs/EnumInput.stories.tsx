@@ -11,7 +11,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { EnumInput, CustomFormProvider } from '../../../src';
 
-function Form({ children }: PropsWithChildren) {
+function Form({ isReadOnly = false, children }: PropsWithChildren<{ isReadOnly: boolean }>) {
     const methods = useForm({ defaultValues: { level: 'medium' } });
     return (
         <CustomFormProvider
@@ -19,6 +19,7 @@ function Form({ children }: PropsWithChildren) {
             validationSchema={yup.object().shape({
                 level: yup.string().required(),
             })}
+            isReadOnly={isReadOnly}
         >
             {children}
         </CustomFormProvider>
@@ -41,8 +42,8 @@ const meta = {
         ],
     },
     decorators: [
-        (Story) => (
-            <Form>
+        (Story, { parameters }) => (
+            <Form isReadOnly={parameters.isReadOnly}>
                 <Story />
             </Form>
         ),
@@ -54,3 +55,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Small: Story = {};
 export const Medium: Story = { args: { size: 'medium' } };
+export const ReadOnly: Story = { parameters: { isReadOnly: true } };
+export const DisabledReadOnly: Story = { args: { disabled: true }, parameters: { isReadOnly: true } };
