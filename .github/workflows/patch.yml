@@ -1,0 +1,32 @@
+name: Patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      releaseBranch:
+        description: Patch branch (patch-vX.Y)
+        required: true
+        type: string
+      patchVersion:
+        description: Patch version (X.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  # permission for npm error Provenance generation in GitHub Actions requires "write" access to the "id-token" permission
+  # permission must be reset here otherwise we get the following error:
+  # > The workflow is not valid. Error calling workflow. The workflow is requesting # 'id-token: write', but is only allowed 'id-token: none'.
+  # Also needed to use npmjs "Trusted Publishers"
+  id-token: write
+
+jobs:
+  run-patch:
+    uses: powsybl/github-ci/.github/workflows/patch-frontend-lib-generic.yml@753b5279cffe1119f54e49191c46bbff047fce36
+    with:
+      releaseBranch: ${{ github.event.inputs.releaseBranch }}
+      githubappId: ${{ vars.GRIDSUITE_ACTIONS_APPID }}
+      patchVersion: ${{ github.event.inputs.patchVersion }}
+    secrets:
+      # VERSIONBUMP_GHAPP_PRIVATE_KEY: ${{ secrets.VERSIONBUMP_GHAPP_PRIVATE_KEY }}
+      sonar-token: ${{ secrets.SONAR_TOKEN }}
