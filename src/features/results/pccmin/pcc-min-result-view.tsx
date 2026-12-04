@@ -10,22 +10,27 @@ import type { DisplayedColumnsChangedEvent, GridReadyEvent } from 'ag-grid-commu
 import type { TablePaginationProps } from '@mui/material';
 import { CustomTablePagination } from '../../../components';
 import { RESULT_PAGE_OPTIONS } from '../common/utils';
-import { PccMinResultTable } from './pcc-min-result-table';
-import type { PccMinResultViewProps } from './pcc-min-result.type';
+import { PccMinResultTable, PccMinResultTableProps } from './pcc-min-result-table';
+import { ResultsPaginationInput } from '../common';
+
+export interface PccMinResultViewProps extends PccMinResultTableProps {
+    pagination: ResultsPaginationInput;
+    customTablePaginationProps?: Record<string, unknown>;
+}
 
 export function PccMinResultView({
     result,
+    columnDefs,
     isFetching,
     computationStatus,
     hasColumnFilters,
     pagination,
-    onVoltageLevelClick,
     onCsvHeadersChange,
     onCsvButtonDisabledChange,
     onGridReady,
     onDisplayedColumnsChanged,
     customTablePaginationProps,
-}: PccMinResultViewProps) {
+}: Readonly<PccMinResultViewProps>) {
     const { count, page, rowsPerPage, onPageChange, onRowsPerPageChange } = pagination;
 
     const handlePageChange = useCallback<NonNullable<TablePaginationProps['onPageChange']>>(
@@ -42,10 +47,10 @@ export function PccMinResultView({
         <>
             <PccMinResultTable
                 result={result}
+                columnDefs={columnDefs}
                 isFetching={isFetching}
                 computationStatus={computationStatus}
                 hasColumnFilters={hasColumnFilters}
-                onVoltageLevelClick={onVoltageLevelClick}
                 onCsvHeadersChange={onCsvHeadersChange}
                 onCsvButtonDisabledChange={onCsvButtonDisabledChange}
                 onGridReady={onGridReady as (event: GridReadyEvent) => void}
