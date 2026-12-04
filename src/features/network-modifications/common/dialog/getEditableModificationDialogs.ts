@@ -238,6 +238,10 @@ import {
     staticVarCompensatorCreationEmptyFormData,
     staticVarCompensatorDtoToForm,
     staticVarCompensatorCreationFormToDto,
+    staticVarCompensatorModificationFormSchema,
+    staticVarCompensatorModificationEmptyFormData,
+    staticVarCompensatorModificationDtoToForm,
+    staticVarCompensatorModificationFormToDto,
 } from '../../static-var-compensator';
 import {
     TabularModificationType,
@@ -822,6 +826,26 @@ export const getEditableModificationDialogs = (
                 dialogWidth: 'md',
                 unscrollableFullHeight: true,
                 removeOptional: false,
+                tabsProps: {
+                    defaultTab: StaticVarCompensatorDialogTab.CONNECTIVITY_TAB,
+                    tabFields: STATIC_VAR_COMPENSATOR_TAB_FIELDS,
+                },
+            },
+        ],
+        [
+            ModificationType.STATIC_VAR_COMPENSATOR_MODIFICATION,
+            {
+                formSchema: staticVarCompensatorModificationFormSchema,
+                emptyFormData: staticVarCompensatorModificationEmptyFormData,
+                dtoToForm: (dto) => staticVarCompensatorModificationDtoToForm(dto, false),
+                formToDto: staticVarCompensatorModificationFormToDto,
+                errorHeaderId: 'StaticVarCompensatorModificationError',
+                titleId: 'ModifyStaticVarCompensator',
+                ModificationForm: StaticVarCompensatorForm,
+                dialogWidth: 'md',
+                unscrollableFullHeight: true,
+                isModification: true,
+                removeOptional: true,
                 tabsProps: {
                     defaultTab: StaticVarCompensatorDialogTab.CONNECTIVITY_TAB,
                     tabFields: STATIC_VAR_COMPENSATOR_TAB_FIELDS,
