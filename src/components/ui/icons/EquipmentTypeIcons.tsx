@@ -7,7 +7,7 @@
 
 import { SvgIconProps } from '@mui/material';
 import { ComponentType } from 'react';
-import { EquipmentType } from '@gridsuite/commons-ui';
+import { EquipmentType } from '../../../utils/types/equipmentType';
 import {
     BatteryIcon,
     BoundaryLineIcon,
