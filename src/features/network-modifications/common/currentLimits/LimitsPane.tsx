@@ -149,7 +149,7 @@ export function LimitsPane({
                         <InputWithPopupConfirmation
                             Input={SwitchInput}
                             name={`${id}.${FieldConstants.ENABLE_OLG_MODIFICATION}`}
-                            label='Edit'
+                            label="Edit"
                             shouldOpenPopup={() => olgEditable}
                             onValueChange={resetOLGs}
                             message={equipmentPresent ? 'disableOLGeditionByReplace' : 'disableOLGedition'}
