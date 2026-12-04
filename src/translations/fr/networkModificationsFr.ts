@@ -544,6 +544,8 @@ export const networkModificationsFr = {
     builtNodeTooltipVlTopoModif: 'Liste des organes de coupure tenant compte de toutes les modifications réalisées',
     notBuiltNodeTooltipVlTopoModif:
         "Liste des organes de coupure d'après le dernier nœud réalisé de la branche courante",
+    builtNodeTooltipMoveFeederBays: 'Liste des départs tenant compte de toutes les modifications réalisées',
+    notBuiltNodeTooltipMoveFeederBays: "Liste des départs d'après le dernier nœud réalisé de la branche courante",
     Undefined: 'Non défini',
 
     // Generation dispatch
