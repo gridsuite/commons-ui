@@ -9,7 +9,13 @@ import { Box, Button, Grid, Slider, TextField, Tooltip, Typography } from '@mui/
 import { FormattedMessage, useIntl } from 'react-intl';
 import { InfoOutlined } from '@mui/icons-material';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { AutocompleteInput, SelectInput, SwitchInput, useCustomFormContext } from '../../../../components/ui';
+import {
+    AutocompleteInput,
+    SelectInput,
+    SwitchInput,
+    TextInput,
+    useCustomFormContext,
+} from '../../../../components/ui';
 import { areIdsEqual, FieldConstants, getObjectId, Option } from '../../../../utils';
 import { GridSection } from '../../../../components/composite/grid/grid-section';
 import { filledTextField } from '../../common';
@@ -40,6 +46,7 @@ export interface VoltageLevelSectionCreationFormProps {
     isSymmetricalNbBusBarSections?: boolean;
     isNotFoundOrNotSupported?: boolean;
     PositionDiagramPane?: PositionDiagramPaneType;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function VoltageLevelSectionCreationForm({
@@ -48,6 +55,7 @@ export function VoltageLevelSectionCreationForm({
     isSymmetricalNbBusBarSections = false,
     isNotFoundOrNotSupported = false,
     PositionDiagramPane,
+    equipmentIdPrefilled = true,
 }: Readonly<VoltageLevelSectionCreationFormProps>) {
     const intl = useIntl();
     const { isNodeBuilt, isUpdate } = useCustomFormContext();
@@ -64,7 +72,7 @@ export function VoltageLevelSectionCreationForm({
     // e.g. when this form is used outside of a study (GridExplore)
     const isFreeInputMode = !busBarSectionInfos;
 
-    const voltageLevelIdField = (
+    const voltageLevelIdField = equipmentIdPrefilled ? (
         <TextField
             size="small"
             fullWidth
@@ -78,6 +86,8 @@ export function VoltageLevelSectionCreationForm({
             disabled
             {...filledTextField}
         />
+    ) : (
+        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
     );
     const switchValue = useWatch({ name: FieldConstants.NEW_SWITCH_STATES });
 

@@ -11,7 +11,7 @@ import { useWatch } from 'react-hook-form';
 import { Box, Button, Grid, Stack, TextField } from '@mui/material';
 import { PublishedWithChanges } from '@mui/icons-material';
 import { ICellRendererParams } from 'ag-grid-community';
-import { CustomAGGrid, SeparatorCellRenderer, useCustomFormContext } from '../../../../../components';
+import { CustomAGGrid, SeparatorCellRenderer, TextInput, useCustomFormContext } from '../../../../../components';
 import { ConnectionCellRenderer } from './ConnectionCellRender';
 import { filledTextField } from '../../../common';
 import { CURRENT_CONNECTION_STATUS, PREV_CONNECTION_STATUS, SWITCH_ID, TOPOLOGY_MODIFICATION_TABLE } from './constants';
@@ -28,6 +28,7 @@ interface VoltageLevelTopologyModificationFormProps {
     switchesToModify?: SwitchDto[];
     isModification?: boolean;
     isPreviousStatusEnabled?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
 const SEPARATOR_TYPE = 'SEPARATOR';
@@ -58,6 +59,7 @@ export function VoltageLevelTopologyModificationForm({
     switchesToModify = [],
     isModification = false,
     isPreviousStatusEnabled = false,
+    equipmentIdPrefilled = true,
 }: Readonly<VoltageLevelTopologyModificationFormProps>) {
     const intl = useIntl();
     const { setValue, getValues, isNodeBuilt, isReadOnly } = useCustomFormContext();
@@ -213,17 +215,25 @@ export function VoltageLevelTopologyModificationForm({
         <Stack sx={{ height: '100%', minHeight: 0 }}>
             <Grid container spacing={2} sx={{ width: '100%' }}>
                 <Grid size={4}>
-                    <TextField
-                        fullWidth
-                        label="ID"
-                        value={equipmentId ?? ''}
-                        size="small"
-                        slotProps={{
-                            input: { readOnly: true },
-                        }}
-                        disabled
-                        {...filledTextField}
-                    />
+                    {equipmentIdPrefilled ? (
+                        <TextField
+                            fullWidth
+                            label="ID"
+                            value={equipmentId ?? ''}
+                            size="small"
+                            slotProps={{
+                                input: { readOnly: true },
+                            }}
+                            disabled
+                            {...filledTextField}
+                        />
+                    ) : (
+                        <TextInput
+                            name={FieldConstants.EQUIPMENT_ID}
+                            label="ID"
+                            formProps={{ autoFocus: true, ...filledTextField }}
+                        />
+                    )}
                 </Grid>
                 <Grid
                     size={8}
