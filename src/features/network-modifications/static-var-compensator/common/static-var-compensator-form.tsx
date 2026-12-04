@@ -18,7 +18,7 @@ import { StaticVarCompensatorDialogTab } from './static-var-compensator-tab-util
 
 export interface StaticVarCompensatorFormProps extends Omit<StaticVarCompensatorTabsContentProps, 'tabIndex'> {
     useTabsReturn: UseTabsReturn<StaticVarCompensatorDialogTab>;
-    equipmentIdPrefilled: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function StaticVarCompensatorForm({
