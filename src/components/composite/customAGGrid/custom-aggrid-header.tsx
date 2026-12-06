@@ -17,21 +17,17 @@ import { CustomAggridFilter } from './custom-aggrid-filters/custom-aggrid-filter
 
 const styles = {
     displayName: {
+        flex: 1,
         minWidth: 0,
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
     },
-    // icons keep their size, only the name is truncated when the column is too narrow
     titleAdornment: {
         display: 'flex',
         alignItems: 'center',
         gap: 0.5,
         ml: 0.5,
-        flexShrink: 0,
-    },
-    sortIcon: {
-        flexShrink: 0,
     },
     titleContainer: {
         minWidth: 0,
@@ -116,7 +112,7 @@ export function CustomHeaderComponent<F extends CustomAggridFilterParams, T>({
                             <Grid sx={styles.displayName}>{displayName}</Grid>
                             {titleAdornment && <Grid sx={styles.titleAdornment}>{titleAdornment}</Grid>}
                             {sortParams && (
-                                <Grid sx={styles.sortIcon}>
+                                <Grid>
                                     <CustomAggridSort
                                         colId={column.getId()}
                                         sortParams={sortParams}
