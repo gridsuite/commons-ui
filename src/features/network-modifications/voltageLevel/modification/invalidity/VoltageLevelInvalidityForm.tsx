@@ -8,7 +8,7 @@
 
 import { Box, Grid } from '@mui/material';
 import { useCallback } from 'react';
-import { useFormContext, useWatch } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { CheckboxNullableInput, GridSection, SelectInput } from '../../../../../components';
 import { FieldConstants } from '../../../../../utils';
@@ -26,13 +26,9 @@ export interface VoltageLevelInvalidityFormProps {
 export function VoltageLevelInvalidityForm({ voltageLevelToModify }: Readonly<VoltageLevelInvalidityFormProps>) {
     const intl = useIntl();
     const { setValue } = useFormContext();
-    const invalidityOn = useWatch({ name: FieldConstants.INVALIDITY_ON });
-    const invalidityType = useWatch({ name: FieldConstants.INVALIDITY_TYPE });
 
     const previousInvalidityType = voltageLevelToModify?.invalidityType;
     const previousInvalidityTypeLabel = getVoltageLevelInvalidityTypeLabel(previousInvalidityType);
-
-    const showInvalidityType = invalidityOn ?? (previousInvalidityType != null || invalidityType != null);
 
     const handleInvalidityOnChange = useCallback(
         (newInvalidityOn: boolean | null) => {
@@ -63,20 +59,18 @@ export function VoltageLevelInvalidityForm({ voltageLevelToModify }: Readonly<Vo
                         onChange={handleInvalidityOnChange}
                     />
                 </Grid>
-                {showInvalidityType && (
-                    <Grid size={4}>
-                        <SelectInput
-                            name={FieldConstants.INVALIDITY_TYPE}
-                            label="VoltageLevelInvalidityType"
-                            options={VOLTAGE_LEVEL_INVALIDITY_TYPES}
-                            fullWidth
-                            size="small"
-                            previousValue={
-                                previousInvalidityTypeLabel && intl.formatMessage({ id: previousInvalidityTypeLabel })
-                            }
-                        />
-                    </Grid>
-                )}
+                <Grid size={4}>
+                    <SelectInput
+                        name={FieldConstants.INVALIDITY_TYPE}
+                        label="VoltageLevelInvalidityType"
+                        options={VOLTAGE_LEVEL_INVALIDITY_TYPES}
+                        fullWidth
+                        size="small"
+                        previousValue={
+                            previousInvalidityTypeLabel && intl.formatMessage({ id: previousInvalidityTypeLabel })
+                        }
+                    />
+                </Grid>
             </Grid>
         </Box>
     );
