@@ -23,6 +23,10 @@ import {
 import { FieldType } from '../../../../utils/types/fieldType';
 import { VoltageLevelModificationDto } from './voltageLevelModification.types';
 import { BbsMeasurementItem } from '../../common';
+import {
+    getVoltageLevelInvalidityValidationSchemaObject,
+    voltageLevelInvalidityEmptyFormData,
+} from './invalidity/voltageLevelInvalidity.utils';
 
 export const voltageLevelModificationFormSchema = object()
     .shape({
@@ -55,6 +59,7 @@ export const voltageLevelModificationFormSchema = object()
             .nullable()
             .min(0, SHORT_CIRCUIT_CURRENT_LIMIT_MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
     })
+    .concat(getVoltageLevelInvalidityValidationSchemaObject())
     .concat(modificationPropertiesSchema);
 
 export type VoltageLevelModificationFormData = InferType<typeof voltageLevelModificationFormSchema>;
@@ -68,6 +73,7 @@ export const voltageLevelModificationEmptyFormData: VoltageLevelModificationForm
     highVoltageLimit: null,
     lowShortCircuitCurrentLimit: null,
     highShortCircuitCurrentLimit: null,
+    ...voltageLevelInvalidityEmptyFormData,
     AdditionalProperties: [],
 };
 
@@ -86,6 +92,8 @@ export const voltageLevelModificationFormToDto = (
     ipMax: toModificationOperation(
         convertOutputValue(FieldType.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT, formData.highShortCircuitCurrentLimit)
     ),
+    invalidityOn: toModificationOperation(formData.invalidityOn),
+    invalidityType: toModificationOperation(formData.invalidityType),
     properties: toModificationProperties(formData),
 });
 
@@ -103,6 +111,8 @@ export const voltageLevelModificationDtoToForm = (
         convertInputValue(FieldType.LOW_SHORT_CIRCUIT_CURRENT_LIMIT, voltageLevelDto.ipMin?.value) ?? null,
     highShortCircuitCurrentLimit:
         convertInputValue(FieldType.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT, voltageLevelDto.ipMax?.value) ?? null,
+    invalidityOn: voltageLevelDto.invalidityOn?.value ?? null,
+    invalidityType: voltageLevelDto.invalidityType?.value ?? null,
     ...getPropertiesFromModification(voltageLevelDto.properties, includePreviousValues),
 });
 
