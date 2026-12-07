@@ -194,4 +194,10 @@ export const filterExpertFr = {
     breaker: 'Disjoncteur',
     loadBreaker: 'Interrupteur',
     disconnector: 'Sectionneur',
+    switchState: 'État',
+    opened: 'Ouvert',
+    closed: 'Fermé',
+    onlyCouplingSwitch: 'Couplage uniquement',
+    onlyCouplingSwitchesMessage:
+        'Sélectionne les organes de coupure participant à relier uniquement des sections de barre entre elles',
 };

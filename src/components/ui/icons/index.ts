@@ -22,3 +22,5 @@ export {
     LoadBreakerSwitchOpenIcon,
     LoadBreakerSwitchUndeterminedIcon,
 } from './SwitchIcons';
+
+export { EQUIPMENT_TYPE_ICONS } from './EquipmentTypeIcons';
