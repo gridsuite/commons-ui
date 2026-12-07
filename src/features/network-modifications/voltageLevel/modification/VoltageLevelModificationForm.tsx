@@ -19,6 +19,7 @@ import {
 } from '../../common/measurements/BusbarSectionVoltageMeasurementsForm';
 import { AutocompleteInput, FloatInput, TextInput } from '../../../../components';
 import { GridSection } from '../../../../components/composite/grid/grid-section';
+import { VoltageLevelInvalidityForm } from './invalidity/VoltageLevelInvalidityForm';
 
 enum VoltageLevelModificationTab {
     CHARACTERISTICS_TAB = 0,
@@ -166,6 +167,7 @@ export function VoltageLevelModificationForm({
                     </Grid>
                 </Box>
                 <Box hidden={tabIndex !== VoltageLevelModificationTab.STATE_ESTIMATION_TAB}>
+                    <VoltageLevelInvalidityForm voltageLevelToModify={voltageLevelToModify} />
                     <GridSection title="MeasurementsSection" />
                     <BusbarSectionVoltageMeasurementsForm busbarSections={busbarSections} />
                 </Box>
