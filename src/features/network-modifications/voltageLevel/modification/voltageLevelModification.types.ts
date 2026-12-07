@@ -9,6 +9,7 @@ import { UUID } from 'node:crypto';
 import { AttributeModification, ModificationType } from '../../../../utils';
 import { Property } from '../../common';
 import { SwitchKind } from '../creation/voltageLevelCreation.types';
+import { VoltageLevelInvalidityType } from './invalidity/voltageLevelInvalidity.types';
 
 export interface BusbarSectionVMeasurementDto {
     busbarSectionId: string;
@@ -34,6 +35,7 @@ export interface VoltageLevelDto {
     switchKinds: SwitchKind[] | null;
     isSymmetrical: boolean | null;
     identifiableShortCircuit: IdentifiableShortCircuitDto | null;
+    invalidityType?: VoltageLevelInvalidityType;
     properties: Record<string, string> | null;
 }
 
@@ -49,4 +51,6 @@ export interface VoltageLevelModificationDto {
     properties?: Property[] | null;
     type?: ModificationType;
     busbarSectionVMeasurements?: BusbarSectionVMeasurementDto[] | null;
+    invalidityOn?: AttributeModification<boolean> | null;
+    invalidityType?: AttributeModification<VoltageLevelInvalidityType> | null;
 }
