@@ -54,7 +54,7 @@ function checkAndTranslateIfNecessary(
     );
 }
 
-function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs): string | null {
+function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs) {
     const message = checkAndTranslateIfNecessary(
         intlRef,
         snackInputs.messageTxt,
@@ -68,17 +68,12 @@ function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs): s
         snackInputs.headerValues
     );
 
-    let fullMessage = '';
-    if (header) {
-        fullMessage += header;
-    }
-    if (message) {
-        if (header) {
-            fullMessage += '\n';
-        }
-        fullMessage += message;
-    }
-    return fullMessage;
+    return (
+        <div>
+            {header && <strong>{header}</strong>}
+            {message && <div>{message}</div>}
+        </div>
+    );
 }
 
 export function useSnackMessage(): UseSnackMessageReturn {
@@ -88,9 +83,6 @@ export function useSnackMessage(): UseSnackMessageReturn {
     const enqueue = useCallback(
         (snackInputs: SnackInputs, variant: BaseVariant) => {
             const message = makeMessage(intlRef, snackInputs);
-            if (message === null) {
-                return undefined;
-            }
             return enqueueSnackbar(message, {
                 ...snackInputs,
                 variant,
