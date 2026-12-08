@@ -8,7 +8,7 @@
 import * as yup from 'yup';
 import { NumberSchema, Schema } from 'yup';
 import { CHARACTERISTICS_CHOICES } from '../../shunt-compensator';
-import { STANDBY_AUTOMATON_ACTIONS, VOLTAGE_REGULATION_MODES } from './constants';
+import { VOLTAGE_REGULATION_MODES } from './constants';
 import { FieldConstants, MUST_BE_GREATER_OR_EQUAL_TO_ZERO } from '../../../../utils';
 
 export const getStandbyAutomatonEmptyFormData = (id = FieldConstants.AUTOMATON) => ({
@@ -121,24 +121,11 @@ export const computeQ0 = (b0?: number | null, nominalV?: number | null): number 
 
 /**
  * Modification: every field is nullable (null = unchanged).
- * STAND_BY_AUTOMATON_ACTION: see STANDBY_AUTOMATON_ACTIONS.
- * The automaton values are required only when it is added, i.e. when it does not exist yet on the equipment:
- * this information is given by the form context `hasStandbyAutomaton`.
+ * STAND_BY_AUTOMATON_ACTION: see STANDBY_AUTOMATON_ACTIONS (constants).
+ * No field is required: when the automaton is added, the missing mandatory values are reported
+ * by the network modification (the target network may differ from the one displayed in the form).
  */
-const isStandbyAutomatonAdded = (action: string | null | undefined, hasStandbyAutomaton: boolean) =>
-    action === STANDBY_AUTOMATON_ACTIONS.ADD_OR_MODIFY.id && !hasStandbyAutomaton;
-
-const requiredIfStandbyAutomatonAdded = (baseSchema: NumberSchema<number | null | undefined>) =>
-    baseSchema
-        .nullable()
-        .when(
-            [FieldConstants.STAND_BY_AUTOMATON_ACTION, '$hasStandbyAutomaton'],
-            ([action, hasStandbyAutomaton], schema) =>
-                isStandbyAutomatonAdded(action, hasStandbyAutomaton) ? schema.required() : schema
-        );
-
 const getFixedPartModificationSchema = (
-    characteristicsChoice: string,
     minField: FieldConstants,
     maxField: FieldConstants,
     lessThanMinError: string,
@@ -147,17 +134,6 @@ const getFixedPartModificationSchema = (
     yup
         .number()
         .nullable()
-        .when(
-            [
-                FieldConstants.STAND_BY_AUTOMATON_ACTION,
-                FieldConstants.CHARACTERISTICS_CHOICE_AUTOMATON,
-                '$hasStandbyAutomaton',
-            ],
-            ([action, choice, hasStandbyAutomaton], schema) =>
-                isStandbyAutomatonAdded(action, hasStandbyAutomaton) && choice === characteristicsChoice
-                    ? schema.required()
-                    : schema
-        )
         .test('fixedPartGreaterThanMin', lessThanMinError, (value, context) => {
             const min = context.parent[minField];
             return !(value != null && min != null && value < min);
@@ -181,35 +157,18 @@ export const getStandbyAutomatonModificationFormValidationSchema = () =>
         [FieldConstants.ADD_STAND_BY_AUTOMATON]: yup.boolean().nullable(),
         [FieldConstants.STAND_BY_AUTOMATON_ACTION]: yup.string().nullable(),
         [FieldConstants.CHARACTERISTICS_CHOICE_AUTOMATON]: yup.string().nullable(),
-        [FieldConstants.STAND_BY_AUTOMATON]: yup
-            .boolean()
-            .nullable()
-            .when(
-                [FieldConstants.STAND_BY_AUTOMATON_ACTION, '$hasStandbyAutomaton'],
-                ([action, hasStandbyAutomaton], schema) =>
-                    isStandbyAutomatonAdded(action, hasStandbyAutomaton) ? schema.required() : schema
-            ),
-        [FieldConstants.LOW_VOLTAGE_SET_POINT]: requiredIfStandbyAutomatonAdded(
-            yup.number().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO)
-        ),
-        [FieldConstants.HIGH_VOLTAGE_SET_POINT]: requiredIfStandbyAutomatonAdded(
-            yup.number().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO)
-        ),
-        [FieldConstants.LOW_VOLTAGE_THRESHOLD]: requiredIfStandbyAutomatonAdded(
-            yup.number().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO)
-        ),
-        [FieldConstants.HIGH_VOLTAGE_THRESHOLD]: requiredIfStandbyAutomatonAdded(
-            yup.number().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO)
-        ),
+        [FieldConstants.STAND_BY_AUTOMATON]: yup.boolean().nullable(),
+        [FieldConstants.LOW_VOLTAGE_SET_POINT]: yup.number().nullable().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
+        [FieldConstants.HIGH_VOLTAGE_SET_POINT]: yup.number().nullable().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
+        [FieldConstants.LOW_VOLTAGE_THRESHOLD]: yup.number().nullable().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
+        [FieldConstants.HIGH_VOLTAGE_THRESHOLD]: yup.number().nullable().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
         [FieldConstants.B0]: getFixedPartModificationSchema(
-            CHARACTERISTICS_CHOICES.SUSCEPTANCE.id,
             FieldConstants.MIN_S_AUTOMATON,
             FieldConstants.MAX_S_AUTOMATON,
             'StaticVarCompensatorErrorSFixLessThanSMin',
             'StaticVarCompensatorErrorSFixGreaterThanSMax'
         ),
         [FieldConstants.Q0]: getFixedPartModificationSchema(
-            CHARACTERISTICS_CHOICES.Q_AT_NOMINAL_V.id,
             FieldConstants.MIN_Q_AUTOMATON,
             FieldConstants.MAX_Q_AUTOMATON,
             'StaticVarCompensatorErrorQFixLessThanQMin',
