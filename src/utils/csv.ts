@@ -8,7 +8,7 @@
 import Papa from 'papaparse';
 import { getCsvDelimiter } from './langs';
 
-const UTF8_BOM = '﻿';
+const UTF8_BOM = '\uFEFF';
 const CSV_EXTENSION = '.csv';
 
 export interface DownloadCsvParams {
