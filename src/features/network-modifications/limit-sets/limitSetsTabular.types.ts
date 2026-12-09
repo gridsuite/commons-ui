@@ -51,7 +51,7 @@ export type LimitSetsTabularModificationDto = {
     stashed: boolean;
     type: string;
     uuid: UUID;
-    csvFilename: string;
+    csvFilename?: string;
 };
 
 /** Payload sent to the back-end for a limit sets tabular modification. */

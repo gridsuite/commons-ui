@@ -22,13 +22,11 @@ import {
     DefaultCellRenderer,
     InputWithPopupConfirmation,
     IntegerInput,
-    NumericEditor,
-    suppressNonNumericKeyboardEvent,
     useCustomFormContext,
 } from '../../../components';
 import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
-import { TABULAR_BOOLEAN, TABULAR_ENUM, TABULAR_NUMBER, TabularFieldConstants } from '../tabular/tabular.constants';
+import { TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
 import { isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
 import {
@@ -36,6 +34,7 @@ import {
     LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS,
     LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS,
 } from './limitSetsTabular.constants';
+import { getTabularFieldTypeColDef } from '../tabular';
 
 export interface LimitSetsTabularModificationFormProps {
     dataFetching?: boolean;
@@ -242,30 +241,11 @@ export function LimitSetsTabularModificationForm({
                     field: id,
                     pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
                     headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
-                    cellRenderer: type === TABULAR_BOOLEAN ? 'agCheckboxCellRenderer' : DefaultCellRenderer,
                     editable: !isReadOnly,
                     singleClickEdit: true,
                 };
 
-                switch (type) {
-                    case TABULAR_BOOLEAN:
-                        columnDef.cellDataType = TABULAR_BOOLEAN;
-                        columnDef.cellEditor = 'agCheckboxCellEditor';
-                        break;
-                    case TABULAR_NUMBER:
-                        columnDef.cellDataType = TABULAR_NUMBER;
-                        columnDef.cellEditor = NumericEditor;
-                        columnDef.cellEditorParams = { allowNegativeValues: true };
-                        columnDef.suppressKeyboardEvent = suppressNonNumericKeyboardEvent;
-                        break;
-                    case TABULAR_ENUM:
-                        columnDef.cellDataType = 'text';
-                        columnDef.cellEditor = 'agSelectCellEditor';
-                        columnDef.cellEditorParams = { values: [null, ...(options ?? [])] };
-                        break;
-                    default:
-                        break;
-                }
+                Object.assign(columnDef, getTabularFieldTypeColDef(type, options));
 
                 return columnDef;
             }),

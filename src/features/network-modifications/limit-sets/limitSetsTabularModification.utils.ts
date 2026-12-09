@@ -44,7 +44,7 @@ export const limitSetsTabularModificationFormSchema = yup
             .max(MAX_AMOUNT_TEMPORARY_LIMITS, AMOUNT_TEMPORARY_LIMITS_ERROR)
             .required(),
         [TabularFieldConstants.MODIFICATIONS_TABLE]: yup.array().min(1, MODIFICATIONS_REQUIRED_TAB_ERROR).required(),
-        [TabularFieldConstants.CSV_FILENAME]: yup.string().nullable().required(),
+        [TabularFieldConstants.CSV_FILENAME]: yup.string().nullable(),
     })
     .required();
 

@@ -7,6 +7,7 @@
  */
 
 import { v4 as uuid4 } from 'uuid';
+import { ColDef } from 'ag-grid-community';
 import {
     CONNECTION_DIRECTIONS,
     ENERGY_SOURCES,
@@ -39,6 +40,7 @@ import {
     TabularFormType,
     transformProperties,
 } from './tabular.utils';
+import { NumericEditor, suppressNonNumericKeyboardEvent } from '../../../components';
 
 const REACTIVE_CAPABILITY_CURVE_FIELDS: TabularField[] = [
     { id: TabularFieldConstants.REACTIVE_CAPABILITY_CURVE, required: true, type: TABULAR_BOOLEAN },
@@ -261,3 +263,25 @@ export const tabularCreationFormToDto = (form: TabularFormType): TabularFormDto 
         properties: form[TabularFieldConstants.TABULAR_PROPERTIES],
     };
 };
+
+export function getTabularFieldTypeColDef(type: TabularField['type'], options?: string[]): ColDef {
+    switch (type) {
+        case TABULAR_BOOLEAN:
+            return { cellDataType: TABULAR_BOOLEAN };
+        case TABULAR_NUMBER:
+            return {
+                cellDataType: TABULAR_NUMBER,
+                cellEditor: NumericEditor,
+                cellEditorParams: { allowNegativeValues: true },
+                suppressKeyboardEvent: suppressNonNumericKeyboardEvent,
+            };
+        case TABULAR_ENUM:
+            return {
+                cellDataType: 'text',
+                cellEditor: 'agSelectCellEditor',
+                cellEditorParams: { values: [null, ...(options ?? [])] },
+            };
+        default:
+            return {};
+    }
+}
