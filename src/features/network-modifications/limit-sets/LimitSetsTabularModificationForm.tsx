@@ -28,13 +28,12 @@ import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transfor
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
 import { TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
-import { isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
+import { getTabularFieldTypeColDef, isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
 import {
     LIMIT_SETS_TABULAR_MODIFICATION_EQUIPMENT_TYPES,
     LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS,
     LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS,
 } from './limitSetsTabular.constants';
-import { getTabularFieldTypeColDef } from '../tabular';
 
 export interface LimitSetsTabularModificationFormProps {
     dataFetching?: boolean;
@@ -236,19 +235,18 @@ export function LimitSetsTabularModificationForm({
 
     const columnDefs = useMemo<ColDef[]>(
         () =>
-            csvColumns.map(({ id, name, type, index, options }) => {
-                const columnDef: ColDef = {
-                    field: id,
-                    pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
-                    headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
-                    editable: !isReadOnly,
-                    singleClickEdit: true,
-                };
-
-                Object.assign(columnDef, getTabularFieldTypeColDef(type, options));
-
-                return columnDef;
-            }),
+            csvColumns.map(({ id, name, type, index, options }) => ({
+                field: id,
+                pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
+                headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
+                editable: !isReadOnly,
+                singleClickEdit: true,
+                // Force the cell data type from the field definition instead of relying on AG Grid's
+                // type inference from the data: inference is per-column and based on the cell values,
+                // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
+                // whole column (numbers/text instead of checkboxes, and vice versa).
+                ...getTabularFieldTypeColDef(type, options),
+            })),
         [csvColumns, intl, isReadOnly]
     );
 
