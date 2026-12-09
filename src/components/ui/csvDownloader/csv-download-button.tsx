@@ -5,10 +5,10 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+import { useCallback } from 'react';
 import { Button, type ButtonProps } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
-import { useCSVDownloader } from 'react-papaparse';
-import { getCsvDelimiter } from '../../../utils';
+import { downloadCsv } from '../../../utils';
 import { ExportCsvButton } from './export-csv-button';
 
 export interface CsvDownloadButtonProps {
@@ -18,38 +18,31 @@ export interface CsvDownloadButtonProps {
     language?: string;
     // When true, render the shared ExportCsvButton (icon) instead of a plain text Button.
     withExportButton?: boolean;
+    withTooltip?: boolean;
     disabled?: boolean;
     variant?: ButtonProps['variant'];
 }
 
-// Renders a button that downloads a CSV built from `data`. When disabled, the CSVDownloader wrapper
-// is dropped (a disabled button still lets the wrapper catch the click and trigger the download).
 export function CsvDownloadButton({
     labelId,
     data,
     fileName,
     language,
     withExportButton = false,
+    withTooltip = false,
     disabled,
     variant = 'outlined',
 }: Readonly<CsvDownloadButtonProps>) {
-    const { CSVDownloader } = useCSVDownloader();
-
-    const button = withExportButton ? (
-        <ExportCsvButton labelId={labelId} disabled={disabled} />
-    ) : (
-        <Button variant={variant} disabled={disabled}>
-            <FormattedMessage id={labelId} />
-        </Button>
+    const handleClick = useCallback(
+        () => downloadCsv({ data: data(), fileName, language }),
+        [data, fileName, language]
     );
 
-    if (disabled) {
-        return button;
-    }
-
-    return (
-        <CSVDownloader bom data={data} filename={fileName} config={{ delimiter: getCsvDelimiter(language) }}>
-            {button}
-        </CSVDownloader>
+    return withExportButton ? (
+        <ExportCsvButton labelId={labelId} withTooltip={withTooltip} disabled={disabled} onClick={handleClick} />
+    ) : (
+        <Button variant={variant} disabled={disabled} onClick={handleClick}>
+            <FormattedMessage id={labelId} />
+        </Button>
     );
 }
