@@ -97,10 +97,10 @@ export function fetchElementNames(
     const params = new URLSearchParams();
     elementUuids.forEach((id) => {
         params.append('ids', id);
-        if (elementType) {
-            params.append('elementType', elementType);
-        }
     });
+    if (elementType) {
+        params.append('type', elementType);
+    }
 
     const url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/elements/name?${params.toString()}`;
     console.log(url);
