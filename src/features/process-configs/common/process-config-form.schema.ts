@@ -13,6 +13,7 @@ import { processConfigModificationsShape } from './process-config-modifications-
 import type { ProcessConfigMode } from './process-config-form.types';
 import {
     PROCESS_CONFIG_PARAMETER_FIELDS,
+    PROCESS_CONFIG_TYPE_DEFINITIONS,
     getProcessTypesRequiringParameter,
     type ProcessConfigParameterField,
 } from './process-config-type.definitions';
@@ -38,6 +39,8 @@ export function getProcessConfigFormSchema(mode: ProcessConfigMode) {
         parameterFields[field] = parameterField(field);
     });
 
+    const watchedGeneratorsField = PROCESS_CONFIG_TYPE_DEFINITIONS[ProcessType.PCC_MIN].watchedGenerators.field;
+
     return yup.object().shape({
         processType: yup.string().oneOf(Object.values(ProcessType)).required(),
 
@@ -48,6 +51,7 @@ export function getProcessConfigFormSchema(mode: ProcessConfigMode) {
         ...processConfigModificationsShape,
 
         ...parameterFields,
+        [watchedGeneratorsField]: yup.array().of(parameterSelectionSchema).optional(),
 
         ...(mode === 'create'
             ? {
