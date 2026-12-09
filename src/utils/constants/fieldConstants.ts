@@ -78,6 +78,8 @@ export enum FieldConstants {
     HVDC_LINE_LCC_DELETION_SPECIFIC_TYPE = 'HVDC_LINE_WITH_LCC',
     HVDC_LINE_TAB = 'hvdcLineTab',
     ID = 'id',
+    INVALIDITY_ON = 'invalidityOn',
+    INVALIDITY_TYPE = 'invalidityType',
     REGULATING = 'isRegulating',
     LOADFLOW_PARAMETERS = 'loadflowParameters',
     SHORTCIRCUIT_PARAMETERS = 'shortcircuitParameters',
