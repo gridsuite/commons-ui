@@ -384,7 +384,7 @@ export const networkModificationsEn = {
     'menu.modifyByTable': 'Modify by table',
     'menu.createByTable': 'Create by table',
     'menu.deleteByFilter': 'Delete by filter',
-    'menu.multiple.equipment': 'Multiple equipments',
+    'menu.multiple.equipment': 'Multiple equipment',
     'menu.lines.attaching': 'Attaching lines',
     'menu.lines.splitting': 'Splitting lines',
     'menu.generationAndLoad': 'Generation and load',
