@@ -26,8 +26,6 @@ export function downloadCsv({ data, fileName, language }: DownloadCsvParams): vo
     const link = document.createElement('a');
     link.href = url;
     link.download = `${fileName}.csv`;
-    document.body.appendChild(link);
     link.click();
-    link.remove();
     URL.revokeObjectURL(url);
 }
