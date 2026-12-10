@@ -18,7 +18,6 @@ export interface CsvDownloadButtonProps {
     language?: string;
     // When true, render the shared ExportCsvButton (icon) instead of a plain text Button.
     withExportButton?: boolean;
-    withTooltip?: boolean;
     disabled?: boolean;
     variant?: ButtonProps['variant'];
 }
@@ -29,7 +28,6 @@ export function CsvDownloadButton({
     fileName,
     language,
     withExportButton = false,
-    withTooltip = false,
     disabled,
     variant = 'outlined',
 }: Readonly<CsvDownloadButtonProps>) {
@@ -39,7 +37,7 @@ export function CsvDownloadButton({
     );
 
     return withExportButton ? (
-        <ExportCsvButton labelId={labelId} withTooltip={withTooltip} disabled={disabled} onClick={handleClick} />
+        <ExportCsvButton labelId={labelId} disabled={disabled} onClick={handleClick} />
     ) : (
         <Button variant={variant} disabled={disabled} onClick={handleClick}>
             <FormattedMessage id={labelId} />
