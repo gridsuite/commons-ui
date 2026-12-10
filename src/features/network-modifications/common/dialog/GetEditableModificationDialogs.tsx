@@ -342,7 +342,7 @@ const getLineAttachToVoltageLevelExtraFormProps = () => ({
 });
 
 /** Creates dialog configurations using the current locale. */
-export const getEditableModificationDialogs = (
+export const GetEditableModificationDialogs = (
     intl: IntlShape
 ): Map<ModificationType, SpecificModificationDialogProps> => {
     return new Map<ModificationType, SpecificModificationDialogProps>([
