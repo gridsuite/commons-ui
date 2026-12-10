@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { type ChangeEvent, useCallback, useRef, useState } from 'react';
+import { type ChangeEvent, useCallback, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Button, Grid, Tooltip, Typography } from '@mui/material';
 import Papa, { type ParseConfig, type ParseResult } from 'papaparse';
@@ -59,7 +59,6 @@ export function CsvPicker<TData = unknown>({
     getTableData,
 }: CsvPickerProps<TData>) {
     const intl = useIntl();
-    const fileInputRef = useRef<HTMLInputElement>(null);
     const [pendingImport, setPendingImport] = useState<{
         results: ParseResult<TData>;
         file: File;
@@ -104,15 +103,13 @@ export function CsvPicker<TData = unknown>({
     );
 
     const handleFileSelected = useCallback(
-        (event: ChangeEvent<HTMLInputElement>) => {
-            const file = event.target.files?.[0];
+        (e: ChangeEvent<HTMLInputElement>) => {
+            const file = e.target.files?.[0];
             if (!file) {
                 return;
             }
             // Reset so that picking the same file again still triggers a change event
-            if (fileInputRef.current) {
-                fileInputRef.current.value = '';
-            }
+            e.target.value = '';
             Papa.parse<TData>(file, {
                 header: true,
                 skipEmptyLines: true,
@@ -148,7 +145,6 @@ export function CsvPicker<TData = unknown>({
                         <Button component="label" variant={selectedFile ? 'contained' : 'text'} disabled={disabled}>
                             <FormattedMessage id={label} />
                             <input
-                                ref={fileInputRef}
                                 type="file"
                                 accept=".csv,text/csv"
                                 hidden
