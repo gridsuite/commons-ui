@@ -103,13 +103,11 @@ export function CsvPicker<TData = unknown>({
     );
 
     const handleFileSelected = useCallback(
-        (e: ChangeEvent<HTMLInputElement>) => {
-            const file = e.target.files?.[0];
+        (event: ChangeEvent<HTMLInputElement>) => {
+            const file = event.target.files?.[0];
             if (!file) {
                 return;
             }
-            // Reset so that picking the same file again still triggers a change event
-            e.target.value = '';
             Papa.parse<TData>(file, {
                 header: true,
                 skipEmptyLines: true,

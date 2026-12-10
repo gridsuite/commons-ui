@@ -20,7 +20,7 @@ export interface DownloadCsvParams {
 }
 
 export function downloadCsv({ data, fileName, language }: DownloadCsvParams): void {
-    const content = Papa.unparse(data as unknown[][] | object[], { delimiter: getCsvDelimiter(language) });
+    const content = Papa.unparse(data, { delimiter: getCsvDelimiter(language) });
     const blob = new Blob([UTF8_BOM + content], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
