@@ -38,7 +38,7 @@ export const businessErrorsFr = {
     'study.maxNodeBuildsExceeded':
         'Vous avez atteint votre quota utilisateur en termes de réalisation de nœud par étude ({limit} réalisations).',
     'study.maxElementsExceeded':
-        'Vous avez atteint votre quota utilisateur en termes de cases et études ({limit} cases et études).',
+        'Vous avez atteint votre quota utilisateur en termes de situations et études ({limit} situations et études).',
     'study.rootNetworkDeleteForbidden': 'Impossible de supprimer ce réseau racine.',
     'study.maximumRootNetworkByStudyReached': 'Nombre maximal de réseau racine par étude atteint.',
     'study.maximumTagLengthExceeded': "Taille maximale d'étiquette atteinte.",
