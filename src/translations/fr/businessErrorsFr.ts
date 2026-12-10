@@ -37,6 +37,8 @@ export const businessErrorsFr = {
     'study.noVoltageInitResultsForNode': "Pas de résultats pour l'initialisation du plan de tension.",
     'study.maxNodeBuildsExceeded':
         'Vous avez atteint votre quota utilisateur en termes de réalisation de nœud par étude ({limit} réalisations).',
+    'study.maxElementsExceeded':
+        'Vous avez atteint votre quota utilisateur en termes de cases et études ({limit} cases et études).',
     'study.rootNetworkDeleteForbidden': 'Impossible de supprimer ce réseau racine.',
     'study.maximumRootNetworkByStudyReached': 'Nombre maximal de réseau racine par étude atteint.',
     'study.maximumTagLengthExceeded': "Taille maximale d'étiquette atteinte.",
