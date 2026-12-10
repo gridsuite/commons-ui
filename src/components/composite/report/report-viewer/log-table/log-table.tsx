@@ -154,33 +154,6 @@ function LogTable({
         setSearchTerm('');
     }, []);
 
-    const refreshLogsOnSelectedReport = useCallback(() => {
-        if (severityFilter.length === 0) {
-            setRowData([]);
-            return;
-        }
-        fetchLogs(selectedReport.id, severityFilter, messageFilter, selectedReport.type, page, rowsPerPageNumber)?.then(
-            (pagedLogs) => {
-                const { content, totalElements, totalPages } = pagedLogs;
-                if (totalPages - 1 < page) {
-                    changePagination({ page: 0, rowsPerPage: rowsPerPageNumber });
-                }
-                setCount(totalElements);
-                setSelectedRowIndex(-1);
-                setRowData(content);
-            }
-        );
-    }, [
-        severityFilter,
-        fetchLogs,
-        selectedReport.id,
-        selectedReport.type,
-        messageFilter,
-        page,
-        rowsPerPageNumber,
-        changePagination,
-    ]);
-
     useEffect(() => {
         if (severities && severities.length > 0) {
             // Reset filters will trigger initialization regardless of current filter state
@@ -208,10 +181,43 @@ function LogTable({
     }, [severities, resetFilters, filtersInitialized, severityFilter, updateFilters]);
 
     useEffect(() => {
+        let active = false;
+
         if (selectedReport.id && selectedReport.type) {
-            refreshLogsOnSelectedReport();
+            if (severityFilter.length === 0) {
+                setRowData([]);
+                return undefined;
+            }
+
+            active = true;
+            fetchLogs(selectedReport.id, severityFilter, messageFilter, selectedReport.type, page, rowsPerPageNumber)
+                ?.then((pagedLogs) => {
+                    if (active) {
+                        const { content, totalElements, totalPages } = pagedLogs;
+                        if (totalPages - 1 < page) {
+                            changePagination({ page: 0, rowsPerPage: rowsPerPageNumber });
+                        }
+                        setCount(totalElements);
+                        setSelectedRowIndex(-1);
+                        setRowData(content);
+                    }
+                })
+                .catch((e) => console.error('An error occured while fetching logs', e));
         }
-    }, [refreshLogsOnSelectedReport, selectedReport, refreshCounter]);
+        return () => {
+            active = false;
+        };
+    }, [
+        selectedReport.id,
+        selectedReport.type,
+        refreshCounter,
+        severityFilter,
+        fetchLogs,
+        messageFilter,
+        page,
+        rowsPerPageNumber,
+        changePagination,
+    ]);
 
     useEffect(() => {
         onFiltersChanged();
