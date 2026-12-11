@@ -5,3 +5,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 export * from './custom-nested-menu';
+export * from './networkModificationsMenu.type';
+export * from './NetworkModificationsMenu';
+export * from './ChildMenuItem';

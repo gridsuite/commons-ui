@@ -16,6 +16,7 @@ import { tabbedFormStyles } from '../../common';
 interface LoadFormProps
     extends LoadDialogHeaderProps, Omit<LoadDialogTabsContentProps, 'tabIndex' | 'isModification' | 'loadToModify'> {
     useTabsReturn: UseTabsReturn<LoadDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function LoadForm({
@@ -25,13 +26,18 @@ export function LoadForm({
     fetchBusesOrBusbarSections,
     PositionDiagramPane,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<LoadFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
             <Grid>
-                <LoadDialogHeader loadToModify={loadToModify} isModification={isModification} />
+                <LoadDialogHeader
+                    loadToModify={loadToModify}
+                    isModification={isModification}
+                    equipmentIdPrefilled={equipmentIdPrefilled}
+                />
             </Grid>
             <Grid>
                 <LoadDialogTabs
