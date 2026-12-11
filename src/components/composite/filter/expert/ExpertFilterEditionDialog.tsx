@@ -47,7 +47,6 @@ export function ExpertFilterEditionDialog({
     getFilterById,
     setItemSelectionForCopy,
     activeDirectory,
-    language,
     description,
     isDeveloperMode,
 }: Readonly<FilterEditionProps>) {
@@ -142,7 +141,6 @@ export function ExpertFilterEditionDialog({
                 ...formMethods,
                 validationSchema: formSchema,
                 removeOptional: true,
-                language,
                 isDeveloperMode,
             }}
             titleId={titleId}

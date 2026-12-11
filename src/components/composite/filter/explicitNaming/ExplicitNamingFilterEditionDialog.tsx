@@ -51,7 +51,6 @@ export function ExplicitNamingFilterEditionDialog({
     setItemSelectionForCopy,
     getFilterById,
     activeDirectory,
-    language,
     description,
     isDeveloperMode,
 }: Readonly<FilterEditionProps>) {
@@ -140,7 +139,6 @@ export function ExplicitNamingFilterEditionDialog({
                 ...formMethods,
                 validationSchema: formSchema,
                 removeOptional: true,
-                language,
                 isDeveloperMode,
             }}
             titleId={titleId}
