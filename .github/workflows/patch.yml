@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       releaseBranch:
-        description: Release branch (release-vX.Y)
+        description: 'Release branch to patch (format: release-vX.Y.Z)'
         required: true
         type: string
       patchVersion:
-        description: Patch version (vX.Y.Z)
+        description: Patch version to release (must be vX.Y.(Z+1) for releaseBranch release-vX.Y.Z)
         required: true
         type: string
 
