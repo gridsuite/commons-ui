@@ -7,7 +7,7 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
 import { type FieldValues, useFieldArray, type UseFieldArrayReturn } from 'react-hook-form';
-import { Box, useTheme } from '@mui/material';
+import { Alert, Box, Stack, useTheme } from '@mui/material';
 import type {
     ColDef,
     ColGroupDef,
@@ -26,6 +26,8 @@ import { type CsvProps, findRowIndexByUuid } from './agGridTable-utils';
 import { FieldConstants, hasNonEmptyRows } from '../../../utils';
 import { CustomAGGrid, type CustomAGGridProps } from '../customAGGrid';
 import { useCustomFormContext } from '../../ui';
+import { ErrorInput } from '../../ui/reactHookForm/errorManagement/ErrorInput';
+import { FieldErrorAlert } from '../../ui/reactHookForm/errorManagement/FieldErrorAlert';
 
 const getDropIndicatorPosition = ({ overNode, y }: RowDragMoveEvent | RowDragEndEvent) => {
     if (!overNode) {
@@ -48,7 +50,8 @@ const makeColumnReadOnly = (columnDef: ColDef | ColGroupDef): ColDef | ColGroupD
 
 const style = (customProps: any) => ({
     grid: (theme: any) => ({
-        height: '100%',
+        flexGrow: 1,
+        minHeight: 0,
 
         // overrides the default computed max height for ag grid default selector editor to make it more usable
         // can be removed if a custom selector editor is implemented
@@ -108,11 +111,23 @@ export type CustomAgGridTableProps = Required<Pick<CustomAGGridProps, 'columnDef
         makeDefaultRowData: any;
         csvProps?: CsvProps;
         cssProps?: unknown;
+        fileErrorMessage?: string;
+        fileWarningMessage?: string;
     };
 
 export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, string>, Readonly<CustomAgGridTableProps>>(
     function CustomAgGridTableComponent(
-        { name, makeDefaultRowData, csvProps, cssProps, rowSelection, stopEditingWhenCellsLoseFocus = true, ...props },
+        {
+            name,
+            makeDefaultRowData,
+            csvProps,
+            cssProps,
+            rowSelection,
+            stopEditingWhenCellsLoseFocus = true,
+            fileErrorMessage,
+            fileWarningMessage,
+            ...props
+        },
         ref
     ) {
         // FIXME: right type => Theme -->  not defined there ( gridStudy and gridExplore definition not the same )
@@ -278,6 +293,11 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
 
         return (
             <>
+                <Stack spacing={1} sx={{ mb: 1, '&:empty': { display: 'none' } }}>
+                    {fileErrorMessage && <Alert severity="error">{fileErrorMessage}</Alert>}
+                    {fileWarningMessage && <Alert severity="warning">{fileWarningMessage}</Alert>}
+                    <ErrorInput name={name} InputField={FieldErrorAlert} />
+                </Stack>
                 <Box className={theme.aggrid.theme} sx={style(cssProps).grid}>
                     <CustomAGGrid
                         rowData={rowData}
@@ -308,7 +328,6 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
                     />
                 </Box>
                 <BottomTableButtons
-                    name={name}
                     handleAddRow={handleAddRow}
                     handleDeleteRows={handleDeleteRows}
                     handleMoveRowDown={handleMoveRowDown}
