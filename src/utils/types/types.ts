@@ -140,3 +140,9 @@ export interface IdName {
     id: UUID;
     name?: string;
 }
+
+export enum PermissionType {
+    READ = 'READ',
+    WRITE = 'WRITE',
+    MANAGE = 'MANAGE',
+}
