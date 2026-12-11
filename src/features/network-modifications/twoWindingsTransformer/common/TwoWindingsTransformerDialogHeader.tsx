@@ -16,31 +16,34 @@ import { TwoWindingsTransformerMapInfos } from './twoWindingsTransformer.types';
 export interface TwoWindingsTransformerDialogHeaderProps {
     twtToModify?: TwoWindingsTransformerMapInfos | null;
     isModification?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function TwoWindingsTransformerDialogHeader({
     twtToModify,
     isModification = false,
+    equipmentIdPrefilled = true,
 }: Readonly<TwoWindingsTransformerDialogHeaderProps>) {
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const twtIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{
-                input: {
-                    readOnly: true,
-                },
-            }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={filledTextField} />
-    );
+    const twtIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{
+                    input: {
+                        readOnly: true,
+                    },
+                }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={filledTextField} />
+        );
 
     const twtNameField = (
         <TextInput

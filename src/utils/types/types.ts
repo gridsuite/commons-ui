@@ -14,6 +14,8 @@ export enum ElementStatus {
     CREATING = 'CREATING',
     CREATED = 'CREATED',
     DELETING = 'DELETING',
+    UNLOADING = 'UNLOADING',
+    UNLOADED = 'UNLOADED',
 }
 
 export enum ReferenceType {
@@ -139,4 +141,10 @@ export type ItemSelectionForCopy = {
 export interface IdName {
     id: UUID;
     name?: string;
+}
+
+export enum PermissionType {
+    READ = 'READ',
+    WRITE = 'WRITE',
+    MANAGE = 'MANAGE',
 }

@@ -15,31 +15,38 @@ import { LccHvdcLineFormInfos } from '../lccHvdcLine.types';
 export interface LccHvdcLineDialogHeaderProps {
     lccHvdcLineToModify?: LccHvdcLineFormInfos | null;
     isModification?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function LccHvdcLineDialogHeader({
     lccHvdcLineToModify,
     isModification = false,
+    equipmentIdPrefilled = true,
 }: Readonly<LccHvdcLineDialogHeaderProps>) {
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const LccIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{
-                input: {
-                    readOnly: true,
-                },
-            }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
-    );
+    const LccIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{
+                    input: {
+                        readOnly: true,
+                    },
+                }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput
+                name={FieldConstants.EQUIPMENT_ID}
+                label="ID"
+                formProps={{ autoFocus: true, ...filledTextField }}
+            />
+        );
     const LccNameField = (
         <TextInput
             name={FieldConstants.EQUIPMENT_NAME}

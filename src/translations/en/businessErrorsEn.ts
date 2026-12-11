@@ -19,6 +19,7 @@ export const businessErrorsEn = {
     'directory.childPermissionDenied':
         'The folder contains at least one subfolder for which you do not have sufficient rights',
     'directory.targetPermissionDenied': "You don't have sufficient rights on target folder",
+    'explore.elementNameConflict': 'An element with the same name {elementName} already exists in the directory.',
     'explore.permissionDenied': 'You are not allowed to perform this action.',
     'explore.maxElementsExceeded':
         'You have reached your user quota for cases and studies ({limit} cases and studies).',

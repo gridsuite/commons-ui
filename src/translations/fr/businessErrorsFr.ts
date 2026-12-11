@@ -19,6 +19,7 @@ export const businessErrorsFr = {
     'directory.childPermissionDenied':
         "Le dossier contient au moins un sous-dossier pour lequel vous n'avez pas les droits d'accès s",
     'directory.targetPermissionDenied': "Vous n'avez pas les droits d'accès suffisants sur le dossier cible",
+    'explore.elementNameConflict': 'Un élément portant le même nom {elementName} existe déjà dans le dossier.',
     'explore.permissionDenied': "Vous n'êtes pas autorisé à effectuer cette action.",
     'explore.maxElementsExceeded':
         "Vous avez atteint votre quota utilisateur en termes de situations et d'études ({limit} situations et études).",
