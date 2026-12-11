@@ -19,6 +19,7 @@ interface LccCreationFormProps extends ConnectivityNetworkProps {
     isModification?: boolean;
     lccHvdcLineToModify?: LccHvdcLineFormInfos | null;
     isPreviousConnectionColumnDisplayed?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 export function LccHvdcLineForm({
     lccHvdcLineToModify,
@@ -28,12 +29,17 @@ export function LccHvdcLineForm({
     isModification = false,
     useTabsReturn,
     isPreviousConnectionColumnDisplayed = false,
+    equipmentIdPrefilled = true,
 }: Readonly<LccCreationFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
-            <LccHvdcLineDialogHeader lccHvdcLineToModify={lccHvdcLineToModify} isModification={isModification} />
+            <LccHvdcLineDialogHeader
+                lccHvdcLineToModify={lccHvdcLineToModify}
+                isModification={isModification}
+                equipmentIdPrefilled={equipmentIdPrefilled}
+            />
             <LccHvdcLineDialogTabs
                 tabIndex={selectedTab}
                 tabIndexesWithError={tabsWithError}

@@ -15,27 +15,34 @@ import { StaticVarCompensatorFormInfo } from './static-var-compensator.types';
 export interface StaticVarCompensatorDialogHeaderProps {
     isModification?: boolean;
     staticVarCompensatorToModify?: StaticVarCompensatorFormInfo | null;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function StaticVarCompensatorDialogHeader({
     isModification = false,
     staticVarCompensatorToModify,
+    equipmentIdPrefilled = true,
 }: Readonly<StaticVarCompensatorDialogHeaderProps>) {
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const staticCompensatorIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{ input: { readOnly: true } }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
-    );
+    const staticCompensatorIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{ input: { readOnly: true } }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput
+                name={FieldConstants.EQUIPMENT_ID}
+                label="ID"
+                formProps={{ autoFocus: true, ...filledTextField }}
+            />
+        );
 
     const staticCompensatorNameField = (
         <TextInput

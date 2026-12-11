@@ -14,25 +14,38 @@ import { FieldConstants } from '../../../../utils';
 export interface BatteryDialogHeaderProps {
     batteryToModify?: BatteryFormInfos | null;
     equipmentId?: string;
+    equipmentIdPrefilled?: boolean;
 }
 
-export function BatteryDialogHeader({ batteryToModify, equipmentId }: Readonly<BatteryDialogHeaderProps>) {
+export function BatteryDialogHeader({
+    batteryToModify,
+    equipmentId,
+    equipmentIdPrefilled = true,
+}: Readonly<BatteryDialogHeaderProps>) {
     return (
         <Grid container spacing={2}>
             <Grid size={4}>
-                <TextField
-                    size="small"
-                    fullWidth
-                    label="ID"
-                    value={equipmentId ?? ''}
-                    slotProps={{
-                        input: {
-                            readOnly: true,
-                        },
-                    }}
-                    disabled
-                    {...filledTextField}
-                />
+                {equipmentIdPrefilled ? (
+                    <TextField
+                        size="small"
+                        fullWidth
+                        label="ID"
+                        value={equipmentId ?? ''}
+                        slotProps={{
+                            input: {
+                                readOnly: true,
+                            },
+                        }}
+                        disabled
+                        {...filledTextField}
+                    />
+                ) : (
+                    <TextInput
+                        name={FieldConstants.EQUIPMENT_ID}
+                        label="ID"
+                        formProps={{ autoFocus: true, ...filledTextField }}
+                    />
+                )}
             </Grid>
             <Grid size={4}>
                 <TextInput
