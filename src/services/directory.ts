@@ -7,8 +7,8 @@
 
 import type { UUID } from 'node:crypto';
 import { backendFetch, backendFetchJson, getRequestParamFromList } from './utils';
-import { ElementAttributes } from '../utils/types/types';
-import { ElementType } from '../utils';
+import { ElementAttributes, PermissionType } from '../utils/types/types';
+import { ElementType } from '../utils/types/elementType';
 
 const PREFIX_EXPLORE_SERVER_QUERIES = `${import.meta.env.VITE_API_GATEWAY}/explore`;
 
@@ -60,12 +60,6 @@ export function fetchDirectoryElementPath(elementUuid: UUID): Promise<ElementAtt
     });
 }
 
-export enum PermissionType {
-    READ = 'READ',
-    WRITE = 'WRITE',
-    MANAGE = 'MANAGE',
-}
-
 export function hasElementPermission(elementUuid: UUID, permission: PermissionType) {
     const url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/elements/${elementUuid}?permission=${permission}`;
     console.debug(url);
@@ -75,6 +69,19 @@ export function hasElementPermission(elementUuid: UUID, permission: PermissionTy
             console.info(`${permission} permission denied for element or directory ${elementUuid}`);
             return false;
         });
+}
+
+export function fetchElementsPermissions(elementUuids: UUID[]): Promise<Record<string, PermissionType>> {
+    console.info("fetch elements' permission");
+
+    let url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/elements/permissions`;
+    if (elementUuids?.length > 0) {
+        const urlSearchParams = new URLSearchParams();
+        elementUuids.forEach((id) => urlSearchParams.append('ids', id));
+        url += `?${urlSearchParams.toString()}`;
+    }
+    console.debug(url);
+    return backendFetchJson(url);
 }
 
 /**

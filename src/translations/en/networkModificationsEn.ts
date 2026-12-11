@@ -560,6 +560,8 @@ export const networkModificationsEn = {
         'Missing connections in voltage level (Connections removed from list on validation)',
     builtNodeTooltipVlTopoModif: 'Switches list taking into account all applied modifications',
     notBuiltNodeTooltipVlTopoModif: 'Switches list from last built node in current branch',
+    builtNodeTooltipMoveFeederBays: 'Feeders list taking into account all applied modifications',
+    notBuiltNodeTooltipMoveFeederBays: 'Feeders list from last built node in current branch',
     Undefined: 'Undefined',
 
     // Generation dispatch

@@ -136,7 +136,7 @@ export function MoveVoltageLevelFeederBaysForm({
     const commonHeaderParams = useMemo(
         () => ({
             tooltipTitle: intl.formatMessage({
-                id: isNodeBuilt ? 'builtNodeTooltipVlTopoModif' : 'notBuiltNodeTooltipVlTopoModif',
+                id: isNodeBuilt ? 'builtNodeTooltipMoveFeederBays' : 'notBuiltNodeTooltipMoveFeederBays',
             }),
             isNodeBuilt,
             disabledTooltip: shouldDisableTooltip,
