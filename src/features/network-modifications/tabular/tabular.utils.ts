@@ -8,6 +8,7 @@
 
 import * as yup from 'yup';
 import { IntlShape } from 'react-intl';
+import { ColDef } from 'ag-grid-community';
 import {
     EquipmentType,
     equipmentTypesForPredefinedPropertiesMapper,
@@ -27,6 +28,7 @@ import {
 import { tabularPropertiesSchema, TabularProperty } from './properties/tabularProperty.utils';
 import { TabularModificationType } from './tabular.types';
 import type { PredefinedEquipmentProperties, TabularField, TabularModificationRow } from './tabular.types';
+import { NumericEditor, suppressNonNumericKeyboardEvent } from '../../../components';
 
 export const tabularFormSchema = yup
     .object()
@@ -337,3 +339,25 @@ export const transformProperties = (row: TabularModificationRow): Property[] => 
 
 export const getSelectedTabularPropertyNames = (tabularProperties: TabularProperty[] | undefined): string[] =>
     tabularProperties?.filter((property) => property.selected)?.map((property) => property.name) ?? [];
+
+export function getTabularFieldTypeColDef(type: TabularField['type'], options?: string[]): ColDef {
+    switch (type) {
+        case TABULAR_BOOLEAN:
+            return { cellDataType: TABULAR_BOOLEAN };
+        case TABULAR_NUMBER:
+            return {
+                cellDataType: TABULAR_NUMBER,
+                cellEditor: NumericEditor,
+                cellEditorParams: { allowNegativeValues: true },
+                suppressKeyboardEvent: suppressNonNumericKeyboardEvent,
+            };
+        case TABULAR_ENUM:
+            return {
+                cellDataType: 'text',
+                cellEditor: 'agSelectCellEditor',
+                cellEditorParams: { values: [null, ...(options ?? [])] },
+            };
+        default:
+            return {};
+    }
+}

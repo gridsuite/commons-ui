@@ -21,8 +21,6 @@ import {
     CustomAgGridTable,
     DefaultCellRenderer,
     InputWithPopupConfirmation,
-    NumericEditor,
-    suppressNonNumericKeyboardEvent,
     useCustomFormContext,
 } from '../../../components';
 import { useSnackMessage, useStateBoolean } from '../../../hooks';
@@ -30,19 +28,14 @@ import { fetchStudyMetadata } from '../../../services';
 import { EquipmentType, FieldConstants, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
 import { DefineTabularPropertiesDialog, type TabularPropertiesFormType, type TabularProperty } from './properties';
-import {
-    PROPERTY_CSV_COLUMN_PREFIX,
-    TABULAR_BOOLEAN,
-    TABULAR_ENUM,
-    TABULAR_NUMBER,
-    TabularFieldConstants,
-} from './tabular.constants';
+import { PROPERTY_CSV_COLUMN_PREFIX, TABULAR_BOOLEAN, TabularFieldConstants } from './tabular.constants';
 import { TABULAR_CREATION_FIELDS } from './tabularCreation.utils';
 import { TABULAR_MODIFICATION_FIELDS } from './tabularModification.utils';
 import { type PredefinedEquipmentProperties, type TabularField, TabularModificationType } from './tabular.types';
 import {
     generateCommentLines,
     getSelectedTabularPropertyNames,
+    getTabularFieldTypeColDef,
     isFieldTypeOk,
     sanitizeRowValue,
     setFieldTypeError,
@@ -443,31 +436,14 @@ export function TabularForm({
                     headerName: intl.formatMessage({ id: field.id }) + (field.required ? ' (*)' : ''),
                     editable: !isReadOnly,
                     singleClickEdit: true,
+                    // Force the cell data type from the field definition instead of relying on AG Grid's
+                    // type inference from the data: inference is per-column and based on the cell values,
+                    // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
+                    // whole column (numbers/text instead of checkboxes, and vice versa).
+                    ...getTabularFieldTypeColDef(field.type, field.options),
                 };
                 if (field.id === TabularFieldConstants.EQUIPMENT_ID) {
                     columnDef.pinned = true;
-                }
-                // Force the cell data type from the field definition instead of relying on AG Grid's
-                // type inference from the data: inference is per-column and based on the cell values,
-                // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
-                // whole column (numbers/text instead of checkboxes, and vice versa).
-                switch (field.type) {
-                    case TABULAR_BOOLEAN:
-                        columnDef.cellDataType = TABULAR_BOOLEAN;
-                        break;
-                    case TABULAR_NUMBER:
-                        columnDef.cellDataType = TABULAR_NUMBER;
-                        columnDef.cellEditor = NumericEditor;
-                        columnDef.cellEditorParams = { allowNegativeValues: true };
-                        columnDef.suppressKeyboardEvent = suppressNonNumericKeyboardEvent;
-                        break;
-                    case TABULAR_ENUM:
-                        columnDef.cellDataType = 'text';
-                        columnDef.cellEditor = 'agSelectCellEditor';
-                        columnDef.cellEditorParams = { values: [null, ...(field.options ?? [])] };
-                        break;
-                    default:
-                        break;
                 }
                 return columnDef;
             })

@@ -15,7 +15,6 @@ import type { ParseConfig, ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
 import {
     AutocompleteInput,
-    BooleanNullableCellRenderer,
     CsvDownloadButton,
     CsvPicker,
     type CsvProps,
@@ -27,9 +26,9 @@ import {
 } from '../../../components';
 import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
-import { TABULAR_BOOLEAN, TabularFieldConstants } from '../tabular/tabular.constants';
+import { TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
-import { isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
+import { getTabularFieldTypeColDef, isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
 import {
     LIMIT_SETS_TABULAR_MODIFICATION_EQUIPMENT_TYPES,
     LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS,
@@ -236,13 +235,19 @@ export function LimitSetsTabularModificationForm({
 
     const columnDefs = useMemo<ColDef[]>(
         () =>
-            csvColumns.map(({ id, name, type, index }) => ({
+            csvColumns.map(({ id, name, type, index, options }) => ({
                 field: id,
                 pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
                 headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
-                cellRenderer: type === TABULAR_BOOLEAN ? BooleanNullableCellRenderer : DefaultCellRenderer,
+                editable: !isReadOnly,
+                singleClickEdit: true,
+                // Force the cell data type from the field definition instead of relying on AG Grid's
+                // type inference from the data: inference is per-column and based on the cell values,
+                // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
+                // whole column (numbers/text instead of checkboxes, and vice versa).
+                ...getTabularFieldTypeColDef(type, options),
             })),
-        [csvColumns, intl]
+        [csvColumns, intl, isReadOnly]
     );
 
     const limitSetModificationsDefaultColDef = useMemo(
