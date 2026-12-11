@@ -14,6 +14,8 @@ export enum ElementStatus {
     CREATING = 'CREATING',
     CREATED = 'CREATED',
     DELETING = 'DELETING',
+    UNLOADING = 'UNLOADING',
+    UNLOADED = 'UNLOADED',
 }
 
 export enum ReferenceType {
