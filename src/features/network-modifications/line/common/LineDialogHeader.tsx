@@ -16,28 +16,38 @@ import { GridItem } from '../../../../components';
 
 export interface LineDialogHeaderProps extends LineDialogOptions {
     lineToModify?: BranchInfos | null;
+    equipmentIdPrefilled?: boolean;
 }
 
-export function LineDialogHeader({ lineToModify, isModification = false }: Readonly<LineDialogHeaderProps>) {
+export function LineDialogHeader({
+    lineToModify,
+    isModification = false,
+    equipmentIdPrefilled = true,
+}: Readonly<LineDialogHeaderProps>) {
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const lineIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{
-                input: {
-                    readOnly: true,
-                },
-            }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
-    );
+    const lineIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{
+                    input: {
+                        readOnly: true,
+                    },
+                }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput
+                name={FieldConstants.EQUIPMENT_ID}
+                label="ID"
+                formProps={{ autoFocus: true, ...filledTextField }}
+            />
+        );
 
     const lineNameField = (
         <TextInput

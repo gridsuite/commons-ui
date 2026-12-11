@@ -16,6 +16,7 @@ import { tabbedFormStyles } from '../../common';
 interface LineFormProps
     extends LineDialogHeaderProps, Omit<LineDialogTabsContentProps, 'tabIndex' | 'isModification' | 'lineToModify'> {
     useTabsReturn: UseTabsReturn<LineDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function LineForm({
@@ -26,12 +27,17 @@ export function LineForm({
     isModification = false,
     withConnectivity = true,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<LineFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
-            <LineDialogHeader lineToModify={lineToModify} isModification={isModification} />
+            <LineDialogHeader
+                lineToModify={lineToModify}
+                isModification={isModification}
+                equipmentIdPrefilled={equipmentIdPrefilled}
+            />
             <LineDialogTabs
                 tabIndex={selectedTab}
                 tabIndexesWithError={tabsWithError}

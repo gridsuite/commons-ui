@@ -24,6 +24,7 @@ interface TwoWindingsTransformerFormProps
         TwoWindingsTransformerDialogHeaderProps,
         Omit<TwoWindingsTransformerDialogTabsContentProps, 'tabIndex' | 'isModification' | 'twtToModify'> {
     useTabsReturn: UseTabsReturn<TwoWindingsTransformerDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function TwoWindingsTransformerForm({
@@ -35,12 +36,17 @@ export function TwoWindingsTransformerForm({
     editData,
     isModification = false,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<TwoWindingsTransformerFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
-            <TwoWindingsTransformerDialogHeader twtToModify={twtToModify} isModification={isModification} />
+            <TwoWindingsTransformerDialogHeader
+                twtToModify={twtToModify}
+                isModification={isModification}
+                equipmentIdPrefilled={equipmentIdPrefilled}
+            />
             <TwoWindingsTransformerDialogTabs
                 tabIndex={selectedTab}
                 tabIndexesWithError={tabsWithError}
