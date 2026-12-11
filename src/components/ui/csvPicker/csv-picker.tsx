@@ -5,11 +5,10 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { useCallback, useState } from 'react';
+import { type ChangeEvent, useCallback, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Button, Grid, Tooltip, Typography } from '@mui/material';
-import { useCSVReader } from 'react-papaparse';
-import type { ParseConfig, ParseResult } from 'papaparse';
+import Papa, { type ParseConfig, type ParseResult } from 'papaparse';
 import { getCsvDelimiter, hasNonEmptyRows } from '../../../utils';
 import { CsvPickerConfirmationDialog } from './csv-picker-confirmation-dialog';
 import { useCustomFormContext } from '../reactHookForm';
@@ -60,7 +59,6 @@ export function CsvPicker<TData = unknown>({
     getTableData,
 }: CsvPickerProps<TData>) {
     const intl = useIntl();
-    const { CSVReader } = useCSVReader();
     const [pendingImport, setPendingImport] = useState<{
         results: ParseResult<TData>;
         file: File;
@@ -104,49 +102,57 @@ export function CsvPicker<TData = unknown>({
         [requiredColumns, intl, maxLineNumber, onAppend, onComplete, onFileChange, onFileError, onReplace, getTableData]
     );
 
+    const handleFileSelected = useCallback(
+        (event: ChangeEvent<HTMLInputElement>) => {
+            const file = event.target.files?.[0];
+            if (!file) {
+                return;
+            }
+            Papa.parse<TData>(file, {
+                header: true,
+                skipEmptyLines: true,
+                comments: '#',
+                delimiter: getCsvDelimiter(language),
+                ...parseConfig,
+                complete: (results) => handleUploadAccepted(results, file),
+            });
+        },
+        [language, parseConfig, handleUploadAccepted]
+    );
+
     return (
         <>
-            <CSVReader
-                config={{
-                    header: true,
-                    skipEmptyLines: true,
-                    comments: '#',
-                    delimiter: getCsvDelimiter(language),
-                    ...parseConfig,
+            <Grid
+                container
+                spacing={1}
+                wrap="nowrap"
+                sx={{
+                    alignItems: 'center',
+                    justifyContent: 'right',
                 }}
-                onUploadAccepted={handleUploadAccepted}
             >
-                {({ getRootProps }: any) => (
-                    <Grid
-                        container
-                        spacing={1}
-                        wrap="nowrap"
-                        sx={{
-                            alignItems: 'center',
-                            justifyContent: 'right',
-                        }}
-                    >
-                        <Grid>
-                            <Tooltip title={selectedFile?.name}>
-                                <Typography sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                    {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
-                                </Typography>
-                            </Tooltip>
-                        </Grid>
-                        {!isReadOnly && (
-                            <Grid size="auto">
-                                <Button
-                                    {...getRootProps()}
-                                    variant={selectedFile ? 'contained' : 'text'}
-                                    disabled={disabled}
-                                >
-                                    <FormattedMessage id={label} />
-                                </Button>
-                            </Grid>
-                        )}
+                <Grid>
+                    <Tooltip title={selectedFile?.name}>
+                        <Typography sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
+                        </Typography>
+                    </Tooltip>
+                </Grid>
+                {!isReadOnly && (
+                    <Grid size="auto">
+                        <Button component="label" variant={selectedFile ? 'contained' : 'text'} disabled={disabled}>
+                            <FormattedMessage id={label} />
+                            <input
+                                type="file"
+                                accept=".csv,text/csv"
+                                hidden
+                                disabled={disabled}
+                                onChange={handleFileSelected}
+                            />
+                        </Button>
                     </Grid>
                 )}
-            </CSVReader>
+            </Grid>
             {!isReadOnly && onAppend && onReplace && (
                 <CsvPickerConfirmationDialog
                     pendingImport={pendingImport}
