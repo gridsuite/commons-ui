@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { type FieldValues, type UseFieldArrayReturn, useWatch } from 'react-hook-form';
-import { Alert, Grid, Stack } from '@mui/material';
+import { Grid, Stack } from '@mui/material';
 import { ColDef } from 'ag-grid-community';
 import type { ParseConfig, ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
@@ -349,11 +349,6 @@ export function LimitSetsTabularModificationForm({
                             />
                         </Grid>
                     </Grid>
-                    {fileErrorMessage && (
-                        <Grid>
-                            <Alert severity="error">{fileErrorMessage}</Alert>
-                        </Grid>
-                    )}
                     <Grid sx={{ flexGrow: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
                         <CustomAgGridTable
                             ref={tableRef}
@@ -366,6 +361,7 @@ export function LimitSetsTabularModificationForm({
                             rowSelection={{ mode: 'multiRow' }}
                             overrideLocales={AGGRID_LOCALES}
                             csvProps={csvProps}
+                            fileErrorMessage={fileErrorMessage}
                         />
                     </Grid>
                 </>
