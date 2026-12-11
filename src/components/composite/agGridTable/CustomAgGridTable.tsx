@@ -22,7 +22,7 @@ import type {
     SortChangedEvent,
 } from 'ag-grid-community';
 import { BottomTableButtons } from './BottomTableButtons';
-import { type CsvProps } from './agGridTable-utils';
+import { type CsvProps, findRowIndexByUuid } from './agGridTable-utils';
 import { FieldConstants, hasNonEmptyRows } from '../../../utils';
 import { CustomAGGrid, type CustomAGGridProps } from '../customAGGrid';
 import { useCustomFormContext } from '../../ui';
@@ -146,14 +146,7 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
 
         const noRowSelected = selectedRows.length === 0;
 
-        const getIndex = useCallback(
-            (val: any) => {
-                return getValues(name).findIndex(
-                    (row: any) => row[FieldConstants.AG_GRID_ROW_UUID] === val[FieldConstants.AG_GRID_ROW_UUID]
-                );
-            },
-            [getValues, name]
-        );
+        const getIndex = useCallback((val: any) => findRowIndexByUuid(getValues(name), val), [getValues, name]);
 
         const handleMoveRowUp = () => {
             selectedRows

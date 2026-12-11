@@ -8,3 +8,4 @@ export * from './BottomTableButtons';
 export * from './CustomAgGridTable';
 export * from './agGridTable-utils';
 export * from './cellEditors';
+export * from './statusColumn';

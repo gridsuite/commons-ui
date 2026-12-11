@@ -15,4 +15,7 @@ export const tableEn = {
     muiTablePaginationNext: 'Go to the next page',
     muiTablePaginationFirst: 'Go to the first page',
     muiTablePaginationLast: 'Go to the last page',
+    'agGridTable/statusColumn': 'Status',
+    'agGridTable/statusSuccess': 'Success',
+    'agGridTable/statusFailure': 'Failure',
 };
