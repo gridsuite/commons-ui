@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Button, type ButtonProps, IconButton } from '@mui/material';
+import { Button, IconButton } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 import { GetApp as GetAppIcon, Check as CheckIcon } from '@mui/icons-material';
 import { CustomTooltip } from '../tooltip/CustomTooltip';
@@ -17,7 +17,6 @@ export interface ExportButtonProps {
     onClick?: () => void;
     isDownloadLoading?: boolean; // used mostly for previous Edge versions where download from backend file takes some time to begin
     isDownloadSuccessful?: boolean;
-    variant?: ButtonProps['variant'];
 }
 
 export function ExportCsvButton({
@@ -27,14 +26,13 @@ export function ExportCsvButton({
     disabled = false,
     isDownloadLoading: isCsvLoading = false,
     isDownloadSuccessful = false,
-    variant = 'outlined',
 }: Readonly<ExportButtonProps>) {
     const icon = isDownloadSuccessful ? <CheckIcon /> : <GetAppIcon />;
 
     if (!withTooltip) {
         return (
             <Button
-                variant={variant}
+                variant="outlined"
                 disabled={disabled}
                 onClick={onClick}
                 endIcon={icon}
