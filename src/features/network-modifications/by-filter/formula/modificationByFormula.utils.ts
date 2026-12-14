@@ -34,7 +34,7 @@ export const modificationByFormulaFormSchema = yup
 
 export type ModificationByFormulaFormData = yup.InferType<typeof modificationByFormulaFormSchema>;
 
-export const emptyModificationFormData: DeepNullable<ModificationByFormulaFormData> = {
+export const emptyModificationByFormulaFormData: DeepNullable<ModificationByFormulaFormData> = {
     [FieldConstants.EQUIPMENT_TYPE]: '',
     [FORMULAS]: [getFormulaInitialValue()],
 };

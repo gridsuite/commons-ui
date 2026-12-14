@@ -19,6 +19,7 @@ interface BatteryModificationFormProps
     extends BatteryDialogHeaderProps, Omit<BatteryDialogTabsContentProps, 'tabIndex'> {
     fetchVoltageLevelEquipments: (voltageLevelId: string) => Promise<(Identifiable & { type: EquipmentType })[]>;
     useTabsReturn: UseTabsReturn<BatteryDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function BatteryModificationForm({
@@ -29,6 +30,7 @@ export function BatteryModificationForm({
     PositionDiagramPane,
     fetchVoltageLevelEquipments,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<BatteryModificationFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
@@ -37,7 +39,11 @@ export function BatteryModificationForm({
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
             <Grid>
-                <BatteryDialogHeader batteryToModify={batteryToModify} equipmentId={equipmentId} />
+                <BatteryDialogHeader
+                    batteryToModify={batteryToModify}
+                    equipmentId={equipmentId}
+                    equipmentIdPrefilled={equipmentIdPrefilled}
+                />
             </Grid>
             <Grid>
                 <BatteryDialogTabs
