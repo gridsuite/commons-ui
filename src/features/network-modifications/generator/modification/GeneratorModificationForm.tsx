@@ -19,6 +19,7 @@ interface GeneratorModificationFormProps
     extends GeneratorDialogHeaderProps, Omit<GeneratorDialogTabsContentProps, 'tabIndex'> {
     fetchVoltageLevelEquipments: (voltageLevelId: string) => Promise<(Identifiable & { type: EquipmentType })[]>;
     useTabsReturn: UseTabsReturn<GeneratorDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function GeneratorModificationForm({
@@ -29,6 +30,7 @@ export function GeneratorModificationForm({
     PositionDiagramPane,
     fetchVoltageLevelEquipments,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<GeneratorModificationFormProps>) {
     const { selectedTab: tabIndex, tabsWithError: tabIndexesWithError, onTabChange } = useTabsReturn;
 
@@ -37,7 +39,11 @@ export function GeneratorModificationForm({
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
             <Grid>
-                <GeneratorDialogHeader generatorToModify={generatorToModify} equipmentId={equipmentId} />
+                <GeneratorDialogHeader
+                    generatorToModify={generatorToModify}
+                    equipmentId={equipmentId}
+                    equipmentIdPrefilled={equipmentIdPrefilled}
+                />
             </Grid>
             <Grid>
                 <GeneratorDialogTabs

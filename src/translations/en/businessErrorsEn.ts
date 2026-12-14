@@ -19,6 +19,7 @@ export const businessErrorsEn = {
     'directory.childPermissionDenied':
         'The folder contains at least one subfolder for which you do not have sufficient rights',
     'directory.targetPermissionDenied': "You don't have sufficient rights on target folder",
+    'explore.elementNameConflict': 'An element with the same name {elementName} already exists in the directory.',
     'explore.permissionDenied': 'You are not allowed to perform this action.',
     'explore.maxElementsExceeded':
         'You have reached your user quota for cases and studies ({limit} cases and studies).',
@@ -106,6 +107,7 @@ export const businessErrorsEn = {
     'monitor.server.differentProcessConfigType':
         'Cannot compare 2 different process config types : {processConfigEntity1Type} vs {processConfigEntity2Type}',
     'monitor.server.unsupportedProvider': 'The provider must be Open Load Flow',
+    'monitor.server.executionRetained': 'This execution is protected from deletion.',
 
     'network.notFound': 'Network {networkId} not found',
     'network.variant.notFound': 'Variant {variantId} for network {networkId} not found',

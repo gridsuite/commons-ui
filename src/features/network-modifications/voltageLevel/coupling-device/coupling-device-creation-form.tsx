@@ -11,7 +11,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { useWatch } from 'react-hook-form';
 import { useState } from 'react';
 import { InfoOutlined } from '@mui/icons-material';
-import { AutocompleteInput, CustomTooltip, GridItem, GridSection } from '../../../../components';
+import { AutocompleteInput, CustomTooltip, GridItem, GridSection, TextInput } from '../../../../components';
 import { FieldConstants, getObjectId, Option } from '../../../../utils';
 import { filledTextField, PositionDiagramPaneType } from '../../common';
 
@@ -19,19 +19,21 @@ export interface CouplingDeviceCreationFormProps {
     sectionOptions: Option[];
     canOpenPositionDiagramPane?: boolean;
     PositionDiagramPane?: PositionDiagramPaneType;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function CouplingDeviceCreationForm({
     sectionOptions,
     canOpenPositionDiagramPane,
     PositionDiagramPane,
+    equipmentIdPrefilled = true,
 }: Readonly<CouplingDeviceCreationFormProps>) {
     const intl = useIntl();
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
     const [isDiagramPaneOpen, setIsDiagramPaneOpen] = useState(false);
     const canOpenDiagram = Boolean(PositionDiagramPane && canOpenPositionDiagramPane);
 
-    const voltageLevelIdField = (
+    const voltageLevelIdField = equipmentIdPrefilled ? (
         <TextField
             size="small"
             fullWidth
@@ -43,6 +45,8 @@ export function CouplingDeviceCreationForm({
             disabled
             {...filledTextField}
         />
+    ) : (
+        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
     );
 
     const busBarSectionId1Field = (
