@@ -33,7 +33,7 @@ export function CustomAggridSort({ colId, sortParams, isHoveringColumnHeader }: 
     return (
         <>
             {isColumnSorted && (
-                <IconButton onClick={handleClick}>
+                <IconButton size="small" onClick={handleClick}>
                     {columnSort.sort === SortWay.ASC ? (
                         <ArrowUpward sx={styles.iconSize} />
                     ) : (
@@ -42,7 +42,7 @@ export function CustomAggridSort({ colId, sortParams, isHoveringColumnHeader }: 
                 </IconButton>
             )}
             {isHoveringColumnHeader && !isColumnSorted && (
-                <IconButton onClick={handleClick}>
+                <IconButton size="small" onClick={handleClick}>
                     {/* Aggrid icon used for equivalent behaviour */}
                     <span className="ag-icon ag-icon-none" />
                 </IconButton>

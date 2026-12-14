@@ -19,18 +19,18 @@ import {
 } from 'ag-grid-community';
 import { SCAFaultResult, SCAFeederResult, ShortCircuitAnalysisType } from './shortcircuit-analysis-result.type';
 import {
+    ColumnContext,
     CustomAGGrid,
-    DefaultCellRenderer,
-    makeAgGridCustomHeaderColumn,
-    OverflowableText,
-    CustomAggridComparatorFilter,
     CustomAggridAutocompleteFilter,
+    CustomAggridComparatorFilter,
+    DefaultCellRenderer,
     FilterDataTypes,
+    makeAgGridCustomHeaderColumn,
+    numericFilterParams,
+    OverflowableText,
     SortParams,
     TableType,
-    FilterTextComparators,
-    FilterNumberComparators,
-    ColumnContext,
+    textFilterParams,
 } from '../../../components';
 import { mappingTabs } from './shortcircuit-analysis-result-content';
 import { getRows, MuiStyles, RunningStatus, unitToKiloUnit } from '../../../utils';
@@ -42,21 +42,6 @@ import { createMultiEnumFilterParams } from '../common/utils';
 export const SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE = 'shortcircuitAnalysisResult';
 
 export type FilterEnumsType = Record<string, string[] | null>;
-
-export const textFilterParams = {
-    dataType: FilterDataTypes.TEXT,
-    comparators: [FilterTextComparators.STARTS_WITH, FilterTextComparators.CONTAINS],
-};
-
-export const numericFilterParams = {
-    dataType: FilterDataTypes.NUMBER,
-    comparators: [
-        FilterNumberComparators.EQUALS,
-        FilterNumberComparators.NOT_EQUAL,
-        FilterNumberComparators.LESS_THAN_OR_EQUAL,
-        FilterNumberComparators.GREATER_THAN_OR_EQUAL,
-    ],
-};
 
 export type TableFilterParams = {
     type: TableType;

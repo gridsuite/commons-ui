@@ -76,13 +76,21 @@ export const getLimitScalingsFormSchema = (nbTemporaryLimits: number) => {
     return yup
         .object()
         .shape({
-            [LIMIT_SCALINGS_FORM]: yup.array().of(
-                yup.object().shape({
-                    [VOLTAGE_LEVELS_FORM]: yup.string(),
-                    [IST_FORM]: yup.number().min(0, REAL_PERCENTAGE).max(1, REAL_PERCENTAGE).nullable().required(),
-                    ...getLimitDurationsFormSchema(nbTemporaryLimits),
-                })
-            ),
+            [LIMIT_SCALINGS_FORM]:
+                nbTemporaryLimits === 0
+                    ? yup.mixed().notRequired() // ignore validation
+                    : yup.array().of(
+                          yup.object().shape({
+                              [VOLTAGE_LEVELS_FORM]: yup.string(),
+                              [IST_FORM]: yup
+                                  .number()
+                                  .min(0, REAL_PERCENTAGE)
+                                  .max(1, REAL_PERCENTAGE)
+                                  .nullable()
+                                  .required(),
+                              ...getLimitDurationsFormSchema(nbTemporaryLimits),
+                          })
+                      ),
         })
         .required();
 };
@@ -93,7 +101,7 @@ const toFormValuesFromTemporaryLimits = (limits: ITemporaryLimitScaling[]) =>
         return acc;
     }, {});
 
-export const toFormValuesLimitScalings = (limits: ILimitScalingsByVoltageLevel[]) =>
+export const toFormValuesLimitScalings = (limits: ILimitScalingsByVoltageLevel[] | null) =>
     !limits
         ? {}
         : {

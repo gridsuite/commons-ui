@@ -12,6 +12,7 @@ import {
     fetchSecurityAnalysisParameters,
     fetchSecurityAnalysisProviders,
     getSecurityAnalysisDefaultLimitScalings,
+    resetSecurityAnalysisParameters,
     updateSecurityAnalysisParameters,
 } from '../../../services/security-analysis';
 import { SecurityAnalysisParametersForm } from './security-analysis-parameters-form';
@@ -41,6 +42,7 @@ export function SecurityAnalysisParametersDialog({
             backendFetchParameters: fetchSecurityAnalysisParameters,
             backendUpdateParameters: updateSecurityAnalysisParameters,
             backendFetchDefaultLimitScalings: getSecurityAnalysisDefaultLimitScalings,
+            backendResetParameters: resetSecurityAnalysisParameters,
         }
     );
 

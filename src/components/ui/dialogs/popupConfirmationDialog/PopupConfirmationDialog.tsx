@@ -7,6 +7,7 @@
 
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
+import type { ButtonProps, DialogProps } from '@mui/material';
 import { CancelButton } from '../../../ui/reactHookForm/utils/CancelButton';
 
 export interface PopupConfirmationDialogProps {
@@ -17,6 +18,8 @@ export interface PopupConfirmationDialogProps {
     openConfirmationPopup: boolean;
     setOpenConfirmationPopup: (value: boolean) => void;
     handlePopupConfirmation: () => void;
+    dialogProps?: Omit<DialogProps, 'open' | 'children'>;
+    validateButtonProps?: Omit<ButtonProps, 'children' | 'onClick'>;
 }
 
 export function PopupConfirmationDialog({
@@ -27,9 +30,11 @@ export function PopupConfirmationDialog({
     openConfirmationPopup,
     setOpenConfirmationPopup,
     handlePopupConfirmation,
+    dialogProps,
+    validateButtonProps,
 }: PopupConfirmationDialogProps) {
     return (
-        <Dialog open={openConfirmationPopup} aria-labelledby="dialog-title-change-equipment-type">
+        <Dialog aria-labelledby="dialog-title-change-equipment-type" {...dialogProps} open={openConfirmationPopup}>
             <DialogTitle id="dialog-title-change-equipment-type">
                 {title ? <FormattedMessage id={title} /> : 'Confirmation'}
             </DialogTitle>
@@ -40,7 +45,7 @@ export function PopupConfirmationDialog({
             </DialogContent>
             <DialogActions>
                 <CancelButton onClick={() => setOpenConfirmationPopup(false)} />
-                <Button onClick={handlePopupConfirmation} variant="outlined">
+                <Button variant="outlined" {...validateButtonProps} onClick={handlePopupConfirmation}>
                     <FormattedMessage id={validateButtonLabel ?? 'validate'} />
                 </Button>
             </DialogActions>

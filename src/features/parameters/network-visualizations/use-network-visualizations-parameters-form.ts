@@ -14,6 +14,7 @@ import { DESCRIPTION, NAME } from '../../../components/ui';
 import {
     NetworkVisualizationTabValues as TabValues,
     NV_TAB_VALUES,
+    PARAM_AUTO_REFRESH,
     PARAM_CENTER_LABEL,
     PARAM_COMPONENT_LIBRARY,
     PARAM_DIAGONAL_LABEL,
@@ -27,11 +28,8 @@ import {
     PARAM_OBSERVABILITY,
     PARAM_SUBSTATION_LAYOUT,
 } from './constants';
-import {
-    getNetworkVisualizationsParameters,
-    setStudyNetworkVisualizationParameters,
-    updateParameter,
-} from '../../../services';
+import { getNetworkVisualizationsParameters, setStudyNetworkVisualizationParameters } from '../../../services';
+import { updateParametersElement } from '../common/update-parameters-element';
 import { useSnackMessage, useTabs } from '../../../hooks';
 import { ElementType } from '../../../utils';
 import { NetworkVisualizationParameters } from './network-visualizations.types';
@@ -97,6 +95,7 @@ export const useNetworkVisualizationParametersForm = ({
                     [PARAM_COMPONENT_LIBRARY]: yup.string(),
                     [PARAM_MEASUREMENTS]: yup.boolean(),
                     [PARAM_OBSERVABILITY]: yup.boolean(),
+                    [PARAM_AUTO_REFRESH]: yup.boolean(),
                 }),
                 [TabValues.NETWORK_AREA_DIAGRAM]: yup.object().shape({
                     [PARAM_NAD_POSITIONS_GENERATION_MODE]: yup.string(),
@@ -122,6 +121,7 @@ export const useNetworkVisualizationParametersForm = ({
                 [PARAM_COMPONENT_LIBRARY]: '',
                 [PARAM_MEASUREMENTS]: false,
                 [PARAM_OBSERVABILITY]: false,
+                [PARAM_AUTO_REFRESH]: false,
             },
             [TabValues.NETWORK_AREA_DIAGRAM]: {
                 [PARAM_NAD_POSITIONS_GENERATION_MODE]: '',
@@ -157,9 +157,10 @@ export const useNetworkVisualizationParametersForm = ({
     const onSaveDialog = useCallback(
         (formData: Record<string, any>) => {
             if (parametersUuid) {
-                updateParameter(
+                updateParametersElement(
+                    formMethods,
                     parametersUuid,
-                    formData,
+                    () => formData,
                     formData[NAME],
                     ElementType.NETWORK_VISUALIZATIONS_PARAMETERS,
                     formData[DESCRIPTION] ?? ''
@@ -168,7 +169,7 @@ export const useNetworkVisualizationParametersForm = ({
                 });
             }
         },
-        [parametersUuid, snackError]
+        [formMethods, parametersUuid, snackError]
     );
 
     // Gridexplore init case

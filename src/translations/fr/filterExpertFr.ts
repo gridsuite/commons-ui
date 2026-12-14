@@ -191,4 +191,14 @@ export const filterExpertFr = {
     substationId: 'ID Site',
     substationId1: 'ID Site 1',
     substationId2: 'ID Site 2',
+    switchKind: 'Type',
+    breaker: 'Disjoncteur',
+    loadBreaker: 'Interrupteur',
+    disconnector: 'Sectionneur',
+    switchState: 'État',
+    opened: 'Ouvert',
+    closed: 'Fermé',
+    onlyCouplingSwitch: 'Couplage uniquement',
+    onlyCouplingSwitchesMessage:
+        'Sélectionne les organes de coupure participant à relier uniquement des sections de barre entre elles',
 };

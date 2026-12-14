@@ -19,9 +19,12 @@ export const businessErrorsEn = {
     'directory.childPermissionDenied':
         'The folder contains at least one subfolder for which you do not have sufficient rights',
     'directory.targetPermissionDenied': "You don't have sufficient rights on target folder",
+    'explore.elementNameConflict': 'An element with the same name {elementName} already exists in the directory.',
     'explore.permissionDenied': 'You are not allowed to perform this action.',
     'explore.maxElementsExceeded':
         'You have reached your user quota for cases and studies ({limit} cases and studies).',
+    'explore.modificationElementAlreadyExists':
+        "The composite modification '{elementName}' already exists in the directory.",
     'study.nodeNotFound': 'Node was not found.',
     'study.notFound': 'Study was not found.',
     'study.computationRunning': 'The operation cannot be performed because a computation is running.',
@@ -57,6 +60,7 @@ export const businessErrorsEn = {
     'useradmin.announcementInvalidPeriod': 'The announcement has an invalid time period.',
     'useradmin.announcementOverlap': 'The announcement period overlaps with an existing one.',
     'filter.filterCycleDetected': 'Filter cycle detected: {filters}',
+    'filter.missingNetwork': 'The study is missing or unloaded. Please load it or select another one.',
     'computation.resultNotFound': 'Results not found.',
     'computation.parametersNotFound': 'Parameters not found.',
     'computation.invalidSortFormat': 'The sorting format is incorrect.',
@@ -103,9 +107,15 @@ export const businessErrorsEn = {
     'monitor.server.differentProcessConfigType':
         'Cannot compare 2 different process config types : {processConfigEntity1Type} vs {processConfigEntity2Type}',
     'monitor.server.unsupportedProvider': 'The provider must be Open Load Flow',
+    'monitor.server.executionRetained': 'This execution is protected from deletion.',
 
     'network.notFound': 'Network {networkId} not found',
     'network.variant.notFound': 'Variant {variantId} for network {networkId} not found',
+
+    'networkMap.networkNotFound': 'Network not found.',
+    'networkMap.voltageLevelNotFound': 'Voltage level not found.',
+    'networkMap.elementNotFound': 'Element not found.',
+    'networkMap.schemaNotFound': 'The requested schema is not available yet.',
 
     'modification.container.notFound': 'Modification container {containerId} of type {containerType} not found',
     'modification.container.badType':
@@ -115,6 +125,7 @@ export const businessErrorsEn = {
         'Modification type of {modificationId} is invalid : actual type {modificationType} -> expected type {expectedModificationType}',
     'modification.containsShared': 'Modification {modificationId} contains a shared modification and cannot be shared',
     'modification.notFound': 'Modification {modificationId} not found',
+    'modification.shared.notFound': 'Shared modification {modificationId} not found',
     'modifications.notFound': 'Some of these modifications {ids} were not found',
     'modification.infos.error': 'Modification infos error : {errorMessage}',
     'modification.duplication.argument.error':
@@ -123,4 +134,15 @@ export const businessErrorsEn = {
     'modification.composite.move.cycle.error':
         'Moving composite modification {compositeModificationId} into {modificationId} would create a cycle',
     'modification.voltageLevel.attachmentLine.missing': 'Line attach for voltage level {voltageLevelId} is missing',
+
+    'report.notFound': 'Report not found.',
+    'report.notARoot': 'The report is not a root report.',
+
+    'geoData.networkNotFound': 'Network not found.',
+    'geoData.variantNotFound': 'Variant not found.',
+    'geoData.invalidCountry': 'Invalid country.',
+
+    'actions.contingencyListNotFound': 'Contingency list not found.',
+    'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
+    'actions.networkNotFound': 'Network not found.',
 };

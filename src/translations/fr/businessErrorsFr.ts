@@ -19,9 +19,11 @@ export const businessErrorsFr = {
     'directory.childPermissionDenied':
         "Le dossier contient au moins un sous-dossier pour lequel vous n'avez pas les droits d'accès s",
     'directory.targetPermissionDenied': "Vous n'avez pas les droits d'accès suffisants sur le dossier cible",
+    'explore.elementNameConflict': 'Un élément portant le même nom {elementName} existe déjà dans le dossier.',
     'explore.permissionDenied': "Vous n'êtes pas autorisé à effectuer cette action.",
     'explore.maxElementsExceeded':
         "Vous avez atteint votre quota utilisateur en termes de situations et d'études ({limit} situations et études).",
+    'explore.modificationElementAlreadyExists': "La modification composite '{elementName}' existe déjà dans le dossier",
     'study.nodeNotFound': 'Noeud non trouvé.',
     'study.notFound': 'Étude non trouvée.',
     'study.computationRunning': "L'opération ne peut être menée car un calcul est en cours.",
@@ -58,6 +60,8 @@ export const businessErrorsFr = {
     'useradmin.announcementInvalidPeriod': "La période de l'annonce est invalide.",
     'useradmin.announcementOverlap': "La période de l'annonce chevauche une autre annonce existante.",
     'filter.filterCycleDetected': 'Cycle de filtre détecté: {filters}',
+    'filter.missingNetwork':
+        "L'étude sélectionnée est manquante ou déchargée. Veuillez la charger ou en sélectionner une autre.",
     'computation.resultNotFound': 'Résultats non trouvés.',
     'computation.parametersNotFound': 'Paramètres non trouvés.',
     'computation.invalidSortFormat': 'Le format du tri est incorrect.',
@@ -104,9 +108,15 @@ export const businessErrorsFr = {
     'monitor.server.differentProcessConfigType':
         'Impossible de comparer 2 configurations de processus de type différent : {processConfigEntity1Type} vs {processConfigEntity2Type}',
     'monitor.server.unsupportedProvider': 'Le simulateur doit être Open Load Flow',
+    'monitor.server.executionRetained': 'Cette exécution est protégée contre la suppression.',
 
     'network.notFound': 'Réseau {networkId} non trouvé',
     'network.variant.notFound': 'Variante {variantId} pour le réseau {networkId} non trouvé',
+
+    'networkMap.networkNotFound': 'Réseau non trouvé.',
+    'networkMap.voltageLevelNotFound': 'Poste non trouvé.',
+    'networkMap.elementNotFound': 'Élément non trouvé.',
+    'networkMap.schemaNotFound': "Le schéma demandé n'est pas encore disponible.",
 
     'modification.container.notFound':
         'Le container de modification {containerId} de type {containerType} est introuvable',
@@ -119,6 +129,7 @@ export const businessErrorsFr = {
     'modification.containsShared':
         'La modification {modificationId} contient une modification partagée et ne peut pas être partagée',
     'modification.notFound': 'La modification {modificationId} est introuvable',
+    'modification.shared.notFound': 'La modification partagée {modificationId} est introuvable',
     'modifications.notFound': "Certaines modifications parmi celles ci {ids} n'ont pas été trouvée",
     'modification.infos.error': 'Infos de modification erronées : {errorMessage}',
     'modification.duplication.argument.error':
@@ -128,4 +139,15 @@ export const businessErrorsFr = {
         'Le déplacement de la modification composite {compositeModificationId} dans {modificationId} va créer un cycle',
     'modification.voltageLevel.attachmentLine.missing':
         'La ligne de piquage pour le poste {voltageLevelId} est manquante',
+
+    'report.notFound': 'Rapport non trouvé.',
+    'report.notARoot': "Le rapport n'est pas un rapport racine.",
+
+    'geoData.networkNotFound': 'Réseau non trouvé.',
+    'geoData.variantNotFound': 'Variante non trouvée.',
+    'geoData.invalidCountry': 'Pays invalide.',
+
+    'actions.contingencyListNotFound': 'Liste de contingences non trouvée.',
+    'actions.invalidContingencyListPayload': 'Le contenu de la liste de contingences est invalide.',
+    'actions.networkNotFound': 'Réseau non trouvé.',
 };

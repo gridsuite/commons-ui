@@ -7,7 +7,7 @@
 
 import { FieldErrors, useForm, UseFormReturn } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { SyntheticEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import type { UUID } from 'node:crypto';
 import * as yup from 'yup';
 import {
@@ -35,7 +35,7 @@ import {
 } from '../common/limitscalings/columns-definitions';
 import { PARAM_LIMIT_SCALING, PARAM_PROVIDER_OPENLOADFLOW } from './constants';
 import { DESCRIPTION, NAME } from '../../../components/ui';
-import { updateParameter } from '../../../services';
+import { updateParametersElement } from '../common/update-parameters-element';
 import {
     ComputingType,
     ElementType,
@@ -47,7 +47,7 @@ import {
     getNameElementEditorEmptyFormData,
     getNameElementEditorSchema,
 } from '../../../components/ui/dialogs/name-element-editor';
-import { useTabs, useSnackMessage } from '../../../hooks';
+import { useSnackMessage, useTabs } from '../../../hooks';
 import {
     formatSpecificParameters,
     getAllSpecificParametersValues,
@@ -56,6 +56,8 @@ import {
     setSpecificParameters,
 } from '../common/utils';
 import { snackWithFallback } from '../../../utils/error';
+
+const NO_SPECIFIC_PARAMETERS: SpecificParameterInfos[] = [];
 
 export interface UseLoadFlowParametersFormReturn {
     formMethods: UseFormReturn;
@@ -71,6 +73,7 @@ export interface UseLoadFlowParametersFormReturn {
     params: LoadFlowParametersInfos | null;
     watchProvider: string | undefined;
     paramsLoaded: boolean;
+    onProviderChange: (provider: string) => void;
     onValidationError: (errors: FieldErrors) => void;
     onSaveInline: (formData: Record<string, any>) => void;
     onSaveDialog: (formData: Record<string, any>) => void;
@@ -87,16 +90,8 @@ export const useLoadFlowParametersForm = (
     const [limitScalingNumber, setLimitScalingNumber] = useState(0);
     const [specificParametersDescriptionForProvider, setSpecificParametersDescriptionForProvider] = useState<
         SpecificParameterInfos[]
-    >(() => {
-        return params?.provider && specificParamsDescription ? specificParamsDescription[params.provider] : [];
-    });
+    >(() => (params?.provider && specificParamsDescription?.[params.provider]) || NO_SPECIFIC_PARAMETERS);
     const { snackError } = useSnackMessage();
-
-    const previousWatchProviderRef = useRef<string | undefined>(undefined);
-
-    const specificParametersDefaultValues = useMemo(() => {
-        return getDefaultSpecificParamsValues(specificParametersDescriptionForProvider);
-    }, [specificParametersDescriptionForProvider]);
 
     const formSchema = useMemo(() => {
         return yup
@@ -111,25 +106,14 @@ export const useLoadFlowParametersForm = (
             .concat(getNameElementEditorSchema(name));
     }, [name, limitScalingNumber, specificParametersDescriptionForProvider]);
 
-    const { advancedParameters, commonParameters } = useMemo(
-        () => splitCommonParameters(params?.commonParameters),
-        [params?.commonParameters]
-    );
-
     const formMethods = useForm({
         defaultValues: {
             ...getNameElementEditorEmptyFormData(name, description),
-            [PROVIDER]: params?.provider,
+            [PROVIDER]: null,
             [PARAM_LIMIT_SCALING]: null,
-            [COMMON_PARAMETERS]: {
-                ...commonParameters,
-            },
-            [ADVANCED_PARAMETERS]: {
-                ...advancedParameters,
-            },
-            [SPECIFIC_PARAMETERS]: {
-                ...specificParametersDefaultValues,
-            },
+            [COMMON_PARAMETERS]: {},
+            [ADVANCED_PARAMETERS]: {},
+            [SPECIFIC_PARAMETERS]: {},
             [LIMIT_SCALINGS_FORM]: [],
         },
         resolver: yupResolver(formSchema as unknown as yup.ObjectSchema<any>),
@@ -138,21 +122,33 @@ export const useLoadFlowParametersForm = (
 
     const watchProvider = watch(PROVIDER);
 
+    const currentProvider = watchProvider ?? params?.provider;
+    const defaultLimitScalingNumber = defaultLimitScalings?.at(0)?.temporaryLimitReductions?.length ?? 0;
+
+    // The form schema depends on the provider, so must sync limitScalingNumber and specificParametersDescriptionForProvider
+    // to recompute the above yup schema => using effect has a limit, i.e. cycle dependence: schema -> watch -> recompute state > schema
+    // Should build schema directly based on form value, for example, by using lazy
     useEffect(() => {
-        const provider = watchProvider ?? params?.provider;
-        if (!provider || !specificParamsDescription) {
-            setSpecificParametersDescriptionForProvider([]);
-            return;
+        setLimitScalingNumber(currentProvider === PARAM_PROVIDER_OPENLOADFLOW ? defaultLimitScalingNumber : 0);
+        setSpecificParametersDescriptionForProvider(
+            (currentProvider && specificParamsDescription?.[currentProvider]) || NO_SPECIFIC_PARAMETERS
+        );
+    }, [currentProvider, defaultLimitScalingNumber, specificParamsDescription]);
+
+    const toLimitReduction = useCallback((provider: string, limitReduction: number) => {
+        if (provider === PARAM_PROVIDER_OPENLOADFLOW) {
+            return null;
         }
-        setSpecificParametersDescriptionForProvider(specificParamsDescription[provider] ?? []);
-    }, [watchProvider, params?.provider, specificParamsDescription]);
+
+        return limitReduction;
+    }, []);
 
     const toLimitScalings = useCallback(
-        (formLimits: Record<string, any>[]) => {
-            if (formLimits?.length === 0) {
-                return [];
-            }
-            if (watchProvider === PARAM_PROVIDER_OPENLOADFLOW) {
+        (provider: string, formLimits: Record<string, any>[]) => {
+            if (provider === PARAM_PROVIDER_OPENLOADFLOW) {
+                if (formLimits?.length === 0) {
+                    return [];
+                }
                 if (!params?.limitReductions) {
                     return defaultLimitScalings.map((vlLimits, indexVl) =>
                         mapLimitScalings(vlLimits, formLimits, indexVl)
@@ -162,16 +158,19 @@ export const useLoadFlowParametersForm = (
                     mapLimitScalings(vlLimits, formLimits, indexVl)
                 );
             }
-            return [];
+            return null;
         },
-        [defaultLimitScalings, params?.limitReductions, watchProvider]
+        [defaultLimitScalings, params?.limitReductions]
     );
 
     const formatNewParams = useCallback(
         (formData: Record<string, any>): LoadFlowParametersInfos => {
+            const specificParametersDefaultValues = getDefaultSpecificParamsValues(
+                specificParametersDescriptionForProvider
+            );
             return {
                 provider: formData[PROVIDER],
-                limitReduction: formData[PARAM_LIMIT_SCALING],
+                limitReduction: toLimitReduction(formData[PROVIDER], formData[PARAM_LIMIT_SCALING]),
                 commonParameters: {
                     [VERSION_PARAMETER]: formData[COMMON_PARAMETERS][VERSION_PARAMETER], // PowSyBl requires that "version" appears first
                     ...formData[COMMON_PARAMETERS],
@@ -186,16 +185,16 @@ export const useLoadFlowParametersForm = (
                       }
                     : {},
 
-                limitReductions: toLimitScalings(formData[LIMIT_SCALINGS_FORM]),
+                limitReductions: toLimitScalings(formData[PROVIDER], formData[LIMIT_SCALINGS_FORM]),
             };
         },
-        [specificParametersDefaultValues, toLimitScalings]
+        [specificParametersDescriptionForProvider, toLimitReduction, toLimitScalings]
     );
 
     const toLoadFlowFormValues = useCallback(
         (_params: LoadFlowParametersInfos) => {
-            const specificParamsListForCurrentProvider = _params.specificParametersPerProvider[_params.provider];
-            const specificParametersForLoadedProvider = specificParamsDescription?.[_params.provider] ?? [];
+            const specificParameters = _params.specificParametersPerProvider[_params.provider];
+            const specificParametersDesc = specificParamsDescription?.[_params.provider] ?? [];
             const { advancedParameters: advancedParams, commonParameters: commonParams } = splitCommonParameters(
                 _params.commonParameters
             );
@@ -210,12 +209,9 @@ export const useLoadFlowParametersForm = (
                     ...advancedParams,
                 },
                 [SPECIFIC_PARAMETERS]: {
-                    ...formatSpecificParameters(
-                        specificParametersForLoadedProvider,
-                        specificParamsListForCurrentProvider
-                    ),
+                    ...formatSpecificParameters(specificParametersDesc, specificParameters),
                 },
-                ...toFormValuesLimitScalings(_params.limitReductions),
+                [LIMIT_SCALINGS_FORM]: toFormValuesLimitScalings(_params.limitReductions)[LIMIT_SCALINGS_FORM],
             };
         },
         [specificParamsDescription]
@@ -255,9 +251,10 @@ export const useLoadFlowParametersForm = (
     const onSaveDialog = useCallback(
         (formData: Record<string, any>) => {
             if (parametersUuid) {
-                updateParameter(
+                updateParametersElement(
+                    formMethods,
                     parametersUuid,
-                    formatNewParams(formData),
+                    () => formatNewParams(formData),
                     formData[NAME],
                     ElementType.LOADFLOW_PARAMETERS,
                     formData[DESCRIPTION] ?? ''
@@ -266,52 +263,34 @@ export const useLoadFlowParametersForm = (
                 });
             }
         },
-        [parametersUuid, formatNewParams, snackError]
+        [formMethods, parametersUuid, formatNewParams, snackError]
     );
-
-    const resetForm = useEffectEvent((_params: LoadFlowParametersInfos) => {
-        // Update ref before reset() so the watchProvider effect treats this as already handled
-        // and skips applying defaults (which would overwrite the values we're about to reset to).
-        previousWatchProviderRef.current = _params.provider;
-        // Update description in the same batch as reset() so the old provider's fields don't
-        // get one extra render with undefined values which would dirty the form.
-        setSpecificParametersDescriptionForProvider(specificParamsDescription?.[_params.provider] ?? []);
-        if (_params.provider === PARAM_PROVIDER_OPENLOADFLOW) {
-            setLimitScalingNumber(_params.limitReductions?.at(0)?.temporaryLimitReductions?.length ?? 0);
-        } else {
-            setLimitScalingNumber(0);
-        }
-        reset(toLoadFlowFormValues(_params));
-    });
 
     useEffect(() => {
         if (!params) {
             return;
         }
-        resetForm(params);
-    }, [paramsLoaded, params, specificParamsDescription]);
+        reset(toLoadFlowFormValues(params));
+    }, [paramsLoaded, params, specificParamsDescription, reset, toLoadFlowFormValues]);
 
-    useEffect(() => {
-        if (!watchProvider || watchProvider === previousWatchProviderRef.current) {
-            return;
-        }
-
-        // Only user-driven switches reach here: resetForm() pre-sets the ref so resets
-        // triggered by loading params are caught by the early-return above.
-        setSpecificParameters(watchProvider, specificParamsDescription, formMethods);
-        setLimitScalings(watchProvider, defaultLimitScalings, formMethods);
-
-        // When we switch to OLF: we have to update the yup schema regarding the limit scalings.
-        // (formSchema has a dep on limitScalingNumber)
-        if (watchProvider === PARAM_PROVIDER_OPENLOADFLOW) {
-            // providerX -> OLF: use default value
-            setLimitScalingNumber(defaultLimitScalings?.at(0)?.temporaryLimitReductions?.length ?? 0);
-        } else {
-            setLimitScalingNumber(0);
-        }
-
-        previousWatchProviderRef.current = watchProvider;
-    }, [defaultLimitScalings, formMethods, specificParamsDescription, watchProvider]);
+    const onProviderChange = useCallback(
+        (nextProvider: string) => {
+            setSpecificParameters(
+                nextProvider,
+                specificParamsDescription,
+                params?.specificParametersPerProvider,
+                formMethods
+            );
+            setLimitScalings(
+                nextProvider,
+                defaultLimitScalings,
+                params?.limitReductions ?? null,
+                params?.limitReduction ?? null,
+                formMethods
+            );
+        },
+        [defaultLimitScalings, formMethods, specificParamsDescription, params]
+    );
 
     return {
         formMethods,
@@ -327,6 +306,7 @@ export const useLoadFlowParametersForm = (
         params,
         watchProvider,
         paramsLoaded,
+        onProviderChange,
         onValidationError,
         onSaveInline,
         onSaveDialog,

@@ -8,7 +8,12 @@
 
 import { PropsWithChildren, useEffect, useMemo, useSyncExternalStore } from 'react';
 import ReconnectingWebSocket from 'reconnecting-websocket';
-import { ListenerEventWS, ListenerOnReopen, NotificationsContext } from './contexts/NotificationsContext';
+import {
+    ListenerEventWS,
+    ListenerOnClose,
+    ListenerOnReopen,
+    NotificationsContext,
+} from './contexts/NotificationsContext';
 import { useListenerManager } from './hooks/useListenerManager';
 import { getUser, getUserToken, subscribeToUserState } from '../../redux';
 
@@ -32,6 +37,12 @@ export function NotificationsProvider({ urls, children }: PropsWithChildren<Noti
         removeListener: removeListenerOnReopen,
     } = useListenerManager<ListenerOnReopen>(urls);
 
+    const {
+        broadcast: broadcastOnClose,
+        addListener: addListenerOnClose,
+        removeListener: removeListenerOnClose,
+    } = useListenerManager<ListenerOnClose>(urls);
+
     // useSyncExternalStore: commons-ui has no react-redux dep, so we subscribe to the store (wired by the app via setCommonStore) directly.
     // Snapshot is a boolean, we only want to re-render on transitions where getUserToken()'s behavior changes (starts/stops producing a token)
     // i.e. login/logout, not on every silent renew.
@@ -49,6 +60,15 @@ export function NotificationsProvider({ urls, children }: PropsWithChildren<Noti
         const connections = Object.entries(urls)
             .filter(isUrlDefined)
             .map(([urlKey, url]) => {
+                // Track failures locally so reopen callbacks only fire after at least one failed connection.
+                let hadConnectionFailure = false;
+                // one timer per url: lives in this url's closure so it can't be cleared by another url
+                let connectedTimeout: ReturnType<typeof setTimeout> | undefined;
+                const clearConnectedTimeout = () => {
+                    clearTimeout(connectedTimeout);
+                    connectedTimeout = undefined;
+                };
+
                 const protocols = ['token', '']; // second value is token, mutated in url callback just before connecting (to support retries)
                 const rws = new ReconnectingWebSocket(
                     () => {
@@ -65,21 +85,43 @@ export function NotificationsProvider({ urls, children }: PropsWithChildren<Noti
                 rws.onmessage = broadcastMessage(urlKey);
 
                 rws.onclose = (event) => {
+                    clearConnectedTimeout();
+                    hadConnectionFailure = true;
+                    broadcastOnClose(urlKey)();
                     console.error(`Unexpected ${urlKey} Notification WebSocket closed`, event);
                 };
                 rws.onerror = (event) => {
+                    clearConnectedTimeout();
+                    hadConnectionFailure = true;
                     console.error(`Unexpected ${urlKey} Notification WebSocket error`, event);
                 };
 
+                // When using a gateway, a WebSocket connection may initially succeed even if
+                // the notification server is down, causing immediate closure and repeated retries.
+
+                // To avoid unnecessary reopen callbacks, we wait for the connection to remain
+                // stable for DELAY_BEFORE_WEBSOCKET_CONNECTED ms, cancelling the timeout if it
+                // closes or fails.
                 rws.onopen = () => {
-                    console.info(`${urlKey} Notification Websocket connected`);
-                    broadcastOnReopen(urlKey)();
+                    clearConnectedTimeout();
+                    connectedTimeout = setTimeout(() => {
+                        // only notify listeners if there was at least one failure before this connection
+                        if (rws.retryCount === 0 && hadConnectionFailure) {
+                            console.info(`${urlKey} Notification Websocket connected`);
+                            broadcastOnReopen(urlKey)();
+                        }
+                    }, DELAY_BEFORE_WEBSOCKET_CONNECTED);
                 };
-                return rws;
+
+                const close = () => {
+                    clearConnectedTimeout();
+                    rws.close();
+                };
+                return { close };
             });
 
         return () => connections.forEach((c) => c.close());
-    }, [broadcastMessage, broadcastOnReopen, urls, isAuthenticated]);
+    }, [broadcastMessage, broadcastOnReopen, broadcastOnClose, urls, isAuthenticated]);
 
     const contextValue = useMemo(
         () => ({
@@ -87,8 +129,17 @@ export function NotificationsProvider({ urls, children }: PropsWithChildren<Noti
             removeListenerEvent: removeListenerMessage,
             addListenerOnReopen,
             removeListenerOnReopen,
+            addListenerOnClose,
+            removeListenerOnClose,
         }),
-        [addListenerMessage, removeListenerMessage, addListenerOnReopen, removeListenerOnReopen]
+        [
+            addListenerMessage,
+            removeListenerMessage,
+            addListenerOnReopen,
+            removeListenerOnReopen,
+            addListenerOnClose,
+            removeListenerOnClose,
+        ]
     );
     return <NotificationsContext.Provider value={contextValue}>{children}</NotificationsContext.Provider>;
 }

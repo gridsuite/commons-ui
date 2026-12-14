@@ -11,7 +11,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { SelectWithConfirmationInput, CustomFormProvider } from '../../../src';
 
-function Form({ children }: PropsWithChildren<{ value?: string }>) {
+function Form({ isReadOnly = false, children }: PropsWithChildren<{ isReadOnly: boolean }>) {
     const methods = useForm({ defaultValues: { mode: 'AC' } });
     return (
         <CustomFormProvider
@@ -19,6 +19,7 @@ function Form({ children }: PropsWithChildren<{ value?: string }>) {
             validationSchema={yup.object().shape({
                 mode: yup.string().required(),
             })}
+            isReadOnly={isReadOnly}
         >
             {children}
         </CustomFormProvider>
@@ -31,8 +32,8 @@ const meta = {
     tags: ['autodocs'],
     args: { name: 'mode', label: 'Mode', options: ['AC', 'DC'], onValidate: () => undefined },
     decorators: [
-        (Story) => (
-            <Form>
+        (Story, { parameters }) => (
+            <Form isReadOnly={parameters.isReadOnly}>
                 <Story />
             </Form>
         ),
@@ -43,3 +44,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Selected: Story = {};
+export const ReadOnly: Story = { parameters: { isReadOnly: true } };
+export const DisabledReadOnly: Story = { args: { disabled: true }, parameters: { isReadOnly: true } };

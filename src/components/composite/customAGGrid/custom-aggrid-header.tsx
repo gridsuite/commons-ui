@@ -5,10 +5,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import React, { ComponentType, useCallback, useState } from 'react';
-import { FormattedMessage } from 'react-intl';
-import { Grid, Tooltip } from '@mui/material';
-import { WarningAmber } from '@mui/icons-material';
+import React, { ComponentType, ReactNode, useCallback, useState } from 'react';
+import { Grid } from '@mui/material';
 import { CustomHeaderProps } from 'ag-grid-react';
 import { CustomAggridSort } from './custom-aggrid-sort';
 import { CustomMenu, CustomMenuProps } from './custom-aggrid-menu';
@@ -19,14 +17,16 @@ import { CustomAggridFilter } from './custom-aggrid-filters/custom-aggrid-filter
 
 const styles = {
     displayName: {
+        flex: 1,
         minWidth: 0,
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
     },
-    invalidIcon: {
+    titleAdornment: {
         display: 'flex',
         alignItems: 'center',
+        gap: 0.5,
         ml: 0.5,
     },
     titleContainer: {
@@ -46,7 +46,8 @@ interface CustomHeaderComponentProps<F extends CustomAggridFilterParams, T> exte
     forceDisplayFilterIcon: boolean;
     filterComponent: ComponentType<F>;
     filterComponentParams: F;
-    isInvalid?: boolean;
+    // displayed right after the column name
+    titleAdornment?: ReactNode;
 }
 
 export function CustomHeaderComponent<F extends CustomAggridFilterParams, T>({
@@ -58,7 +59,7 @@ export function CustomHeaderComponent<F extends CustomAggridFilterParams, T>({
     filterComponent,
     filterComponentParams,
     api,
-    isInvalid,
+    titleAdornment,
 }: CustomHeaderComponentProps<F, T>) {
     const [isHoveringColumnHeader, setIsHoveringColumnHeader] = useState(false);
 
@@ -107,26 +108,9 @@ export function CustomHeaderComponent<F extends CustomAggridFilterParams, T>({
                         }}
                         onClick={handleClickHeader}
                     >
-                        <Grid
-                            container
-                            wrap="nowrap"
-                            sx={[
-                                {
-                                    alignItems: 'center',
-                                },
-                                styles.displayName,
-                            ]}
-                        >
-                            <Grid>{displayName}</Grid>
-                            {isInvalid && (
-                                <Grid sx={styles.invalidIcon}>
-                                    <Tooltip
-                                        title={<FormattedMessage id="spreadsheet/column/invalid-without-loadflow" />}
-                                    >
-                                        <WarningAmber fontSize="small" color="warning" />
-                                    </Tooltip>
-                                </Grid>
-                            )}
+                        <Grid container wrap="nowrap" sx={{ alignItems: 'center' }}>
+                            <Grid sx={styles.displayName}>{displayName}</Grid>
+                            {titleAdornment && <Grid sx={styles.titleAdornment}>{titleAdornment}</Grid>}
                             {sortParams && (
                                 <Grid>
                                     <CustomAggridSort

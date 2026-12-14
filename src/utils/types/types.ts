@@ -14,6 +14,8 @@ export enum ElementStatus {
     CREATING = 'CREATING',
     CREATED = 'CREATED',
     DELETING = 'DELETING',
+    UNLOADING = 'UNLOADING',
+    UNLOADED = 'UNLOADED',
 }
 
 export enum ReferenceType {
@@ -57,6 +59,7 @@ export type ElementAttributes = {
     // only uploading element have this field
     id?: string;
     references?: ReferenceAttributes[];
+    writePermission?: boolean;
 };
 
 export type Option =
@@ -138,4 +141,10 @@ export type ItemSelectionForCopy = {
 export interface IdName {
     id: UUID;
     name?: string;
+}
+
+export enum PermissionType {
+    READ = 'READ',
+    WRITE = 'WRITE',
+    MANAGE = 'MANAGE',
 }

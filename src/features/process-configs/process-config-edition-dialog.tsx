@@ -9,12 +9,19 @@ import { useCallback } from 'react';
 import { SubmitHandler, useWatch } from 'react-hook-form';
 import { CustomMuiDialog } from '../../components';
 import { useSnackMessage } from '../../hooks';
-import { FieldConstants, isDisabledValidationButton, snackWithFallback } from '../../utils';
-import { ProcessType } from './common';
+import {
+    ElementType,
+    FieldConstants,
+    isDisabledValidationButton,
+    isOnlyNameOrDescriptionModified,
+    snackWithFallback,
+} from '../../utils';
+import { updateElement } from '../../services';
 import {
     getProcessConfigBackendFromFormData,
     type ProcessConfigEditionDialogProps,
     type ProcessConfigFormValues,
+    ProcessType,
 } from './common';
 import { ProcessConfigForm } from './form/process-config-form';
 import { useProcessConfigForm } from './form/hooks/useProcessConfigForm';
@@ -23,6 +30,7 @@ const PROCESS_CONFIG_EDIT_TITLE_IDS: Record<string, string> = {
     [ProcessType.LOADFLOW]: 'process_config/editLFProcessConfigTitle',
     [ProcessType.SECURITY_ANALYSIS]: 'process_config/editSAProcessConfigTitle',
     [ProcessType.SHORT_CIRCUIT]: 'process_config/editSCProcessConfigTitle',
+    [ProcessType.PCC_MIN]: 'process_config/editPccMinProcessConfigTitle',
 };
 
 export function ProcessConfigEditionDialog({
@@ -54,17 +62,28 @@ export function ProcessConfigEditionDialog({
     const handleSave = useCallback<SubmitHandler<ProcessConfigFormValues>>(
         async (values) => {
             try {
-                await updateProcessConfig(
-                    processConfigUuid,
-                    values[FieldConstants.NAME] ?? '',
-                    values[FieldConstants.DESCRIPTION] ?? '',
-                    getProcessConfigBackendFromFormData(values)
-                );
+                if (isOnlyNameOrDescriptionModified(formMethods.getValues(), formMethods.formState.defaultValues)) {
+                    await updateElement(
+                        processConfigUuid,
+                        {
+                            elementName: values[FieldConstants.NAME] ?? '',
+                            description: values[FieldConstants.DESCRIPTION] ?? '',
+                        },
+                        ElementType.PROCESS_CONFIG
+                    );
+                } else {
+                    await updateProcessConfig(
+                        processConfigUuid,
+                        values[FieldConstants.NAME] ?? '',
+                        values[FieldConstants.DESCRIPTION] ?? '',
+                        getProcessConfigBackendFromFormData(values)
+                    );
+                }
             } catch (error) {
                 snackWithFallback(snackError, error, { headerId: 'processConfig/updateProcessConfigError' });
             }
         },
-        [processConfigUuid, updateProcessConfig, snackError]
+        [formMethods, processConfigUuid, updateProcessConfig, snackError]
     );
 
     return (

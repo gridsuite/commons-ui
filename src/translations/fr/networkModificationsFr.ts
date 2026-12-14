@@ -51,8 +51,8 @@ export const networkModificationsFr = {
     'network_modifications.modifications': 'Mise à jour de la liste des modifications en cours ...',
     'network_modifications.GENERATION_DISPATCH': 'Démarrage de groupes {computedLabel}',
     'network_modifications.VOLTAGE_INIT_MODIFICATION': 'Initialisation du plan de tension {computedLabel}',
-    'network_modifications.TABULAR_MODIFICATION': 'Modification tabulaire ({computedLabel})',
-    'network_modifications.tabular.GENERATOR_MODIFICATION': 'générateurs',
+    'network_modifications.TABULAR_MODIFICATION': 'Modification de {computedLabel}{csvFilename}',
+    'network_modifications.tabular.GENERATOR_MODIFICATION': 'groupes',
     'network_modifications.tabular.LOAD_MODIFICATION': 'consommations',
     'network_modifications.BY_FORMULA_MODIFICATION': 'Modification par formule ({computedLabel})',
     'network_modifications.MODIFICATION_BY_ASSIGNMENT': 'Modification par filtre ({computedLabel})',
@@ -62,8 +62,8 @@ export const networkModificationsFr = {
     'network_modifications.tabular.TWO_WINDINGS_TRANSFORMER_MODIFICATION': 'transformateurs à 2 enroulements',
     'network_modifications.tabular.SHUNT_COMPENSATOR_MODIFICATION': 'MCS linéaires',
     'network_modifications.tabular.SUBSTATION_MODIFICATION': 'sites',
-    'network_modifications.TABULAR_CREATION': 'Création tabulaire ({computedLabel})',
-    'network_modifications.tabular.GENERATOR_CREATION': 'générateurs',
+    'network_modifications.TABULAR_CREATION': 'Création de {computedLabel}{csvFilename}',
+    'network_modifications.tabular.GENERATOR_CREATION': 'groupes',
     'network_modifications.tabular.BATTERY_CREATION': 'batteries',
     'network_modifications.tabular.LOAD_CREATION': 'consommations',
     'network_modifications.tabular.SHUNT_COMPENSATOR_CREATION': 'MCS linéaires',
@@ -72,6 +72,7 @@ export const networkModificationsFr = {
     'network_modifications.LCC_CREATION': 'Création de la HVDC (LCC) {computedLabel}',
     'network_modifications.LCC_MODIFICATION': 'Modification de la HVDC (LCC) {computedLabel}',
     'network_modifications.STATIC_VAR_COMPENSATOR_CREATION': 'Création de CSPR {computedLabel}',
+    'network_modifications.STATIC_VAR_COMPENSATOR_MODIFICATION': 'Modification de CSPR {computedLabel}',
     'network_modifications.VOLTAGE_LEVEL_CREATION_SUBSTATION_CREATION':
         'Création du poste {voltageLevelEquipmentId} et du site {substationEquipmentId}',
     'network_modifications.VOLTAGE_LEVEL_TOPOLOGY_MODIFICATION':
@@ -81,6 +82,7 @@ export const networkModificationsFr = {
     'network_modifications.CREATE_VOLTAGE_LEVEL_TOPOLOGY': "Ajout d'un jeu de barre dans le poste {computedLabel}",
     'network_modifications.CREATE_VOLTAGE_LEVEL_SECTION': 'Ajout de section / tronçon dans le poste {computedLabel}',
     'network_modifications.MOVE_VOLTAGE_LEVEL_FEEDER_BAYS': 'Déplacements de départs dans le poste {computedLabel}',
+    'network_modifications.NETWORK_REDUCTION': 'Extraction réseau',
     // Tabs
     SubstationTab: 'Site',
     ConnectivityTab: 'Connectivité',
@@ -182,8 +184,15 @@ export const networkModificationsFr = {
     NoVoltageLevelPositionMessage: 'Veuillez choisir un poste pour afficher les positions prises',
     ModifyLoad: 'Modifier une consommation',
     MeasurementsSection: 'Télémesures',
+    TapMeasurementsSection: 'Télémesures position prises',
     ValidMeasurement: 'Valide',
     InvalidMeasurement: 'Invalide',
+    VoltageLevelInvaliditySection: 'Relaxation',
+    VoltageLevelInvalidityOn: 'Invalider poste',
+    VoltageLevelInvalidityType: "Type d'invalidation",
+    VoltageLevelInvalidityErroneousTopologyPv: 'Inobservable PV',
+    VoltageLevelInvalidityErroneousTopologyPq: 'Inobservable PQ',
+    VoltageLevelInvalidityNotFullyDescribed: 'Injection libre',
     DeleteEquipment: 'Supprimer un ouvrage',
     UnableToDeleteEquipment: "Impossible de supprimer l'ouvrage",
     LCCConverterStationShuntCompensators: 'Moyens de compensation liés à la LCC',
@@ -370,6 +379,22 @@ export const networkModificationsFr = {
     Operator: 'Opérateur',
     UseDashToSelectField: 'Utiliser # pour sélectionner un champ',
     filter: 'Filtre',
+    'menu.create': 'Créer',
+    'menu.modify': 'Modifier',
+    'menu.modify.vl.characteristics': 'Modifier les caractéristiques',
+    'menu.modify.vl.topology': 'Modifier la topologie',
+    'menu.VSC': 'HVDC (VSC)',
+    'menu.LCC': 'HVDC (LCC)',
+    'menu.modifyByFormula': 'Modifier par formule',
+    'menu.modifyByFilter': 'Modifier par filtre',
+    'menu.modifyByTable': 'Modifier par tableau',
+    'menu.createByTable': 'Créer par tableau',
+    'menu.deleteByFilter': 'Supprimer par filtre',
+    'menu.multiple.equipment': 'Plusieurs ouvrages',
+    'menu.lines.attaching': 'Piquage',
+    'menu.lines.splitting': 'Coupure',
+    'menu.generationAndLoad': 'Production et consommation',
+    'menu.delete': 'Supprimer',
     G: 'Conductance magnétisante',
     B: 'Susceptance magnétisante',
     CreateTwoWindingsTransformer: 'Créer un transformateur à 2 enroulements',
@@ -444,14 +469,23 @@ export const networkModificationsFr = {
     minQAtNominalV: 'Q min à tension nominale',
     ModeAutomaton: 'Mode',
     StandbyAutomaton: 'En veille',
+    StandbyStatus: 'Statut :',
     StandbyNotAvailable: "La mise en veille n'est possible qu'en mode de réglage de tension",
     LowVoltageSetpoint: 'U consigne bas',
     HighVoltageSetpoint: 'U consigne haut',
     LowVoltageThreshold: 'U activation bas',
     HighVoltageThreshold: 'U activation haut',
     AddAutomaton: 'Ajouter un automate',
+    StandbyAutomatonActionNothing: 'Ne rien faire',
+    StandbyAutomatonActionAddOrModify: 'Ajouter ou modifier',
+    StandbyAutomatonActionModify: 'Modifier',
+    StandbyAutomatonActionRemove: 'Supprimer',
+    StandbyAutomatonAddOrModifyInfo:
+        "Ajoute un automate si inexistant (tous les champs sont nécessaires). Autrement édite l'automate existant.",
     CreateStaticVarCompensator: 'Créer un CSPR',
     StaticVarCompensatorCreationError: "Erreur lors de la création d'un cspr",
+    ModifyStaticVarCompensator: 'Modifier un CSPR',
+    StaticVarCompensatorModificationError: "Erreur lors de la modification d'un CSPR",
     StaticVarCompensatorErrorQFixGreaterThanQMax: 'La valeur de Q Fixe doit être inférieure à la valeur de Q maximum',
     StaticVarCompensatorErrorQFixLessThanQMin: 'La valeur de Q Fixe doit être supérieure à la valeur de Q minimum',
     StaticVarCompensatorErrorSFixGreaterThanSMax:
@@ -460,6 +494,8 @@ export const networkModificationsFr = {
         'La valeur de Susceptance Fixe doit être supérieure à la valeur de susceptance minimum',
     b0: 'Susceptance fixe',
     fixQAtNominalV: 'Q fixe',
+    FixedPartOfQAtNominalV: 'Q fixe à tension nominale',
+    FixedPartOfSusceptance: 'Susceptance fixe',
     CreateVsc: "Création d'une HVDC (VSC)",
     CreateLcc: "Création d'une HVDC (LCC)",
     HvdcCreationError: "Erreur lors de la création d'une ligne HVDC",
@@ -530,6 +566,8 @@ export const networkModificationsFr = {
     builtNodeTooltipVlTopoModif: 'Liste des organes de coupure tenant compte de toutes les modifications réalisées',
     notBuiltNodeTooltipVlTopoModif:
         "Liste des organes de coupure d'après le dernier nœud réalisé de la branche courante",
+    builtNodeTooltipMoveFeederBays: 'Liste des départs tenant compte de toutes les modifications réalisées',
+    notBuiltNodeTooltipMoveFeederBays: "Liste des départs d'après le dernier nœud réalisé de la branche courante",
     Undefined: 'Non défini',
 
     // Generation dispatch
@@ -627,9 +665,9 @@ export const networkModificationsFr = {
 
     // Tabular creation / modification - CSV template comments
     'TabularCreationSkeletonComment.GENERATOR':
-        '#;;HYDRO | NUCLEAR | WIND | THERMAL | SOLAR | OTHER;;;true | false;;TOP | BOTTOM;;;;;;;true | false;;;;;;;;;;;;true | false;required if voltageRegulationOn is true;;LINE | TWO_WINDINGS_TRANSFORMER | GENERATOR | LOAD | BATTERY | SHUNT_COMPENSATOR | STATIC_VAR_COMPENSATOR | BOUNDARY_LINE | HVDC_CONVERTER_STATION;;;true | false;;;;;;;',
+        '#;;HYDRO | NUCLEAR | WIND | THERMAL | SOLAR | OTHER;;;true | false;;TOP | BOTTOM;;;;;;;true | false;;;;;;;;;;;;true | false;obligatoire si voltageRegulationOn est true;;LINE | TWO_WINDINGS_TRANSFORMER | GENERATOR | LOAD | BATTERY | SHUNT_COMPENSATOR | STATIC_VAR_COMPENSATOR | BOUNDARY_LINE | HVDC_CONVERTER_STATION;;;true | false;;;;;;;',
     'TabularCreationSkeletonComment.BATTERY':
-        '#;;;;true | false;;TOP | BOTTOM;;;;;;true | false;;;;;;;;;;;;true | false;',
+        '#;;;;true | false;;TOP | BOTTOM;;;;;;true | false;;;;;;;;;;;;true | false;;true | false;obligatoire si voltageRegulationOn est true;;LINE | TWO_WINDINGS_TRANSFORMER | GENERATOR | LOAD | BATTERY | SHUNT_COMPENSATOR | STATIC_VAR_COMPENSATOR | BOUNDARY_LINE | HVDC_CONVERTER_STATION;',
     'TabularCreationSkeletonComment.LOAD': '#;;AUXILIARY | FICTITIOUS | UNDEFINED;;;true | false;;TOP | BOTTOM;;;',
     'TabularCreationSkeletonComment.SHUNT_COMPENSATOR':
         '#Pour chaque MCS il est possible de modifier soit la puissance réactive installée (et le type) soit la susceptance installée. En cas de conflit la susceptance installée sera ignorée.;;;;true | false;;TOP | BOTTOM;;;;REACTOR | CAPACITOR | requis si maxQAtNominalV est défini;;',
@@ -641,7 +679,7 @@ export const networkModificationsFr = {
     'TabularModificationSkeletonComment.GENERATOR':
         '#;;HYDRO | NUCLEAR | WIND | THERMAL | SOLAR | OTHER;true | false;;TOP | BOTTOM;;;;;;;true | false;;;;;;;;;;;;true | false;;;LINE | TWO_WINDINGS_TRANSFORMER | GENERATOR | LOAD | BATTERY | SHUNT_COMPENSATOR | STATIC_VAR_COMPENSATOR | BOUNDARY_LINE | HVDC_CONVERTER_STATION;;;true | false;;;;;;;',
     'TabularModificationSkeletonComment.BATTERY':
-        '#;;true | false;;TOP | BOTTOM;;;;;;true | false;;;;;;;;;;;;true | false;',
+        '#;;true | false;;TOP | BOTTOM;;;;;;true | false;;;;;;;;;;;;true | false;;true | false;;;LINE | TWO_WINDINGS_TRANSFORMER | GENERATOR | LOAD | BATTERY | SHUNT_COMPENSATOR | STATIC_VAR_COMPENSATOR | BOUNDARY_LINE | HVDC_CONVERTER_STATION;',
     'TabularModificationSkeletonComment.LOAD': '#;;AUXILIARY | FICTITIOUS | UNDEFINED;true | false;;TOP | BOTTOM;;;',
     'TabularModificationSkeletonComment.SHUNT_COMPENSATOR':
         '#Pour chaque MCS il est possible de modifier soit la puissance réactive installée (et le type) soit la susceptance installée. En cas de conflit la susceptance installée sera ignorée.;;true | false;;TOP | BOTTOM;;;;REACTOR | CAPACITOR;;',
@@ -707,6 +745,10 @@ export const networkModificationsFr = {
 
     GeneratorScaling: 'Variation plan de production',
     GeneratorScalingError: 'Erreur lors de la création de la variation du plan de production',
+
+    NetworkReduction: 'Extraction réseau',
+    NetworkReductionVoltageLevelFilters: 'Postes à supprimer',
+    NetworkReductionError: "Erreur lors de la création de l'extraction réseau",
 
     LoadScaling: 'Variation plan de consommation',
     LoadScalingError: 'Erreur lors de la création de la variation du plan de consommation',

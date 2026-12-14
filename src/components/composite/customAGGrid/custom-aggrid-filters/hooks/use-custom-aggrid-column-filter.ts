@@ -114,13 +114,16 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
             const filterWithoutValue =
                 newType === FilterTextComparators.IS_EMPTY || newType === FilterTextComparators.IS_NOT_EMPTY;
             if (filterWithoutValue) {
+                // IS_EMPTY || IS_NOT_EMPTY
+                setSelectedFilterData(true);
                 debouncedUpdateFilter({ value: true, type: newType, dataType, tolerance });
-            } else if (selectedFilterData && selectedFilterData !== true) {
-                debouncedUpdateFilter({ value: selectedFilterData, type: newType, dataType, tolerance });
-            } else {
-                // We switch from IS_EMPTY or IS_NOT_EMPTY comparator to a comparator with a value
+            } else if (selectedFilterData === true) {
+                // reset filter
                 setSelectedFilterData(undefined);
                 debouncedUpdateFilter({ value: undefined, type: newType, dataType, tolerance });
+            } else if (selectedFilterData) {
+                // filter with value
+                debouncedUpdateFilter({ value: selectedFilterData, type: newType, dataType, tolerance });
             }
         },
         [dataType, selectedFilterData, tolerance, debouncedUpdateFilter]

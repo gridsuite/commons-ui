@@ -90,24 +90,16 @@ export function updateModification({ modificationUuid, body }: { modificationUui
 }
 
 /**
- * Update only the metadata (e.g. the name) of network modifications, directly on the network-modification-server.
- * Fields left out of `metadata` are not modified.
+ * Activate or deactivate network modifications, directly on the network-modification-server.
  */
-export function updateNetworkModificationsMetadata(
-    modificationUuids: UUID[],
-    metadata: Partial<ComposedModificationMetadata>
-) {
-    const urlSearchParams = new URLSearchParams();
-    modificationUuids.forEach((uuid) => urlSearchParams.append('uuids', uuid));
-    const url = `${PREFIX_STUDY_SERVER_QUERIES}/v1/network-modifications?${urlSearchParams.toString()}`;
+export function updateNetworkModificationsActivation(modificationUuids: UUID[], active: boolean) {
+    const urlSearchParams = new URLSearchParams({ active: String(active) });
+    const url = `${PREFIX_STUDY_SERVER_QUERIES}/v1/network-modifications/activation?${urlSearchParams.toString()}`;
     console.debug(url);
     return backendFetch(url, {
         method: 'PUT',
-        headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(metadata),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(modificationUuids),
     });
 }
 
@@ -138,25 +130,23 @@ const getStudyUrlWithNodeUuidAndRootNetworkUuid = (
         rootNetworkUuid
     )}/nodes/${safeEncodeURIComponent(nodeUuid)}`;
 
-export function setModificationMetadata(
+/** Activate or deactivate a modification of a study node */
+export function setModificationActivation(
     studyUuid: UUID | null,
     nodeUuid: UUID | undefined,
     modificationUuid: UUID | undefined,
-    metadata: Partial<NetworkModificationMetadata | ComposedModificationMetadata>
+    active: boolean
 ): Promise<Response> {
     if (!modificationUuid) {
         return Promise.reject(new Error('modificationUuid is required'));
     }
-    const urlSearchParams = new URLSearchParams();
-    urlSearchParams.append('uuids', String([modificationUuid]));
-    const url = `${getStudyUrlWithNodeUuid(studyUuid, nodeUuid)}/network-modifications?${urlSearchParams.toString()}`;
+    const urlSearchParams = new URLSearchParams({ active: String(active) });
+    const url = `${getStudyUrlWithNodeUuid(studyUuid, nodeUuid)}/network-modifications/activation?${urlSearchParams.toString()}`;
+    console.debug(url);
     return backendFetch(url, {
         method: 'PUT',
-        headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(metadata),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([modificationUuid]),
     });
 }
 
@@ -182,17 +172,19 @@ export function setModificationNameAndDescription(
     });
 }
 
-export function updateModificationStatusByRootNetwork(
+export function updateModificationApplicabilityByRootNetwork(
     studyUuid: UUID,
     nodeUuid: UUID,
     rootNetworkUuid: UUID,
     modificationUuid: UUID,
     applicable: boolean
 ) {
-    const urlSearchParams = new URLSearchParams();
-    urlSearchParams.append('applicable', String(applicable));
-    urlSearchParams.append('uuids', String([modificationUuid]));
-    const url = `${getStudyUrlWithNodeUuidAndRootNetworkUuid(studyUuid, nodeUuid, rootNetworkUuid)}/network-modifications?${urlSearchParams.toString()}`;
+    const urlSearchParams = new URLSearchParams({ applicable: String(applicable) });
+    const url = `${getStudyUrlWithNodeUuidAndRootNetworkUuid(studyUuid, nodeUuid, rootNetworkUuid)}/network-modifications/root-network-applicability?${urlSearchParams.toString()}`;
     console.debug(url);
-    return backendFetch(url, { method: 'PUT' });
+    return backendFetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([modificationUuid]),
+    });
 }

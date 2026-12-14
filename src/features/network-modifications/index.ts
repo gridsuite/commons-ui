@@ -27,3 +27,7 @@ export * from './generationDispatch';
 export * from './limit-sets';
 export * from './scaling';
 export * from './balancesAdjustment';
+export * from './networkReduction';
+export * from './common/dialog/FreeEntryLineCreationPane';
+export * from './common/dialog/FreeEntryVoltageLevelCreationPane';
+export * from './common/dialog/GetEditableModificationDialogs';

@@ -16,6 +16,7 @@ export * from './custom-aggrid-types';
 export * from './custom-aggrid-header';
 export * from './custom-aggrid-menu';
 export * from './custom-aggrid-sort';
+export * from './custom-aggrid-constants';
 export * from './display-rounding';
 export * from './utils';
 export * from './user-avatar';

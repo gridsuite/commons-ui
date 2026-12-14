@@ -16,9 +16,11 @@ export enum TableType {
     Spreadsheet = 'Spreadsheet',
     Logs = 'Logs',
     StateEstimation = 'StateEstimation',
+    LogicalControls = 'LogicalControls',
     PccMin = 'PccMin',
     VoltageInit = 'VoltageInit',
     ProcessExecutionList = 'ProcessExecutionList',
+    SharingLinks = 'SharingLinks',
 }
 
 // Filter operators

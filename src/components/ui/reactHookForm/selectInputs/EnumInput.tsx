@@ -8,6 +8,7 @@
 import { FormControl, FormHelperText, InputLabel, MenuItem, Select } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 import { useController } from 'react-hook-form';
+import { useCustomFormContext } from '../provider';
 import { FieldLabel } from '../utils';
 
 interface EnumInputProps<T> {
@@ -16,6 +17,7 @@ interface EnumInputProps<T> {
     label: string;
     size: 'small' | 'medium';
     labelValues: Record<string, string>;
+    disabled?: boolean;
 }
 
 export function EnumInput<T extends { id: string; label: string }>({
@@ -24,18 +26,28 @@ export function EnumInput<T extends { id: string; label: string }>({
     label,
     size,
     labelValues,
+    disabled = false,
 }: Readonly<EnumInputProps<T>>) {
     const {
         field: { onChange, value },
         fieldState: { error },
     } = useController({ name });
+    const { isReadOnly } = useCustomFormContext();
 
     return (
-        <FormControl fullWidth size={size} error={!!error}>
+        <FormControl fullWidth size={size} error={!!error} disabled={disabled}>
             <InputLabel id="enum-type-label">
                 <FieldLabel label={label} values={labelValues} />
             </InputLabel>
-            <Select label={label} id={label} value={value} fullWidth onChange={onChange}>
+            <Select
+                label={label}
+                id={label}
+                value={value}
+                fullWidth
+                onChange={onChange}
+                disabled={disabled}
+                inputProps={{ readOnly: isReadOnly }}
+            >
                 {options.map((e) => (
                     <MenuItem value={e.id} key={e.label}>
                         <em>

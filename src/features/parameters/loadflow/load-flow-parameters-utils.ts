@@ -104,14 +104,18 @@ export const getAdvancedLoadFlowParametersFormSchema = () => {
 export const setLimitScalings = (
     provider: string,
     defaultLimitScalings: ILimitScalingsByVoltageLevel[],
+    limitScalings: ILimitScalingsByVoltageLevel[] | null,
+    limitReduction: number | null,
     formMethods: UseFormReturn
 ) => {
     if (provider === PARAM_PROVIDER_OPENLOADFLOW) {
-        formMethods.setValue(LIMIT_SCALINGS_FORM, toFormValuesLimitScalings(defaultLimitScalings)[LIMIT_SCALINGS_FORM]);
+        formMethods.setValue(
+            LIMIT_SCALINGS_FORM,
+            toFormValuesLimitScalings(limitScalings ?? defaultLimitScalings)[LIMIT_SCALINGS_FORM]
+        );
         formMethods.setValue(PARAM_LIMIT_SCALING, null);
     } else {
-        formMethods.setValue(PARAM_LIMIT_SCALING, DEFAULT_LIMIT_SCALING_VALUE);
-        formMethods.setValue(LIMIT_SCALINGS_FORM, []);
+        formMethods.setValue(PARAM_LIMIT_SCALING, limitReduction ?? DEFAULT_LIMIT_SCALING_VALUE);
         formMethods.clearErrors(LIMIT_SCALINGS_FORM);
     }
 };

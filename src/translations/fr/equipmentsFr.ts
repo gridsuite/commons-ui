@@ -21,8 +21,11 @@ export const equipmentsFr = {
     Thermal: 'Thermique',
     Solar: 'Solaire',
     Other: 'Autre',
+    Hvdc: 'HVDC',
     LccConverterStations: 'Stations de conversion LCC',
     VscConverterStations: 'Stations de conversion VSC',
     StaticVarCompensators: 'CSPR',
     BusBarSections: 'Sections de jeux de barres',
+    Switches: 'Organes de coupure',
+    CouplingSwitches: 'Couplages',
 };
