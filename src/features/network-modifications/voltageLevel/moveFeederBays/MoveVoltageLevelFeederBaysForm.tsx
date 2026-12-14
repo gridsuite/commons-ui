@@ -39,12 +39,14 @@ export interface MoveVoltageLevelFeederBaysFormProps {
     feederBaysPreviousValues: FeederBays;
     isReady?: boolean;
     PositionDiagramPane?: PositionDiagramPaneType;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function MoveVoltageLevelFeederBaysForm({
     feederBaysPreviousValues,
     PositionDiagramPane,
     isReady = true,
+    equipmentIdPrefilled = true,
 }: Readonly<MoveVoltageLevelFeederBaysFormProps>) {
     const intl = useIntl();
     const { getValues, isUpdate, isNodeBuilt } = useCustomFormContext();
@@ -108,20 +110,27 @@ export function MoveVoltageLevelFeederBaysForm({
     );
 
     const voltageLevelIdField = useMemo(
-        () => (
-            <TextField
-                fullWidth
-                label="ID"
-                value={selectedId ?? ''}
-                size="small"
-                slotProps={{
-                    input: { readOnly: true },
-                }}
-                disabled
-                {...filledTextField}
-            />
-        ),
-        [selectedId]
+        () =>
+            equipmentIdPrefilled ? (
+                <TextField
+                    fullWidth
+                    label="ID"
+                    value={selectedId ?? ''}
+                    size="small"
+                    slotProps={{
+                        input: { readOnly: true },
+                    }}
+                    disabled
+                    {...filledTextField}
+                />
+            ) : (
+                <TextInput
+                    name={FieldConstants.EQUIPMENT_ID}
+                    label="ID"
+                    formProps={{ autoFocus: true, ...filledTextField }}
+                />
+            ),
+        [selectedId, equipmentIdPrefilled]
     );
 
     const commonHeaderParams = useMemo(

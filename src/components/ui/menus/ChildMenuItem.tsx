@@ -1,0 +1,42 @@
+/**
+ * Copyright (c) 2023, RTE (http://www.rte-france.com)
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+import { ListItemText, Typography } from '@mui/material';
+import { FormattedMessage } from 'react-intl';
+import { MuiStyles } from '../../../utils';
+import { CustomMenuItem } from './custom-nested-menu';
+
+const styles = {
+    menuItem: {
+        // NestedMenu item manages only label prop of string type
+        // It set paddings itself then we must force this padding
+        // to justify menu items texts
+        paddingLeft: '12px',
+    },
+} as const satisfies MuiStyles;
+
+interface ChildMenuItemProps {
+    item: {
+        id: string;
+        action: () => void;
+        disabled: boolean;
+    };
+}
+
+export function ChildMenuItem({ item }: Readonly<ChildMenuItemProps>) {
+    return (
+        <CustomMenuItem sx={styles.menuItem} onClick={item.action} disabled={item.disabled}>
+            <ListItemText
+                primary={
+                    <Typography>
+                        <FormattedMessage id={item.id} />
+                    </Typography>
+                }
+            />
+        </CustomMenuItem>
+    );
+}
