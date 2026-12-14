@@ -16,7 +16,7 @@ export interface CsvDownloadButtonProps {
     data: () => unknown[];
     fileName: string;
     language?: string;
-    // When true, render the shared ExportCsvButton (icon) instead of a plain text Button.
+    // When true, render the shared ExportCsvButton (with its download icon) instead of a plain text Button.
     withExportButton?: boolean;
     disabled?: boolean;
     variant?: ButtonProps['variant'];
@@ -36,7 +36,7 @@ export function CsvDownloadButton({
     const { CSVDownloader } = useCSVDownloader();
 
     const button = withExportButton ? (
-        <ExportCsvButton labelId={labelId} disabled={disabled} />
+        <ExportCsvButton labelId={labelId} disabled={disabled} variant={variant} />
     ) : (
         <Button variant={variant} disabled={disabled}>
             <FormattedMessage id={labelId} />

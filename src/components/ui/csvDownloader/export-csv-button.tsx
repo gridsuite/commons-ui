@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Box, CircularProgress, IconButton } from '@mui/material';
+import { Button, type ButtonProps, IconButton } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 import { GetApp as GetAppIcon, Check as CheckIcon } from '@mui/icons-material';
 import { CustomTooltip } from '../tooltip/CustomTooltip';
@@ -17,6 +17,7 @@ export interface ExportButtonProps {
     onClick?: () => void;
     isDownloadLoading?: boolean; // used mostly for previous Edge versions where download from backend file takes some time to begin
     isDownloadSuccessful?: boolean;
+    variant?: ButtonProps['variant'];
 }
 
 export function ExportCsvButton({
@@ -26,38 +27,32 @@ export function ExportCsvButton({
     disabled = false,
     isDownloadLoading: isCsvLoading = false,
     isDownloadSuccessful = false,
+    variant = 'outlined',
 }: Readonly<ExportButtonProps>) {
-    const iconButton = (
-        <IconButton disabled={disabled} aria-label="exportCSVButton" onClick={onClick}>
-            {isDownloadSuccessful ? <CheckIcon /> : <GetAppIcon />}
-        </IconButton>
-    );
+    const icon = isDownloadSuccessful ? <CheckIcon /> : <GetAppIcon />;
+
+    if (!withTooltip) {
+        return (
+            <Button
+                variant={variant}
+                disabled={disabled}
+                onClick={onClick}
+                endIcon={icon}
+                loading={isCsvLoading}
+                loadingPosition="end"
+            >
+                <FormattedMessage id={labelId} />
+            </Button>
+        );
+    }
 
     return (
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            {!withTooltip && <FormattedMessage id={labelId} />}
-            <Box sx={{ position: 'relative' }}>
-                {withTooltip ? (
-                    <CustomTooltip title={<FormattedMessage id={labelId} />}>
-                        <span>{iconButton}</span>
-                    </CustomTooltip>
-                ) : (
-                    iconButton
-                )}
-                {isCsvLoading && (
-                    <CircularProgress
-                        size={30}
-                        // style from MUI documentation to wrap icon with circular progress
-                        sx={{
-                            position: 'absolute',
-                            top: '50%',
-                            left: '50%',
-                            marginTop: '-15px',
-                            marginLeft: '-15px',
-                        }}
-                    />
-                )}
-            </Box>
-        </Box>
+        <CustomTooltip title={<FormattedMessage id={labelId} />}>
+            <span>
+                <IconButton disabled={disabled} loading={isCsvLoading} aria-label="exportCSVButton" onClick={onClick}>
+                    {icon}
+                </IconButton>
+            </span>
+        </CustomTooltip>
     );
 }
