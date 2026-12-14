@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { FieldValues, UseFieldArrayReturn, useFormState, useWatch } from 'react-hook-form';
-import { Alert, alpha, Grid, Stack, useTheme } from '@mui/material';
+import { alpha, Grid, Stack, useTheme } from '@mui/material';
 import { ColDef, GridApi, RowClassRules, ValueParserParams } from 'ag-grid-community';
 import { v4 as uuid4 } from 'uuid';
 import type { UUID } from 'node:crypto';
@@ -340,11 +340,6 @@ export function ExplicitNamingFilterForm({
                             />
                         </Grid>
                     </Grid>
-                    {fileErrorMessage && (
-                        <Grid>
-                            <Alert severity="error">{fileErrorMessage}</Alert>
-                        </Grid>
-                    )}
                     <Grid sx={{ flexGrow: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
                         <CustomAgGridTable
                             ref={tableRef}
@@ -376,6 +371,7 @@ export function ExplicitNamingFilterForm({
                                 language,
                                 getTableData,
                             }}
+                            fileErrorMessage={fileErrorMessage}
                         />
                     </Grid>
                 </>
