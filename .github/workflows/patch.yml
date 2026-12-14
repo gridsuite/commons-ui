@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   run-patch:
-    uses: powsybl/github-ci/.github/workflows/patch-frontend-lib-generic.yml@5e2af2fa2fadc3f28641241d2839c8c08924dc41
+    uses: powsybl/github-ci/.github/workflows/patch-frontend-lib-generic.yml@6bba7e63614250b24103b72585c8473a91beb5c4
     with:
       releaseBranch: ${{ github.event.inputs.releaseBranch }}
       githubappId: ${{ vars.GRIDSUITE_ACTIONS_APPID }}
