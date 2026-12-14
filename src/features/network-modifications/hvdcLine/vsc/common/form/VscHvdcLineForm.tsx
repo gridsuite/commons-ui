@@ -21,6 +21,7 @@ interface VscHvdcLineFormProps
         Omit<VscHvdcLineDialogTabsContentProps, 'tabIndex' | 'isModification' | 'hvdcLineToModify'> {
     updatePreviousReactiveCapabilityCurveTableConverterStation?: UpdateReactiveCapabilityCurveTableConverterStation;
     useTabsReturn: UseTabsReturn<VscHvdcLineDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function VscHvdcLineForm({
@@ -31,12 +32,17 @@ export function VscHvdcLineForm({
     updatePreviousReactiveCapabilityCurveTableConverterStation,
     isModification = false,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<VscHvdcLineFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
     return (
         <Stack spacing={2} sx={tabbedFormStyles.container}>
-            <VscHvdcLineDialogHeader hvdcLineToModify={hvdcLineToModify} isModification={isModification} />
+            <VscHvdcLineDialogHeader
+                hvdcLineToModify={hvdcLineToModify}
+                isModification={isModification}
+                equipmentIdPrefilled={equipmentIdPrefilled}
+            />
             <VscHvdcLineDialogTabs
                 tabIndex={selectedTab}
                 tabIndexesWithError={tabsWithError}

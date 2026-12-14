@@ -15,9 +15,14 @@ import { SelectInput, TextInput } from '../../../../components';
 export interface GeneratorDialogHeaderProps {
     generatorToModify?: GeneratorFormInfos | null;
     equipmentId?: string;
+    equipmentIdPrefilled?: boolean;
 }
 
-export function GeneratorDialogHeader({ generatorToModify, equipmentId }: Readonly<GeneratorDialogHeaderProps>) {
+export function GeneratorDialogHeader({
+    generatorToModify,
+    equipmentId,
+    equipmentIdPrefilled = true,
+}: Readonly<GeneratorDialogHeaderProps>) {
     const intl = useIntl();
 
     const energySourceLabelId = getEnergySourceLabel(generatorToModify?.energySource);
@@ -27,7 +32,7 @@ export function GeneratorDialogHeader({ generatorToModify, equipmentId }: Readon
           })
         : undefined;
 
-    const generatorIdField = (
+    const generatorIdField = equipmentIdPrefilled ? (
         <TextField
             size="small"
             fullWidth
@@ -41,6 +46,8 @@ export function GeneratorDialogHeader({ generatorToModify, equipmentId }: Readon
             disabled
             {...filledTextField}
         />
+    ) : (
+        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
     );
 
     const generatorNameField = (
