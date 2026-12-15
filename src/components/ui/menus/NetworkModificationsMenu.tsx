@@ -98,6 +98,9 @@ export function NetworkModificationsMenu({
                 vertical: 'top',
                 horizontal: 'left',
             }}
+            slotProps={{
+                paper: { sx: { mt: 0.5 } },
+            }}
         >
             <div>{renderMenuSections(menuSections)}</div>
         </Menu>
