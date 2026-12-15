@@ -109,22 +109,15 @@ export function TabularForm({
 
     const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
         () => ({
-            dynamicTyping: (field: string | number) =>
-                // "property_*" (user added property) and untyped columns (ids, names...) should remain as strings
-                typeof field !== 'string' ||
-                (!field.startsWith(PROPERTY_CSV_COLUMN_PREFIX) &&
-                    csvFields.find((f) => f.id === field)?.type !== undefined),
-            transform: (value: string, field: string | number) => {
-                if (
-                    typeof field === 'string' &&
-                    (field.startsWith(PROPERTY_CSV_COLUMN_PREFIX) ||
-                        csvFields.find((f) => f.id === field)?.type === undefined)
-                ) {
-                    // don't transform property_* and untyped columns, keep them string
-                    return value;
-                }
-                return transformIfFrenchNumber(value, language);
+            // only number and boolean columns are dynamic typed, other remain strings
+            dynamicTyping: (field: string | number) => {
+                const type = csvFields.find((f) => f.id === field)?.type;
+                return type === TABULAR_NUMBER || type === TABULAR_BOOLEAN;
             },
+            transform: (value: string, field: string | number) =>
+                csvFields.find((f) => f.id === field)?.type === TABULAR_NUMBER
+                    ? transformIfFrenchNumber(value, language)
+                    : value,
         }),
         [language, csvFields]
     );
