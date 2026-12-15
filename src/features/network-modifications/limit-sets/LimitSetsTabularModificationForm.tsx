@@ -24,11 +24,11 @@ import {
     IntegerInput,
     useCustomFormContext,
 } from '../../../components';
-import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
+import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
 import { TABULAR_BOOLEAN, TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
-import { applyCsvError, findFirstCsvError } from '../tabular/tabularCsv';
+import { applyCsvError, findFirstCsvError, getCellDataType, makeCsvParseConfig } from '../tabular/tabularCsv';
 import { useTabularCsv } from '../tabular/useTabularCsv';
 import {
     LIMIT_SETS_TABULAR_MODIFICATION_EQUIPMENT_TYPES,
@@ -68,9 +68,20 @@ export function LimitSetsTabularModificationForm({
         name: FieldConstants.TYPE,
     });
 
+    // Detection of repeatable fields
+    const getFieldDef = useCallback(
+        (key: string) =>
+            csvColumns.find(
+                (field) =>
+                    field.id === key ||
+                    (LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.includes(field) && key.startsWith(field.id))
+            ),
+        [csvColumns]
+    );
+
     const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
         () => ({
-            dynamicTyping: true,
+            ...makeCsvParseConfig(getFieldDef, language),
             transformHeader: (header) => {
                 // transform header to modification field
                 const transformedHeader = LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS.find(
@@ -78,23 +89,15 @@ export function LimitSetsTabularModificationForm({
                 )?.id;
                 return transformedHeader ?? header;
             },
-            transform: (value) => transformIfFrenchNumber(value, language),
         }),
-        [intl, language]
+        [getFieldDef, intl, language]
     );
 
     const getDataFromCsvFile = useCallback(
         (results: ParseResult<Record<string, unknown>>, file: File) => {
             clearErrors(TabularFieldConstants.MODIFICATIONS_TABLE);
             const error = findFirstCsvError(results.data, {
-                // Detection of repeatable fields
-                getFieldDef: (key) =>
-                    csvColumns.find(
-                        (field) =>
-                            field.id === key ||
-                            (LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.includes(field) &&
-                                key.startsWith(field.id))
-                    ),
+                getFieldDef,
                 checkRequired: true,
                 // unknown column (e.g. beyond the temporary limits count): nothing to check
                 skipCell: (_key, _value, fieldDef) => fieldDef === undefined,
@@ -109,7 +112,7 @@ export function LimitSetsTabularModificationForm({
                 ...row,
             }));
         },
-        [clearErrors, csvColumns, intl, setError, setValue]
+        [clearErrors, getFieldDef, intl, setError, setValue]
     );
 
     const computeRepeatableColumns = useCallback(() => {
@@ -189,11 +192,12 @@ export function LimitSetsTabularModificationForm({
 
     const columnDefs = useMemo<ColDef[]>(
         () =>
-            csvColumns.map(({ id, name, type, index }) => ({
-                field: id,
-                pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
-                headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
-                cellRenderer: type === TABULAR_BOOLEAN ? BooleanNullableCellRenderer : DefaultCellRenderer,
+            csvColumns.map((column) => ({
+                field: column.id,
+                cellDataType: getCellDataType(column),
+                pinned: column.id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
+                headerName: `${intl.formatMessage({ id: column.name ?? column.id })} ${column.index ?? ''}`,
+                cellRenderer: column.type === TABULAR_BOOLEAN ? BooleanNullableCellRenderer : DefaultCellRenderer,
             })),
         [csvColumns, intl]
     );

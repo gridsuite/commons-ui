@@ -11,7 +11,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { useWatch } from 'react-hook-form';
 import { Alert, Button, Grid, Stack } from '@mui/material';
 import { ColDef } from 'ag-grid-community';
-import type { ParseConfig, ParseResult } from 'papaparse';
+import type { ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
 import {
     AutocompleteInput,
@@ -26,7 +26,7 @@ import {
 } from '../../../components';
 import { useSnackMessage, useStateBoolean } from '../../../hooks';
 import { fetchStudyMetadata } from '../../../services';
-import { EquipmentType, FieldConstants, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
+import { EquipmentType, FieldConstants, type GsLang, hasNonEmptyRows } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
 import { DefineTabularPropertiesDialog, type TabularPropertiesFormType, type TabularProperty } from './properties';
 import {
@@ -40,7 +40,7 @@ import { TABULAR_CREATION_FIELDS } from './tabularCreation.utils';
 import { TABULAR_MODIFICATION_FIELDS } from './tabularModification.utils';
 import { type PredefinedEquipmentProperties, type TabularField, TabularModificationType } from './tabular.types';
 import { generateCommentLines, getSelectedTabularPropertyNames, sanitizeRowValue } from './tabular.utils';
-import { applyCsvError, findFirstCsvError } from './tabularCsv';
+import { applyCsvError, findFirstCsvError, makeCsvParseConfig } from './tabularCsv';
 import { useTabularCsv } from './useTabularCsv';
 
 /** Context handed over to the host application when it renders its own actions in the form. */
@@ -95,21 +95,12 @@ export function TabularForm({
 
     const [fileWarningMessage, setFileWarningMessage] = useState<string | undefined>();
 
-    const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
-        () => ({
-            dynamicTyping: (field: string | number) =>
-                // "property_*" (user added property) columns should remain as strings
-                typeof field !== 'string' || !field.startsWith(PROPERTY_CSV_COLUMN_PREFIX),
-            transform: (value: string, field: string | number) => {
-                if (typeof field === 'string' && field.startsWith(PROPERTY_CSV_COLUMN_PREFIX)) {
-                    // don't transform property_* columns (user added property), keep them string
-                    return value;
-                }
-                return transformIfFrenchNumber(value, language);
-            },
-        }),
-        [language]
-    );
+    const getFieldDef = useMemo(() => {
+        const fieldsById = new Map(csvFields.map((field) => [field.id, field]));
+        return (key: string) => fieldsById.get(key);
+    }, [csvFields]);
+
+    const parseConfig = useMemo(() => makeCsvParseConfig(getFieldDef, language), [getFieldDef, language]);
 
     // Boolean values never raise a blocking error: an invalid one is silently replaced by false
     // (see sanitizeRowValue). When the field is a boolean we only warn the user it was replaced and
@@ -133,7 +124,7 @@ export function TabularForm({
         (results: ParseResult<Record<string, unknown>>) => {
             const isCreation = dialogMode === TabularModificationType.CREATION;
             const error = findFirstCsvError(results.data, {
-                getFieldDef: (key) => csvFields.find((field) => field.id === key),
+                getFieldDef,
                 checkRequired: isCreation,
                 checkRequiredIf: isCreation,
                 // boolean fields never raise a blocking error (see handleBooleanValue)
@@ -155,7 +146,7 @@ export function TabularForm({
                 });
             }
         },
-        [csvFields, dialogMode, equipmentType, handleBooleanValue, intl, setError, snackWarning]
+        [getFieldDef, dialogMode, equipmentType, handleBooleanValue, intl, setError, snackWarning]
     );
 
     const selectedProperties = useMemo(
@@ -218,15 +209,12 @@ export function TabularForm({
                     [FieldConstants.AG_GRID_ROW_UUID]: uuid4(),
                 };
                 Object.entries(row).forEach(([key, value]) => {
-                    sanitizedRow[key] = sanitizeRowValue(
-                        value,
-                        csvFields.find((field) => field.id === key)
-                    );
+                    sanitizedRow[key] = sanitizeRowValue(value, getFieldDef(key));
                 });
                 return sanitizedRow;
             });
         },
-        [clearErrors, csvFields, handleParsingErrors, setValue]
+        [clearErrors, getFieldDef, handleParsingErrors, setValue]
     );
 
     useEffect(() => {

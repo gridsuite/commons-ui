@@ -7,9 +7,10 @@
  */
 
 import type { IntlShape } from 'react-intl';
+import type { ParseConfig } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
-import { FieldConstants } from '../../../utils';
-import { TabularFieldConstants } from './tabular.constants';
+import { FieldConstants, type GsLang, transformIfFrenchNumber } from '../../../utils';
+import { TABULAR_BOOLEAN, TABULAR_NUMBER, TabularFieldConstants } from './tabular.constants';
 import type { TabularField } from './tabular.types';
 import { isFieldTypeOk, setFieldTypeError } from './tabular.utils';
 
@@ -29,6 +30,31 @@ export interface FindCsvErrorOptions {
 }
 
 const isMissing = (value: unknown) => value === undefined || value === null;
+
+const isNumberOrBooleanField = (
+    fieldDef: TabularField | undefined
+): fieldDef is TabularField & { type: typeof TABULAR_NUMBER | typeof TABULAR_BOOLEAN } =>
+    fieldDef?.type === TABULAR_NUMBER || fieldDef?.type === TABULAR_BOOLEAN;
+
+export const getCellDataType = (fieldDef: TabularField | undefined) =>
+    isNumberOrBooleanField(fieldDef) ? fieldDef.type : 'text';
+
+/**
+ * Types the CSV cells from their field definition: only number and boolean columns are converted,
+ * any other column (ids, names, enums, user added properties...) stays a string.
+ */
+export const makeCsvParseConfig = (
+    getFieldDef: (key: string) => TabularField | undefined,
+    language: GsLang
+): Partial<ParseConfig<CsvRow>> => ({
+    dynamicTyping: (field: string | number) => isNumberOrBooleanField(getFieldDef(String(field))),
+    transform: (value: string, field: string | number) => {
+        if (value === '') {
+            return null;
+        }
+        return getFieldDef(String(field))?.type === TABULAR_NUMBER ? transformIfFrenchNumber(value, language) : value;
+    },
+});
 
 function checkCell(
     row: CsvRow,
