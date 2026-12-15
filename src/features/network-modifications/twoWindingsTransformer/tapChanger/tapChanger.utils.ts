@@ -47,13 +47,12 @@ export const parseTapChangerImportRow = (
         fields.push({ field: FieldConstants.STEPS_ALPHA, messageId: 'ImportFileAlpha', defaultValue: 1 });
     }
 
-    const values: Record<string, string | number> = Object.fromEntries(
+    return Object.fromEntries(
         fields.map(({ field, messageId, defaultValue }) => {
             const parsedValue = Number.parseFloat(row[intl.formatMessage({ id: messageId })]);
             return [field, Number.isNaN(parsedValue) ? defaultValue : parsedValue];
         })
     );
-    return values;
 };
 
 const STEP_DATA_FIELDS = [
