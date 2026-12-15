@@ -12,7 +12,6 @@ import { TapChangerMapInfos } from '../../common/twoWindingsTransformer.types';
 import { DndColumn, DndColumnType } from '../../../../../components';
 import { TwoWindingsTransformerModificationDto } from '../../modification/twoWindingsTransformerModification.types';
 import { FieldConstants } from '../../../../../utils/constants/fieldConstants';
-import { parseIntData } from '../../../../../utils';
 
 export interface RatioTapChangerPaneStepsProps {
     disabled?: boolean;
