@@ -97,38 +97,26 @@ export function RatioTapChangerPaneSteps({
 
     const handleImportRow = (val: Record<string, string>): Record<string, string | number> => {
         return {
-            [FieldConstants.STEPS_RESISTANCE]: parseIntData(
-                val[
-                    intl.formatMessage({
-                        id: 'ImportFileResistance',
-                    })
-                ],
-                0
-            ),
-            [FieldConstants.STEPS_REACTANCE]: parseIntData(
-                val[
-                    intl.formatMessage({
-                        id: 'ImportFileReactance',
-                    })
-                ],
-                0
-            ),
-            [FieldConstants.STEPS_CONDUCTANCE]: parseIntData(
-                val[
-                    intl.formatMessage({
-                        id: 'ImportFileConductance',
-                    })
-                ],
-                0
-            ),
-            [FieldConstants.STEPS_SUSCEPTANCE]: parseIntData(
-                val[
-                    intl.formatMessage({
-                        id: 'ImportFileSusceptance',
-                    })
-                ],
-                0
-            ),
+            [FieldConstants.STEPS_RESISTANCE]: Number.isNaN(
+                Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileResistance' })])
+            )
+                ? 0
+                : Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileResistance' })]),
+            [FieldConstants.STEPS_REACTANCE]: Number.isNaN(
+                Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileReactance' })])
+            )
+                ? 0
+                : Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileReactance' })]),
+            [FieldConstants.STEPS_CONDUCTANCE]: Number.isNaN(
+                Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileConductance' })])
+            )
+                ? 0
+                : Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileConductance' })]),
+            [FieldConstants.STEPS_SUSCEPTANCE]: Number.isNaN(
+                Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileSusceptance' })])
+            )
+                ? 0
+                : Number.parseFloat(val[intl.formatMessage({ id: 'ImportFileSusceptance' })]),
             [FieldConstants.STEPS_RATIO]: Number.isNaN(Number.parseFloat(val[intl.formatMessage({ id: 'Ratio' })]))
                 ? 1
                 : Number.parseFloat(val[intl.formatMessage({ id: 'Ratio' })]),
