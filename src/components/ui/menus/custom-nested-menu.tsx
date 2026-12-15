@@ -59,7 +59,11 @@ export function CustomNestedMenuItem({
     if (isNested) {
         return (
             <Menu.SubmenuRoot>
-                <BaseUiSubmenuTrigger disabled={disabled} className={className} sx={mergeSx(styles.highlightedLine, sx)}>
+                <BaseUiSubmenuTrigger
+                    disabled={disabled}
+                    className={className}
+                    sx={mergeSx(styles.highlightedLine, sx)}
+                >
                     {content}
                 </BaseUiSubmenuTrigger>
                 {popup}
