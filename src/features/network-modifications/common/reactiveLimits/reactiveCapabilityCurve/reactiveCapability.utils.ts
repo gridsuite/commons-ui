@@ -17,15 +17,18 @@ import type { GeneratorFormInfos } from '../../../generator';
 export const INSERT = 'INSERT';
 export const REMOVE = 'REMOVE';
 
-const getCreationRowSchema = () =>
-    object().shape({
-        [FieldConstants.MAX_Q]: number().nullable().default(null),
-        [FieldConstants.MIN_Q]: number()
-            .nullable()
-            .default(null)
-            .max(ref(FieldConstants.MAX_Q), 'ReactiveCapabilityCurveCreationErrorQminPQmaxPIncoherence'),
-        [FieldConstants.P]: number().nullable().default(null),
+const getCreationRowSchema = (isRequired: boolean) => {
+    const rowNumber = () =>
+        isRequired ? number().nullable().required() : number().nullable().default(null);
+    return object().shape({
+        [FieldConstants.MAX_Q]: rowNumber(),
+        [FieldConstants.MIN_Q]: rowNumber().max(
+            ref(FieldConstants.MAX_Q),
+            'ReactiveCapabilityCurveCreationErrorQminPQmaxPIncoherence'
+        ),
+        [FieldConstants.P]: rowNumber(),
     });
+};
 
 export const getRowEmptyFormData = () => ({
     [FieldConstants.P]: null,
@@ -103,12 +106,11 @@ export const getReactiveCapabilityCurveValidationSchemaArray = (
     isEquipmentModification = false
 ) =>
     array()
-        .of(getCreationRowSchema())
         .nullable()
         .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
             is: 'CURVE',
             then: (schema) => {
-                let resultSchema = schema;
+                let resultSchema = schema.of(getCreationRowSchema(!isEquipmentModification));
                 if (positiveAndNegativePExist) {
                     resultSchema = resultSchema
                         .test(
@@ -138,6 +140,7 @@ export const getReactiveCapabilityCurveValidationSchemaArray = (
                         checkAllPValuesBetweenMinMax
                     );
             },
+            otherwise: (schema) => schema.of(getCreationRowSchema(false)),
         });
 
 export const getReactiveCapabilityCurveValidationSchema = (
