@@ -743,6 +743,13 @@ export const networkModificationsEn = {
     NetworkReductionVoltageLevelFilters: 'Voltage levels to remove',
     NetworkReductionError: 'Error while creating a network reduction',
 
+    OperatingStatusModification: 'Operating status',
+    OperatingStatusModificationError: 'Error while updating the operating status',
+    OperatingStatusAction: 'Action',
+    OperatingStatusActionLockout: 'Lock out',
+    OperatingStatusActionTrip: 'Trip',
+    OperatingStatusActionSwitchOn: 'Switch on',
+
     LoadScaling: 'Load scaling',
     LoadScalingError: 'Error while creating a load scaling',
     ReadOnlyForm: 'This form is read only',

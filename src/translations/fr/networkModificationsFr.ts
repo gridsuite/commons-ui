@@ -750,6 +750,13 @@ export const networkModificationsFr = {
     NetworkReductionVoltageLevelFilters: 'Postes à supprimer',
     NetworkReductionError: "Erreur lors de la création de l'extraction réseau",
 
+    OperatingStatusModification: 'Etat opérationnel',
+    OperatingStatusModificationError: "Erreur lors de la modification de l'état opérationnel",
+    OperatingStatusAction: 'Action',
+    OperatingStatusActionLockout: 'Consigner',
+    OperatingStatusActionTrip: 'Déclencher',
+    OperatingStatusActionSwitchOn: 'Mettre en service',
+
     LoadScaling: 'Variation plan de consommation',
     LoadScalingError: 'Erreur lors de la création de la variation du plan de consommation',
     ReadOnlyForm: 'Ce formulaire est en lecture seule',
