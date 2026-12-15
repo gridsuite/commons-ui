@@ -430,23 +430,18 @@ export function TabularForm({
 
     const columnDefs = useMemo(() => {
         return csvFields
-            .map((field) => {
-                const columnDef: ColDef = {
-                    field: field.id,
-                    headerName: intl.formatMessage({ id: field.id }) + (field.required ? ' (*)' : ''),
-                    editable: !isReadOnly,
-                    singleClickEdit: true,
-                    // Force the cell data type from the field definition instead of relying on AG Grid's
-                    // type inference from the data: inference is per-column and based on the cell values,
-                    // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
-                    // whole column (numbers/text instead of checkboxes, and vice versa).
-                    ...getTabularFieldTypeColDef(field.type, field.options),
-                };
-                if (field.id === TabularFieldConstants.EQUIPMENT_ID) {
-                    columnDef.pinned = true;
-                }
-                return columnDef;
-            })
+            .map((field): ColDef => ({
+                field: field.id,
+                pinned: field.id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
+                headerName: intl.formatMessage({ id: field.id }) + (field.required ? ' (*)' : ''),
+                editable: !isReadOnly,
+                singleClickEdit: true,
+                // Force the ce ll data type from the field definition instead of relying on AG Grid's
+                // type inference from the data: inference is per-column and based on the cell values,
+                // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
+                // whole column (numbers/text instead of checkboxes, and vice versa).
+                ...getTabularFieldTypeColDef(field.type, field.options),
+            }))
             .concat(
                 selectedProperties.map((propertyName: string) => ({
                     field: PROPERTY_CSV_COLUMN_PREFIX + propertyName,
