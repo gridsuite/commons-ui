@@ -16,7 +16,7 @@ export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfi
             <CustomMenuItem
                 sx={{
                     px: 1.5,
-                    '&.Mui-disabled': {
+                    '&.Mui-disabled, &[data-disabled]': {
                         opacity: 1,
                     },
                 }}
