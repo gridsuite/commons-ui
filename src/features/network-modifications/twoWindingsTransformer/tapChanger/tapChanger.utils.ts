@@ -34,7 +34,7 @@ export const getTapSideLabel = (twt: any, tap: any, intl: IntlShape) => {
 export const parseTapChangerImportRow = (
     row: Record<string, string>,
     intl: IntlShape,
-    includeAlpha = false
+    isPhaseTapChanger = false
 ): Record<string, string | number> => {
     const fields: { field: string; messageId: string; defaultValue: number }[] = [
         { field: FieldConstants.STEPS_RESISTANCE, messageId: 'ImportFileResistance', defaultValue: 0 },
@@ -43,7 +43,7 @@ export const parseTapChangerImportRow = (
         { field: FieldConstants.STEPS_SUSCEPTANCE, messageId: 'ImportFileSusceptance', defaultValue: 0 },
         { field: FieldConstants.STEPS_RATIO, messageId: 'Ratio', defaultValue: 1 },
     ];
-    if (includeAlpha) {
+    if (isPhaseTapChanger) {
         fields.push({ field: FieldConstants.STEPS_ALPHA, messageId: 'ImportFileAlpha', defaultValue: 1 });
     }
 
