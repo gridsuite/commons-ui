@@ -18,6 +18,7 @@ import { StaticVarCompensatorDialogTab } from './static-var-compensator-tab-util
 
 export interface StaticVarCompensatorFormProps extends Omit<StaticVarCompensatorTabsContentProps, 'tabIndex'> {
     useTabsReturn: UseTabsReturn<StaticVarCompensatorDialogTab>;
+    equipmentIdPrefilled?: boolean;
 }
 
 export function StaticVarCompensatorForm({
@@ -28,6 +29,7 @@ export function StaticVarCompensatorForm({
     fetchBusesOrBusbarSections,
     fetchVoltageLevelEquipments,
     useTabsReturn,
+    equipmentIdPrefilled = true,
 }: Readonly<StaticVarCompensatorFormProps>) {
     const { selectedTab, tabsWithError, onTabChange } = useTabsReturn;
 
@@ -36,6 +38,7 @@ export function StaticVarCompensatorForm({
             <StaticVarCompensatorDialogHeader
                 isModification={isModification}
                 staticVarCompensatorToModify={staticVarCompensatorToModify}
+                equipmentIdPrefilled={equipmentIdPrefilled}
             />
             <StaticVarCompensatorDialogTabs
                 tabIndex={selectedTab}
