@@ -10,11 +10,11 @@ import type { IntlShape } from 'react-intl';
 import {
     ColumnContext,
     CustomAggridComparatorFilter,
-    FROM_COLUMN_TO_FIELD_PCC_MIN,
     makeAgGridCustomHeaderColumn,
     numericFilterParams,
     textFilterParams,
-} from '@gridsuite/commons-ui';
+} from '../../../components/composite/customAGGrid';
+import { FROM_COLUMN_TO_FIELD_PCC_MIN } from './pcc-min-result-constants';
 import { PCCMIN_RESULT } from '../../../utils/store-sort-filter-fields';
 
 export const getPccMinResultColumns = (
