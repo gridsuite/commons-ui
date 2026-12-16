@@ -18,8 +18,7 @@ export const INSERT = 'INSERT';
 export const REMOVE = 'REMOVE';
 
 const getCreationRowSchema = (isRequired: boolean) => {
-    const rowNumber = () =>
-        isRequired ? number().nullable().required() : number().nullable().default(null);
+    const rowNumber = () => (isRequired ? number().nullable().required() : number().nullable().default(null));
     return object().shape({
         [FieldConstants.MAX_Q]: rowNumber(),
         [FieldConstants.MIN_Q]: rowNumber().max(
@@ -72,16 +71,8 @@ function hasAtLeastOnePositiveP(values: ReactiveCapabilityCurve) {
     return values?.some((value) => value.p && value.p >= 0);
 }
 
-function ifOneFieldThenAllFields(
-    values: ReactiveCapabilityCurve,
-    context: TestContext,
-    isEquipmentModification: boolean
-) {
+function ifOneFieldThenAllFields(values: ReactiveCapabilityCurve, context: TestContext) {
     if (!values) {
-        return true;
-    }
-    const hasAnyValue = values.some((v) => v.p != null || v.maxQ != null || v.minQ != null);
-    if (isEquipmentModification && !hasAnyValue) {
         return true;
     }
     const errors: ValidationError[] = [];
@@ -101,16 +92,13 @@ function ifOneFieldThenAllFields(
     return errors.length === 0 ? true : new ValidationError(errors);
 }
 
-export const getReactiveCapabilityCurveValidationSchemaArray = (
-    positiveAndNegativePExist = false,
-    isEquipmentModification = false
-) =>
+export const getReactiveCapabilityCurveValidationSchemaArray = (positiveAndNegativePExist = false) =>
     array()
         .nullable()
         .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
             is: 'CURVE',
             then: (schema) => {
-                let resultSchema = schema.of(getCreationRowSchema(!isEquipmentModification));
+                let resultSchema = schema.of(getCreationRowSchema(true));
                 if (positiveAndNegativePExist) {
                     resultSchema = resultSchema
                         .test(
@@ -126,9 +114,7 @@ export const getReactiveCapabilityCurveValidationSchemaArray = (
                 }
                 return resultSchema
                     .min(2, 'ReactiveCapabilityCurveCreationErrorMissingPoints')
-                    .test('ifOneFieldThenAllFields', '', (values, context) =>
-                        ifOneFieldThenAllFields(values, context, isEquipmentModification)
-                    )
+                    .test('ifOneFieldThenAllFields', '', ifOneFieldThenAllFields)
                     .test(
                         'checkAllValuesAreUnique',
                         'ReactiveCapabilityCurveCreationErrorPInvalid',
@@ -145,10 +131,9 @@ export const getReactiveCapabilityCurveValidationSchemaArray = (
 
 export const getReactiveCapabilityCurveValidationSchema = (
     id = FieldConstants.REACTIVE_CAPABILITY_CURVE_TABLE,
-    positiveAndNegativePExist = false,
-    isEquipmentModification = false
+    positiveAndNegativePExist = false
 ) => ({
-    [id]: getReactiveCapabilityCurveValidationSchemaArray(positiveAndNegativePExist, isEquipmentModification),
+    [id]: getReactiveCapabilityCurveValidationSchemaArray(positiveAndNegativePExist),
 });
 
 function handleReactiveCapabilityCurveChoice(
