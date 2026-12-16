@@ -38,6 +38,7 @@ export const businessErrorsEn = {
     'study.timeSeriesBadType': 'Bad timeseries type.',
     'study.noVoltageInitResultsForNode': 'No voltage initialization results found.',
     'study.maxNodeBuildsExceeded': 'You have reached your user quota for builds per study ({limit} builds)',
+    'study.maxElementsExceeded': 'You have reached your user quota for cases and studies ({limit} cases and studies).',
     'study.rootNetworkDeleteForbidden': 'Impossible to delete this root network.',
     'study.maximumRootNetworkByStudyReached': 'Maximum number of root network per study exceeded.',
     'study.maximumTagLengthExceeded': 'Tag length exceeded.',
