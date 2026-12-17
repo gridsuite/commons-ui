@@ -18,9 +18,13 @@ import { SubstationModificationInfos } from './substationModification.types';
 
 interface SubstationModificationFormProps {
     substationToModify?: SubstationModificationInfos | null;
+    equipmentIdPrefilled?: boolean;
 }
 
-export function SubstationModificationForm({ substationToModify }: Readonly<SubstationModificationFormProps>) {
+export function SubstationModificationForm({
+    substationToModify,
+    equipmentIdPrefilled = true,
+}: Readonly<SubstationModificationFormProps>) {
     const { locale } = useIntl();
     const { translate } = useLocalizedCountries(locale as GsLang);
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
@@ -30,19 +34,23 @@ export function SubstationModificationForm({ substationToModify }: Readonly<Subs
             <Grid>
                 <Grid container spacing={2}>
                     <Grid size="grow">
-                        <TextField
-                            size="small"
-                            fullWidth
-                            label="ID"
-                            value={equipmentId ?? ''}
-                            slotProps={{
-                                input: {
-                                    readOnly: true,
-                                },
-                            }}
-                            disabled
-                            {...filledTextField}
-                        />
+                        {equipmentIdPrefilled ? (
+                            <TextField
+                                size="small"
+                                fullWidth
+                                label="ID"
+                                value={equipmentId ?? ''}
+                                slotProps={{
+                                    input: {
+                                        readOnly: true,
+                                    },
+                                }}
+                                disabled
+                                {...filledTextField}
+                            />
+                        ) : (
+                            <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={filledTextField} />
+                        )}
                     </Grid>
                     <Grid size="grow">
                         <TextInput

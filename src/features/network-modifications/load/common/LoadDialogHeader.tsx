@@ -16,29 +16,39 @@ import { FieldConstants, getLoadTypeLabel, LOAD_TYPES } from '../../../../utils'
 export interface LoadDialogHeaderProps {
     loadToModify?: LoadFormInfos | null;
     isModification?: boolean;
+    equipmentIdPrefilled?: boolean;
 }
 
-export function LoadDialogHeader({ loadToModify, isModification = false }: Readonly<LoadDialogHeaderProps>) {
+export function LoadDialogHeader({
+    loadToModify,
+    isModification = false,
+    equipmentIdPrefilled = true,
+}: Readonly<LoadDialogHeaderProps>) {
     const intl = useIntl();
     const equipmentId = useWatch({ name: FieldConstants.EQUIPMENT_ID });
 
-    const loadIdField = isModification ? (
-        <TextField
-            size="small"
-            fullWidth
-            label="ID"
-            value={equipmentId ?? ''}
-            slotProps={{
-                input: {
-                    readOnly: true,
-                },
-            }}
-            disabled
-            {...filledTextField}
-        />
-    ) : (
-        <TextInput name={FieldConstants.EQUIPMENT_ID} label="ID" formProps={{ autoFocus: true, ...filledTextField }} />
-    );
+    const loadIdField =
+        isModification && equipmentIdPrefilled ? (
+            <TextField
+                size="small"
+                fullWidth
+                label="ID"
+                value={equipmentId ?? ''}
+                slotProps={{
+                    input: {
+                        readOnly: true,
+                    },
+                }}
+                disabled
+                {...filledTextField}
+            />
+        ) : (
+            <TextInput
+                name={FieldConstants.EQUIPMENT_ID}
+                label="ID"
+                formProps={{ autoFocus: true, ...filledTextField }}
+            />
+        );
 
     const loadNameField = (
         <TextInput
