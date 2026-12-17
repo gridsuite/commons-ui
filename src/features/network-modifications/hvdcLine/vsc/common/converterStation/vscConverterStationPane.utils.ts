@@ -65,7 +65,7 @@ export const getVscConverterStationCreationSchema = () =>
                 then: (schema) => schema.required(),
             }),
         [FieldConstants.CONNECTIVITY]: getConnectivityWithPositionSchema(),
-        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(false, true),
+        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(true),
     });
 
 export type VscConverterStationCreationFormData = InferType<ReturnType<typeof getVscConverterStationCreationSchema>>;
@@ -79,7 +79,7 @@ export const getVscConverterStationModificationSchema = () =>
         [FieldConstants.REACTIVE_POWER]: number().nullable(),
         [FieldConstants.VOLTAGE]: number().nullable().min(0, MUST_BE_GREATER_OR_EQUAL_TO_ZERO),
         [FieldConstants.CONNECTIVITY]: getConnectivityWithPositionSchema(true),
-        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(true),
+        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(),
     });
 
 export type VscConverterStationModificationFormData = InferType<
