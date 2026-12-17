@@ -269,7 +269,10 @@ export const useVoltageInitParametersForm = ({
             }, 700);
             getVoltageInitParameters(parametersUuid)
                 .then((params) => {
-                    reset(fromVoltageInitParamsDataToFormValues(params));
+                    reset({
+                        ...getNameElementEditorEmptyFormData(name, description),
+                        ...fromVoltageInitParamsDataToFormValues(params),
+                    });
                 })
                 .catch((error: Error) => {
                     snackWithFallback(snackError, error, { headerId: 'paramsRetrievingError' });
@@ -279,15 +282,12 @@ export const useVoltageInitParametersForm = ({
                     setParamsLoading(false);
                 });
         }
-    }, [parametersUuid, reset, snackError]);
+    }, [description, name, parametersUuid, reset, snackError]);
 
     // GridStudy init case
     useEffect(() => {
         if (parameters) {
-            reset({
-                ...getNameElementEditorEmptyFormData(name, description),
-                ...fromStudyVoltageInitParamsDataToFormValues(parameters),
-            });
+            reset(fromStudyVoltageInitParamsDataToFormValues(parameters));
         }
     }, [description, name, parameters, reset]);
 
