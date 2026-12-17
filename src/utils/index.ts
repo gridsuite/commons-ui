@@ -8,6 +8,7 @@ export * from './algos';
 export * from './constants';
 export * from './conversionUtils';
 export * from './csv';
+export * from './download';
 export * from './error';
 export * from './form-utils';
 export * from './functions';

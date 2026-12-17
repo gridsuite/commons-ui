@@ -6,6 +6,7 @@
  */
 
 import Papa from 'papaparse';
+import { downloadFile } from './download';
 import { getCsvDelimiter } from './langs';
 
 // Lets Excel detect the UTF-8 encoding
@@ -21,11 +22,5 @@ export interface DownloadCsvParams {
 
 export function downloadCsv({ data, fileName, language }: DownloadCsvParams): void {
     const content = Papa.unparse(data, { delimiter: getCsvDelimiter(language) });
-    const blob = new Blob([UTF8_BOM + content], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${fileName}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadFile(new Blob([UTF8_BOM + content], { type: 'text/csv;charset=utf-8;' }), `${fileName}.csv`);
 }
