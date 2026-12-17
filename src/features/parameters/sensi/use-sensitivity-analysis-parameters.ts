@@ -62,10 +62,10 @@ import { BuildStatus } from '../../node';
 import { CONTINGENCIES, PROVIDER } from '../common/constants';
 import { ACTIVATED } from '../common/parameter-table-field';
 import {
-    SensiTabValues,
-    SensiBranchesTabValues,
-    SENSI_TAB_FIELDS,
     SENSI_BRANCHES_TAB_FIELDS,
+    SENSI_TAB_FIELDS,
+    SensiBranchesTabValues,
+    SensiTabValues,
 } from './columns-definitions';
 
 export interface UseSensitivityAnalysisParametersReturn {
@@ -504,10 +504,13 @@ export const useSensitivityAnalysisParametersForm = ({
 
     useEffect(() => {
         if (params) {
-            reset(fromSensitivityAnalysisParamsDataToFormValues(params));
+            reset({
+                ...getNameElementEditorEmptyFormData(name, description),
+                ...fromSensitivityAnalysisParamsDataToFormValues(params),
+            });
             setParamsFormInitialized(true);
         }
-    }, [params, reset, fromSensitivityAnalysisParamsDataToFormValues]);
+    }, [description, name, params, reset, fromSensitivityAnalysisParamsDataToFormValues]);
 
     const isMaxResultsReached = useMemo(
         () => factorsCount.resultCount !== null && factorsCount.resultCount > MAX_RESULTS_COUNT,
