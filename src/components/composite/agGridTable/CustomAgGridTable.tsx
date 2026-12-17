@@ -102,6 +102,7 @@ export type CustomAgGridTableProps = Required<Pick<CustomAGGridProps, 'columnDef
         | 'alwaysShowVerticalScroll'
         | 'stopEditingWhenCellsLoseFocus'
         | 'rowSelection'
+        | 'rowDragText'
         | 'overrideLocales'
         | 'loading'
         | 'rowClassRules'
