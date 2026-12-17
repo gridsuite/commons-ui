@@ -190,19 +190,24 @@ function LogTable({
             }
 
             active = true;
-            fetchLogs(selectedReport.id, severityFilter, messageFilter, selectedReport.type, page, rowsPerPageNumber)
-                ?.then((pagedLogs) => {
-                    if (active) {
-                        const { content, totalElements, totalPages } = pagedLogs;
-                        if (totalPages - 1 < page) {
-                            changePagination({ page: 0, rowsPerPage: rowsPerPageNumber });
-                        }
-                        setCount(totalElements);
-                        setSelectedRowIndex(-1);
-                        setRowData(content);
+            fetchLogs(
+                selectedReport.id,
+                severityFilter,
+                messageFilter,
+                selectedReport.type,
+                page,
+                rowsPerPageNumber
+            )?.then((pagedLogs) => {
+                if (active) {
+                    const { content, totalElements, totalPages } = pagedLogs;
+                    if (totalPages - 1 < page) {
+                        changePagination({ page: 0, rowsPerPage: rowsPerPageNumber });
                     }
-                })
-                .catch((e) => console.error('An error occured while fetching logs', e));
+                    setCount(totalElements);
+                    setSelectedRowIndex(-1);
+                    setRowData(content);
+                }
+            });
         }
         return () => {
             active = false;
