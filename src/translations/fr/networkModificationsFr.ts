@@ -317,8 +317,8 @@ export const networkModificationsFr = {
     ReactiveLimitsKindCurve: 'Par diagramme',
     MinimumReactivePower: 'Puissance réactive minimale',
     MaximumReactivePower: 'Puissance réactive maximale',
-    MinReactivePowerRequired: 'La puissance réactive minimale est requise si la maximale est définie',
-    MaxReactivePowerRequired: 'La puissance réactive maximale est requise si la minimale est définie',
+    MinReactivePowerRequired: 'La puissance réactive minimale est requise',
+    MaxReactivePowerRequired: 'La puissance réactive maximale est requise',
     ReactiveCapabilityCurveCreationErrorMissingPoints:
         'Le tableau des limites de réactifs par diagramme doit comporter au moins quatre points.',
     ReactiveCapabilityCurveCreationErrorPInvalid:
