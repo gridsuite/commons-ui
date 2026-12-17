@@ -57,7 +57,7 @@ export const batteryModificationFormSchema = object()
                     ),
             }),
         [FieldConstants.CONNECTIVITY]: getConnectivityWithPositionSchema(true),
-        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(true),
+        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(),
         [FieldConstants.STATE_ESTIMATION]: getInjectionActiveReactivePowerValidationSchemaProperties(),
         ...getSetPointsSchema(true),
         ...getVoltageRegulationSchema(true),
