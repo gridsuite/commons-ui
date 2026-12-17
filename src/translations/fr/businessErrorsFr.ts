@@ -38,6 +38,8 @@ export const businessErrorsFr = {
     'study.noVoltageInitResultsForNode': "Pas de résultats pour l'initialisation du plan de tension.",
     'study.maxNodeBuildsExceeded':
         'Vous avez atteint votre quota utilisateur en termes de réalisation de nœud par étude ({limit} réalisations).',
+    'study.maxElementsExceeded':
+        'Vous avez atteint votre quota utilisateur en termes de situations et études ({limit} situations et études).',
     'study.rootNetworkDeleteForbidden': 'Impossible de supprimer ce réseau racine.',
     'study.maximumRootNetworkByStudyReached': 'Nombre maximal de réseau racine par étude atteint.',
     'study.maximumTagLengthExceeded': "Taille maximale d'étiquette atteinte.",
@@ -108,6 +110,7 @@ export const businessErrorsFr = {
     'monitor.server.differentProcessConfigType':
         'Impossible de comparer 2 configurations de processus de type différent : {processConfigEntity1Type} vs {processConfigEntity2Type}',
     'monitor.server.unsupportedProvider': 'Le simulateur doit être Open Load Flow',
+    'monitor.server.executionRetained': 'Cette exécution est protégée contre la suppression.',
 
     'network.notFound': 'Réseau {networkId} non trouvé',
     'network.variant.notFound': 'Variante {variantId} pour le réseau {networkId} non trouvé',

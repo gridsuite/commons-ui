@@ -277,12 +277,15 @@ export const useShortCircuitParametersForm = ({
         if (!params || !provider || !specificParamsDescription) {
             return;
         }
-        reset(toShortCircuitFormValues(params));
+        reset({
+            ...getNameElementEditorEmptyFormData(name, description),
+            ...toShortCircuitFormValues(params),
+        });
         // Now that we have params, provider and specific parameters description we can init
         // form Schema and default values. this paramsLoaded State is used to determine
         // if form is correctly initialized and that we are able to render form inputs
         setParamsLoaded(true);
-    }, [provider, params, reset, specificParamsDescription, toShortCircuitFormValues]);
+    }, [description, name, provider, params, reset, specificParamsDescription, toShortCircuitFormValues]);
 
     return {
         formMethods,

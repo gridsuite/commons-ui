@@ -69,7 +69,7 @@ export const generatorModificationFormSchema = object()
         [FieldConstants.PLANNED_OUTAGE_RATE]: number().nullable().min(0, REAL_PERCENTAGE).max(1, REAL_PERCENTAGE),
         [FieldConstants.FORCED_OUTAGE_RATE]: number().nullable().min(0, REAL_PERCENTAGE).max(1, REAL_PERCENTAGE),
         [FieldConstants.CONNECTIVITY]: getConnectivityWithPositionSchema(true),
-        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(true),
+        [FieldConstants.REACTIVE_LIMITS]: getReactiveLimitsValidationSchema(),
         ...getSetPointsSchema(true),
         ...getVoltageRegulationSchema(true),
         ...getActivePowerControlSchema(true),

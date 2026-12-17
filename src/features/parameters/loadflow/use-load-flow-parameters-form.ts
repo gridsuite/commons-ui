@@ -271,8 +271,11 @@ export const useLoadFlowParametersForm = (
         if (!params) {
             return;
         }
-        reset(toLoadFlowFormValues(params));
-    }, [paramsLoaded, params, specificParamsDescription, reset, toLoadFlowFormValues]);
+        reset({
+            ...getNameElementEditorEmptyFormData(name, description),
+            ...toLoadFlowFormValues(params),
+        });
+    }, [description, name, paramsLoaded, params, specificParamsDescription, reset, toLoadFlowFormValues]);
 
     const onProviderChange = useCallback(
         (nextProvider: string) => {
