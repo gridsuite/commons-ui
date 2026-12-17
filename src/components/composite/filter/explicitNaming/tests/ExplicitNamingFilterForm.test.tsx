@@ -11,6 +11,7 @@ import { IntlProvider } from 'react-intl';
 import * as yup from 'yup';
 import { CustomFormProvider } from '../../../../ui/reactHookForm/provider/CustomFormProvider';
 import { FieldConstants } from '../../../../../utils';
+import { FILTER_EQUIPMENTS_ATTRIBUTES } from '../ExplicitNamingFilterConstants';
 import { ExplicitNamingFilterForm } from '../ExplicitNamingFilterForm';
 
 jest.mock('uuid', () => ({ v4: () => '00000000-0000-0000-0000-000000000000' }));
@@ -36,7 +37,7 @@ function FilterForm() {
     const methods = useForm<FieldValues>({
         defaultValues: {
             [FieldConstants.EQUIPMENT_TYPE]: 'LINE',
-            equipments: [],
+            [FILTER_EQUIPMENTS_ATTRIBUTES]: [],
         },
     });
     return (

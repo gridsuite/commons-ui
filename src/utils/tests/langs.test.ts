@@ -11,8 +11,11 @@ describe('getLanguageFromLocale', () => {
     it.each([
         ['fr', 'fr', ';'],
         ['fr-FR', 'fr', ';'],
+        ['FR_FR', 'fr', ';'],
         ['en', 'en', ','],
         ['en-US', 'en', ','],
+        ['de-DE', 'en', ','],
+        ['', 'en', ','],
     ])('maps %s to %s and CSV separator %s', (locale, expectedLanguage, expectedSeparator) => {
         const language = getLanguageFromLocale(locale);
         expect(language).toBe(expectedLanguage);

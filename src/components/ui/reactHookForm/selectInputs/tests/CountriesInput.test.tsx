@@ -27,7 +27,7 @@ function ContextValues() {
 }
 
 function CountryForm() {
-    const methods = useForm({ defaultValues: { countries: ['FR'] } });
+    const methods = useForm({ defaultValues: { countries: ['DE'] } });
 
     return (
         <CustomFormProvider {...methods} validationSchema={schema} isReadOnly removeOptional>
@@ -49,13 +49,13 @@ describe('CountriesInput', () => {
     it('uses the intl locale and updates the language when it changes', async () => {
         const { rerender } = render(withLocale('en-US'));
 
-        expect(await screen.findByTestId('countries.FR')).toHaveTextContent('France');
-        expect(screen.getByText('true-true-FR')).toBeInTheDocument();
+        expect(await screen.findByTestId('countries.DE')).toHaveTextContent('Germany');
+        expect(screen.getByText('true-true-DE')).toBeInTheDocument();
         expect(useLocalizedCountries).toHaveBeenLastCalledWith('en');
 
         rerender(withLocale('fr-FR'));
 
         expect(useLocalizedCountries).toHaveBeenLastCalledWith('fr');
-        expect(await screen.findByTestId('countries.FR')).toHaveTextContent('France');
+        expect(await screen.findByTestId('countries.DE')).toHaveTextContent('Allemagne');
     });
 });

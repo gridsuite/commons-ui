@@ -30,14 +30,14 @@ jest.mock('../AutocompleteWithFavorites', () => ({
 }));
 
 const props: ValueEditorProps = {
-    value: 'FR',
+    value: 'DE',
     field: 'country',
     operator: '=',
     valueSource: 'value',
     path: [0],
     level: 1,
     fieldData: { name: 'country', label: 'Country', value: 'country' },
-    rule: { field: 'country', operator: '=', value: 'FR' },
+    rule: { field: 'country', operator: '=', value: 'DE' },
     schema: {} as ValueEditorProps['schema'],
     handleOnChange: jest.fn(),
 };
@@ -53,11 +53,11 @@ function withLocale(locale: string) {
 it('uses the intl locale for countries without requiring a form provider', async () => {
     const { rerender } = render(withLocale('en-US'));
 
-    expect(await screen.findByText('France')).toBeInTheDocument();
+    expect(await screen.findByText('Germany')).toBeInTheDocument();
     expect(useLocalizedCountries).toHaveBeenLastCalledWith('en');
 
     rerender(withLocale('fr-FR'));
 
     expect(useLocalizedCountries).toHaveBeenLastCalledWith('fr');
-    expect(await screen.findByText('France')).toBeInTheDocument();
+    expect(await screen.findByText('Allemagne')).toBeInTheDocument();
 });
