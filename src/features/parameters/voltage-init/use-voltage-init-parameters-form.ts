@@ -284,9 +284,12 @@ export const useVoltageInitParametersForm = ({
     // GridStudy init case
     useEffect(() => {
         if (parameters) {
-            reset(fromStudyVoltageInitParamsDataToFormValues(parameters));
+            reset({
+                ...getNameElementEditorEmptyFormData(name, description),
+                ...fromStudyVoltageInitParamsDataToFormValues(parameters),
+            });
         }
-    }, [parameters, reset]);
+    }, [description, name, parameters, reset]);
 
     return {
         formMethods,
