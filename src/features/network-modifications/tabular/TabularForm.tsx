@@ -102,18 +102,17 @@ export function TabularForm({
 
     const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
         () => ({
-            dynamicTyping: (field: string | number) =>
-                // "property_*" (user added property) columns should remain as strings
-                typeof field !== 'string' || !field.startsWith(PROPERTY_CSV_COLUMN_PREFIX),
-            transform: (value: string, field: string | number) => {
-                if (typeof field === 'string' && field.startsWith(PROPERTY_CSV_COLUMN_PREFIX)) {
-                    // don't transform property_* columns (user added property), keep them string
-                    return value;
-                }
-                return transformIfFrenchNumber(value, language);
+            // only number and boolean columns are dynamic typed, other remain strings
+            dynamicTyping: (field: string | number) => {
+                const type = csvFields.find((f) => f.id === field)?.type;
+                return type === TABULAR_NUMBER || type === TABULAR_BOOLEAN;
             },
+            transform: (value: string, field: string | number) =>
+                csvFields.find((f) => f.id === field)?.type === TABULAR_NUMBER
+                    ? transformIfFrenchNumber(value, language)
+                    : value,
         }),
-        [language]
+        [language, csvFields]
     );
 
     // Boolean values never raise a blocking error: an invalid one is silently replaced by false
@@ -160,7 +159,12 @@ export function TabularForm({
                             return false; // keep looking
                         }
                         // check required fields are defined
-                        if (fieldDef !== undefined && fieldDef.required && (value === undefined || value === null)) {
+                        // untyped columns are not dynamically typed, so an empty cell is '' instead of null
+                        if (
+                            fieldDef !== undefined &&
+                            fieldDef.required &&
+                            (value === undefined || value === null || value === '')
+                        ) {
                             requiredFieldNameInError = key;
                             return true; // “yes, we found an error here” → break loop
                         }
@@ -350,7 +354,7 @@ export function TabularForm({
                 };
                 Object.entries(row).forEach(([key, value]) => {
                     sanitizedRow[key] = sanitizeRowValue(
-                        value,
+                        value === '' ? null : value,
                         csvFields.find((field) => field.id === key)
                     );
                 });
@@ -442,6 +446,27 @@ export function TabularForm({
                 // whole column (numbers/text instead of checkboxes, and vice versa).
                 ...getTabularFieldTypeColDef(field.type, field.options),
             }))
+                switch (field.type) {
+                    case TABULAR_BOOLEAN:
+                        columnDef.cellDataType = TABULAR_BOOLEAN;
+                        break;
+                    case TABULAR_NUMBER:
+                        columnDef.cellDataType = TABULAR_NUMBER;
+                        columnDef.cellEditor = NumericEditor;
+                        columnDef.cellEditorParams = { allowNegativeValues: true };
+                        columnDef.suppressKeyboardEvent = suppressNonNumericKeyboardEvent;
+                        break;
+                    case TABULAR_ENUM:
+                        columnDef.cellDataType = 'text';
+                        columnDef.cellEditor = 'agSelectCellEditor';
+                        columnDef.cellEditorParams = { values: [null, ...(field.options ?? [])] };
+                        break;
+                    default:
+                        columnDef.cellDataType = 'text';
+                        break;
+                }
+                return columnDef;
+            })
             .concat(
                 selectedProperties.map((propertyName: string) => ({
                     field: PROPERTY_CSV_COLUMN_PREFIX + propertyName,
