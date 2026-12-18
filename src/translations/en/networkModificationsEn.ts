@@ -312,8 +312,8 @@ export const networkModificationsEn = {
     ReactiveLimitsKindCurve: 'By diagram',
     MinimumReactivePower: 'Minimum reactive power',
     MaximumReactivePower: 'Maximum reactive power',
-    MinReactivePowerRequired: 'Minimum reactive power is required if maximum is defined',
-    MaxReactivePowerRequired: 'Maximum reactive power is required if minimum is defined',
+    MinReactivePowerRequired: 'Minimum reactive power is required',
+    MaxReactivePowerRequired: 'Maximum reactive power is required',
     ReactiveCapabilityCurveCreationErrorMissingPoints:
         'The table of reactive capability curve must have at least four points.',
     ReactiveCapabilityCurveCreationErrorPInvalid: 'Each active power value must be a valid unique number.',
