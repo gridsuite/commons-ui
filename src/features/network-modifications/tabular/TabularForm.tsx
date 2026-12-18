@@ -9,8 +9,8 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { type FieldValues, type UseFieldArrayReturn, useWatch } from 'react-hook-form';
-import { Alert, Button, Grid, Stack } from '@mui/material';
-import { ColDef } from 'ag-grid-community';
+import { Button, Grid, Stack } from '@mui/material';
+import { ColDef, type RowDragTextFunc } from 'ag-grid-community';
 import type { ParseConfig, ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
 import {
@@ -45,6 +45,9 @@ import {
     sanitizeRowValue,
     setFieldTypeError,
 } from './tabular.utils';
+
+const getRowDragText: RowDragTextFunc = ({ rowNode }) =>
+    String(rowNode?.data?.[TabularFieldConstants.EQUIPMENT_ID] ?? '').trim();
 
 /** Context handed over to the host application when it renders its own actions in the form. */
 export interface TabularFormActionsContext {
@@ -581,16 +584,6 @@ export function TabularForm({
                             />
                         </Grid>
                     </Grid>
-                    {fileErrorMessage && (
-                        <Grid>
-                            <Alert severity="error">{fileErrorMessage}</Alert>
-                        </Grid>
-                    )}
-                    {fileWarningMessage && (
-                        <Grid>
-                            <Alert severity="warning">{fileWarningMessage}</Alert>
-                        </Grid>
-                    )}
                     <Grid sx={{ flexGrow: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
                         <CustomAgGridTable
                             ref={tableRef}
@@ -603,8 +596,11 @@ export function TabularForm({
                             rowSelection={{
                                 mode: 'multiRow',
                             }}
+                            rowDragText={getRowDragText}
                             overrideLocales={AGGRID_LOCALES}
                             csvProps={csvProps}
+                            fileErrorMessage={fileErrorMessage}
+                            fileWarningMessage={fileWarningMessage}
                         />
                     </Grid>
                 </>
