@@ -22,7 +22,6 @@ export function NetworkVisualizationsParametersEditionDialog({
     name,
     description,
     activeDirectory,
-    language,
     userProfile,
 }: Readonly<ParametersEditionDialogProps>) {
     const networkVisuMethods = useNetworkVisualizationParametersForm({
@@ -47,7 +46,6 @@ export function NetworkVisualizationsParametersEditionDialog({
                 ...networkVisuMethods.formMethods,
                 validationSchema: networkVisuMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}
