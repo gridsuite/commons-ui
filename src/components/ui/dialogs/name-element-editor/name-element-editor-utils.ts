@@ -24,10 +24,11 @@ export function getNameElementEditorSchema(initialElementName: string | null) {
         [NAME]: yup
             .string()
             .nullable()
+            // needed to differenciate between gridexplore where the name is required and gridstudy where there is no name
             .when('nameRequiredWhenInitialNameIsSet', {
                 is: () => initialElementName !== null,
                 then: () => yup.string().required(),
-                otherwise: () => yup.string(),
+                otherwise: () => yup.string().nullable(),
             }),
         [DESCRIPTION]: yup.string().nullable(),
     });
