@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Box, Button } from '@mui/material';
+import { Box, IconButton } from '@mui/material';
 import { Delete as DeleteIcon } from '@mui/icons-material';
 import { useFormContext } from 'react-hook-form';
 import { FieldConstants } from '../../../../utils/constants/fieldConstants';
@@ -66,17 +66,18 @@ export function DescriptionField({
                 sx={expandingTextSx}
                 maxCharactersNumber={maxCharactersNumber}
             />
-            <Button
+            <IconButton
+                size="small"
+                color="primary"
                 sx={{
                     alignSelf: 'flex-end',
-                    marginLeft: 1,
                     padding: 1,
-                    marginBottom: 2,
+                    marginBottom: 1.5,
                 }}
                 onClick={handleCloseDescription}
             >
                 <DeleteIcon />
-            </Button>
+            </IconButton>
         </Box>
     );
 }
