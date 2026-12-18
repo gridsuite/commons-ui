@@ -11,7 +11,7 @@ import { IntlShape } from 'react-intl';
 import { useIntlRef } from './useIntlRef';
 import { FormatValues } from '../utils/types';
 
-export interface SnackInputs extends Omit<OptionsObject, 'variant' | 'style'> {
+export interface SnackInputs extends Omit<OptionsObject, 'variant' | 'style' | 'persist'> {
     messageTxt?: string;
     messageId?: string;
     messageValues?: FormatValues;
@@ -54,7 +54,7 @@ function checkAndTranslateIfNecessary(
     );
 }
 
-function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs): string | null {
+function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs) {
     const message = checkAndTranslateIfNecessary(
         intlRef,
         snackInputs.messageTxt,
@@ -68,17 +68,12 @@ function makeMessage(intlRef: RefObject<IntlShape>, snackInputs: SnackInputs): s
         snackInputs.headerValues
     );
 
-    let fullMessage = '';
-    if (header) {
-        fullMessage += header;
-    }
-    if (message) {
-        if (header) {
-            fullMessage += '\n';
-        }
-        fullMessage += message;
-    }
-    return fullMessage;
+    return (
+        <div>
+            {header && <strong>{header}</strong>}
+            {message && <div>{message}</div>}
+        </div>
+    );
 }
 
 export function useSnackMessage(): UseSnackMessageReturn {
@@ -88,12 +83,10 @@ export function useSnackMessage(): UseSnackMessageReturn {
     const enqueue = useCallback(
         (snackInputs: SnackInputs, variant: BaseVariant) => {
             const message = makeMessage(intlRef, snackInputs);
-            if (message === null) {
-                return undefined;
-            }
             return enqueueSnackbar(message, {
                 ...snackInputs,
                 variant,
+                persist: variant === 'error',
                 style: { whiteSpace: 'pre-line' },
             });
         },
@@ -111,13 +104,10 @@ export function useSnackMessage(): UseSnackMessageReturn {
               headerId,
               headerValues,
               key?, // optional key to close the snackbar
-              persist
             }
+        Only error snackbars are persistent, the others hide automatically.
    */
-    const snackError = useCallback(
-        (snackInputs: SnackInputs) => enqueue({ ...snackInputs, persist: true }, 'error'),
-        [enqueue]
-    );
+    const snackError = useCallback((snackInputs: SnackInputs) => enqueue(snackInputs, 'error'), [enqueue]);
 
     /* see snackError */
     const snackWarning = useCallback((snackInputs: SnackInputs) => enqueue(snackInputs, 'warning'), [enqueue]);
