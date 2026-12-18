@@ -11,7 +11,7 @@ import { ParametersEditionDialogProps } from '../common';
 import {
     fetchSecurityAnalysisParameters,
     fetchSecurityAnalysisProviders,
-    getSecurityAnalysisDefaultLimitReductions,
+    getSecurityAnalysisDefaultLimitScalings,
     resetSecurityAnalysisParameters,
     updateSecurityAnalysisParameters,
 } from '../../../services/security-analysis';
@@ -41,8 +41,8 @@ export function SecurityAnalysisParametersDialog({
             backendFetchProviders: fetchSecurityAnalysisProviders,
             backendFetchParameters: fetchSecurityAnalysisParameters,
             backendUpdateParameters: updateSecurityAnalysisParameters,
+            backendFetchDefaultLimitScalings: getSecurityAnalysisDefaultLimitScalings,
             backendResetParameters: resetSecurityAnalysisParameters,
-            backendFetchDefaultLimitReductions: getSecurityAnalysisDefaultLimitReductions,
         }
     );
 
