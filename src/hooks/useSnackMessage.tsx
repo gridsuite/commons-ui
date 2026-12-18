@@ -11,7 +11,7 @@ import { IntlShape } from 'react-intl';
 import { useIntlRef } from './useIntlRef';
 import { FormatValues } from '../utils/types';
 
-export interface SnackInputs extends Omit<OptionsObject, 'variant' | 'style'> {
+export interface SnackInputs extends Omit<OptionsObject, 'variant' | 'style' | 'persist'> {
     messageTxt?: string;
     messageId?: string;
     messageValues?: FormatValues;
@@ -86,6 +86,7 @@ export function useSnackMessage(): UseSnackMessageReturn {
             return enqueueSnackbar(message, {
                 ...snackInputs,
                 variant,
+                persist: variant === 'error',
                 style: { whiteSpace: 'pre-line' },
             });
         },
@@ -103,13 +104,10 @@ export function useSnackMessage(): UseSnackMessageReturn {
               headerId,
               headerValues,
               key?, // optional key to close the snackbar
-              persist
             }
+        Only error snackbars are persistent, the others hide automatically.
    */
-    const snackError = useCallback(
-        (snackInputs: SnackInputs) => enqueue({ ...snackInputs, persist: true }, 'error'),
-        [enqueue]
-    );
+    const snackError = useCallback((snackInputs: SnackInputs) => enqueue(snackInputs, 'error'), [enqueue]);
 
     /* see snackError */
     const snackWarning = useCallback((snackInputs: SnackInputs) => enqueue(snackInputs, 'warning'), [enqueue]);
