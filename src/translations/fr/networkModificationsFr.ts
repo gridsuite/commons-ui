@@ -315,8 +315,8 @@ export const networkModificationsFr = {
     NoModification: 'Pas de modification',
     ReactiveLimitsKindMinMax: 'Par plage',
     ReactiveLimitsKindCurve: 'Par diagramme',
-    MinimumReactivePower: 'Puissance réactive minimale',
-    MaximumReactivePower: 'Puissance réactive maximale',
+    MinimumReactivePower: 'Puissance réactive min',
+    MaximumReactivePower: 'Puissance réactive max',
     MinReactivePowerRequired: 'La puissance réactive minimale est requise',
     MaxReactivePowerRequired: 'La puissance réactive maximale est requise',
     ReactiveCapabilityCurveCreationErrorMissingPoints:
