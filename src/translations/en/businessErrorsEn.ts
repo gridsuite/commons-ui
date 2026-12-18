@@ -146,4 +146,10 @@ export const businessErrorsEn = {
     'actions.contingencyListNotFound': 'Contingency list not found.',
     'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
     'actions.networkNotFound': 'Network not found.',
+    'studyConfig.element.notFound': 'Element {element} with id: {elementId} not found',
+    'studyConfig.wrongSpreadsheetConfigOrder': 'New order must contain exactly the same configs as the collection',
+    'studyConfig.failToReadConfig':
+        'Failed to read the configuration of the element of type {type} in the study: {message}',
+    'studyConfig.panelIsNoTNadPanel': 'Panel {panelId} is not a zone nodal image panel',
+    'studyConfig.unknownDiagramLayout': 'Layout of type {type} is not a layout known by Gridsuite',
 };
