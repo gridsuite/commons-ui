@@ -153,13 +153,15 @@ export const businessErrorsFr = {
     'actions.invalidContingencyListPayload': 'Le contenu de la liste de contingences est invalide.',
     'actions.networkNotFound': 'Réseau non trouvé.',
     'studyConfig.networkVisualizationParam.notFound':
-        'Paramètre de visualisation du réseau non trouvé avec l\'id : {parametersId}',
-    'studyConfig.panel.notFound': 'Panneau non trouvé avec l\'id : {panelId}',
+        "Paramètre de visualisation du réseau non trouvé avec l'id : {parametersId}",
+    'studyConfig.panel.notFound': "Panneau non trouvé avec l'id : {panelId}",
     'studyConfig.spreadsheetConfigCollection.notFound':
-        'Collection de configuration de tableur non trouvée avec l\'id : {spreadsheetConfigId}',
+        "Collection de configuration de tableur non trouvée avec l'id : {spreadsheetConfigId}",
     'studyConfig.spreadsheetConfig.notFoundInCollection': 'Configuration de tableur non trouvée dans la collection',
-    'studyConfig.spreadsheetColumn.notFound': 'Colonne de tableur non trouvée avec l\'id : {columnId}',
-    'studyConfig.workspacesConfig.notFound': 'Configuration des espaces de travail non trouvée avec l\'id : {workspacesConfigId}',
-    'studyConfig.workspaces.notFound': 'Espaces de travail non trouvés avec l\'id : {workspacesId}',
-    'studyConfig.wrongSpreadsheetConfigOrder': 'Le nouvel ordre doit contenir exactement les mêmes configurations que la collection',
+    'studyConfig.spreadsheetColumn.notFound': "Colonne de tableur non trouvée avec l'id : {columnId}",
+    'studyConfig.workspacesConfig.notFound':
+        "Configuration des espaces de travail non trouvée avec l'id : {workspacesConfigId}",
+    'studyConfig.workspaces.notFound': "Espaces de travail non trouvés avec l'id : {workspacesId}",
+    'studyConfig.wrongSpreadsheetConfigOrder':
+        'Le nouvel ordre doit contenir exactement les mêmes configurations que la collection',
 };
