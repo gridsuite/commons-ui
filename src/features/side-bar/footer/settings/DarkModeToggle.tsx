@@ -25,7 +25,7 @@ export function DarkModeToggle({ currentTheme, setTheme }: Readonly<DarkModeTogg
         setTheme(targetModeValue);
     };
     return (
-        <CustomMenuItem sx={submenuFooterStyle.subMenuChildren}>
+        <CustomMenuItem sx={submenuFooterStyle.subMenuChildren} closeOnClick={false}>
             <Stack
                 direction="row"
                 spacing={2}

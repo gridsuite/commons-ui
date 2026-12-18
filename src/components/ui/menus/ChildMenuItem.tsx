@@ -12,9 +12,6 @@ import { CustomMenuItem } from './custom-nested-menu';
 
 const styles = {
     menuItem: {
-        // NestedMenu item manages only label prop of string type
-        // It set paddings itself then we must force this padding
-        // to justify menu items texts
         paddingLeft: '12px',
     },
 } as const satisfies MuiStyles;

@@ -5,11 +5,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Divider, Menu } from '@mui/material';
+import { Divider } from '@mui/material';
 import { useIntl } from 'react-intl';
 import { MenuDefinition, MenuSection } from './networkModificationsMenu.type';
 import { ChildMenuItem } from './ChildMenuItem';
 import { CustomNestedMenuItem } from './custom-nested-menu';
+import { BaseUiMenu } from './custom-menu';
 
 interface NetworkModificationMenuProps {
     open: boolean;
@@ -80,23 +81,8 @@ export function NetworkModificationsMenu({
     };
 
     return (
-        <Menu
-            open={open}
-            onClose={onClose}
-            anchorEl={anchorEl}
-            anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-            }}
-            transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-            }}
-            slotProps={{
-                paper: { sx: { mt: 0.5 } },
-            }}
-        >
+        <BaseUiMenu open={open} onClose={onClose} anchorEl={anchorEl}>
             <div>{renderMenuSections(menuSections)}</div>
-        </Menu>
+        </BaseUiMenu>
     );
 }
