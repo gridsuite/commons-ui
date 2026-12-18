@@ -71,29 +71,17 @@ export const getReactiveLimitsEmptyFormData = (id = FieldConstants.REACTIVE_LIMI
 });
 
 export const getReactiveLimitsValidationSchema = (
-    isEquipmentModification = false,
-    positiveAndNegativePExist = false // if true, we check that Reactive Capability table have at least one row with negative P and one with positive one
+    // if true, we check that Reactive Capability table have at least one row with negative P and one with positive one
+    positiveAndNegativePExist = false
 ) =>
     object().shape({
         [FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE]: string().nullable().required(),
         [FieldConstants.MINIMUM_REACTIVE_POWER]: number()
             .nullable()
-            .test(
-                'min-reactive-power-required',
-                'MinReactivePowerRequired',
-                function validateMinReactivePowerRequired(value) {
-                    const { reactiveCapabilityCurveChoice, maximumReactivePower } = this.parent;
-                    if (
-                        reactiveCapabilityCurveChoice === 'MINMAX' &&
-                        !isEquipmentModification &&
-                        maximumReactivePower != null &&
-                        value == null
-                    ) {
-                        return false;
-                    }
-                    return true;
-                }
-            )
+            .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
+                is: 'MINMAX',
+                then: (schema) => schema.required('MinReactivePowerRequired'),
+            })
             .test('min-less-than-max', REACTIVE_LIMITS_MIN_MAX_INVALID, function checkMinLessThanMax(value) {
                 const { reactiveCapabilityCurveChoice, maximumReactivePower } = this.parent;
                 if (reactiveCapabilityCurveChoice === 'MINMAX' && value != null && maximumReactivePower != null) {
@@ -103,22 +91,10 @@ export const getReactiveLimitsValidationSchema = (
             }),
         [FieldConstants.MAXIMUM_REACTIVE_POWER]: number()
             .nullable()
-            .test(
-                'max-reactive-power-required',
-                'MaxReactivePowerRequired',
-                function validateMaxReactivePowerRequired(value) {
-                    const { reactiveCapabilityCurveChoice, minimumReactivePower } = this.parent;
-                    if (
-                        reactiveCapabilityCurveChoice === 'MINMAX' &&
-                        !isEquipmentModification &&
-                        minimumReactivePower != null &&
-                        value == null
-                    ) {
-                        return false;
-                    }
-                    return true;
-                }
-            )
+            .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
+                is: 'MINMAX',
+                then: (schema) => schema.required('MaxReactivePowerRequired'),
+            })
             .test('max-greater-than-min', REACTIVE_LIMITS_MIN_MAX_INVALID, function checkMaxGreaterThanMin(value) {
                 const { reactiveCapabilityCurveChoice, minimumReactivePower } = this.parent;
                 if (reactiveCapabilityCurveChoice === 'MINMAX' && value != null && minimumReactivePower != null) {
@@ -132,10 +108,6 @@ export const getReactiveLimitsValidationSchema = (
 
 export type ReactiveLimitsFormData = InferType<ReturnType<typeof getReactiveLimitsValidationSchema>>;
 
-export const getReactiveLimitsSchema = (
-    isEquipmentModification = false,
-    positiveAndNegativePExist = false,
-    id = FieldConstants.REACTIVE_LIMITS
-) => ({
-    [id]: getReactiveLimitsValidationSchema(isEquipmentModification, positiveAndNegativePExist),
+export const getReactiveLimitsSchema = (positiveAndNegativePExist = false, id = FieldConstants.REACTIVE_LIMITS) => ({
+    [id]: getReactiveLimitsValidationSchema(positiveAndNegativePExist),
 });

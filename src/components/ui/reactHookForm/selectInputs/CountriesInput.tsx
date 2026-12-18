@@ -6,10 +6,11 @@
  */
 import { useCallback } from 'react';
 import { Chip } from '@mui/material';
+import { useIntl } from 'react-intl';
 import { AutocompleteInput } from '../autocompleteInputs/AutocompleteInput';
 import { useLocalizedCountries } from '../../../../hooks/useLocalizedCountries';
-import { useCustomFormContext } from '../provider/useCustomFormContext';
 import { Option } from '../../../../utils/types/types';
+import { getLanguageFromLocale } from '../../../../utils';
 
 export interface CountryInputProps {
     name: string;
@@ -18,8 +19,8 @@ export interface CountryInputProps {
 }
 
 export function CountriesInput({ name, label, dataTestId }: Readonly<CountryInputProps>) {
-    const { language } = useCustomFormContext();
-    const { translate, countryCodes } = useLocalizedCountries(language!);
+    const { locale } = useIntl();
+    const { translate, countryCodes } = useLocalizedCountries(getLanguageFromLocale(locale));
 
     const translateOption = useCallback(
         (option: Option) => {

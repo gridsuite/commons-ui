@@ -808,7 +808,6 @@ function AppContent({ language, onLanguageClick }) {
                         type: 'EXPERT',
                     })}
                     isDeveloperMode={developerMode}
-                    language={language}
                 />
                 <Button
                     variant="contained"
