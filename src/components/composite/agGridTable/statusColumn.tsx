@@ -7,11 +7,10 @@
 
 import { Chip } from '@mui/material';
 import { Check, ErrorOutlineOutlined } from '@mui/icons-material';
-import type { ColDef, IRowNode, ValueGetterParams } from 'ag-grid-community';
-import { type FieldValues, useFormContext, type UseFormGetValues, useWatch } from 'react-hook-form';
+import type { ColDef, ICellRendererParams, ValueGetterParams } from 'ag-grid-community';
+import type { FieldValues } from 'react-hook-form';
 import { type IntlShape, useIntl } from 'react-intl';
 import type { Schema } from 'yup';
-import { findRowIndexByUuid } from './agGridTable-utils';
 
 export const STATUS_COLUMN_ID = 'status';
 
@@ -65,44 +64,27 @@ export function StatusChip({ status }: Readonly<{ status?: ValidationStatus }>) 
     return null;
 }
 
-interface StatusCellRendererProps extends StatusColumnParams {
-    name: string;
-    node: IRowNode;
-}
-
-function StatusCellRenderer({ name, node, ...options }: Readonly<StatusCellRendererProps>) {
-    const { control, getValues } = useFormContext();
-    const rowIndex = findRowIndexByUuid(getValues(name), node.data);
-    // read the row from the form: node.data is not always up-to-date because ChipsArrayEditor writes into the form instead of using AGGrid API
-    const row = useWatch({ control, name: `${name}.${rowIndex}` });
-    return <StatusChip status={rowIndex < 0 ? undefined : getValidationStatus({ row, ...options })} />;
+function StatusCellRenderer({ value }: Readonly<ICellRendererParams<FieldValues, ValidationStatus | undefined>>) {
+    return <StatusChip status={value ?? undefined} />;
 }
 
 /**
- * Status column for a CustomAgGridTable bound to the form field `name`: each row is checked against `rowSchema`.
+ * Status column for a CustomAgGridTable: each row is checked against `rowSchema`.
+ * Cells that write into the form instead of using an AG Grid editor must refresh their row for the status to follow.
  */
 export const makeStatusColumnDef = ({
     intl,
-    getValues,
-    name,
     rowSchema,
     isIgnoredRow,
     extraColDef,
 }: StatusColumnParams & {
     intl: IntlShape;
-    getValues: UseFormGetValues<FieldValues>;
-    name: string;
     extraColDef?: Partial<ColDef>;
 }): ColDef => ({
     headerName: intl.formatMessage({ id: 'agGridTable/statusColumn' }),
     colId: STATUS_COLUMN_ID,
-    // we need the valueGetter to be able to sort
-    valueGetter: ({ data }: ValueGetterParams) => {
-        const rows = getValues(name);
-        return getValidationStatus({ row: rows?.[findRowIndexByUuid(rows, data)], rowSchema, isIgnoredRow });
-    },
+    valueGetter: ({ data }: ValueGetterParams) => getValidationStatus({ row: data, rowSchema, isIgnoredRow }),
     cellRenderer: StatusCellRenderer,
-    cellRendererParams: { name, rowSchema, isIgnoredRow },
     editable: false,
     sortable: true,
     ...extraColDef,
