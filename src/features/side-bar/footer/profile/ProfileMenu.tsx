@@ -13,7 +13,7 @@ import { ProfileInfos } from './ProfileInfos';
 import { UserAvatarIcon } from './UserIcon';
 import { SideBarMenuItem } from '../common/SideBarMenuItem';
 import { submenuFooterStyle } from '../common/submenu-footer.style';
-import { CustomNestedMenuItem } from '../../../../components';
+import { BaseUiMenubar } from '../../../../components/ui/menus/base-ui-menu';
 import { SideBarDialogType, useAppSideBarDialogs } from '../../dialogs/AppSideBarDialogProvider';
 
 interface ProfileMenuProps {
@@ -31,7 +31,7 @@ export function ProfileMenu({ isMinimized, userProfile }: Readonly<ProfileMenuPr
     const profileLabel = intl.formatMessage({ id: 'user-information-dialog/profile' });
 
     return (
-        <CustomNestedMenuItem
+        <BaseUiMenubar
             label={!isMinimized ? profileLabel : ''}
             leftIcon={<UserAvatarIcon sx={{ backgroundColor: 'text.secondary' }} label={userProfile?.name ?? ''} />}
             sx={submenuFooterStyle.subMenu}
@@ -47,6 +47,6 @@ export function ProfileMenu({ isMinimized, userProfile }: Readonly<ProfileMenuPr
                 icon={<ManageAccounts />}
                 onClick={openProfileSettingsDialog}
             />
-        </CustomNestedMenuItem>
+        </BaseUiMenubar>
     );
 }

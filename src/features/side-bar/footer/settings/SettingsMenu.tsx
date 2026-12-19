@@ -13,7 +13,7 @@ import { DarkModeToggle } from './DarkModeToggle';
 import { LanguageSelection } from './LanguageSelection';
 import { submenuFooterStyle } from '../common/submenu-footer.style';
 import { GsLang, GsTheme } from '../../../../utils';
-import { CustomNestedMenuItem } from '../../../../components';
+import { BaseUiMenubar, CustomNestedMenuItem } from '../../../../components/ui/menus/base-ui-menu';
 
 interface SettingsMenuProps {
     isMinimized: boolean;
@@ -35,7 +35,7 @@ export function SettingsMenu({
     const availableLanguages: GsLang[] = ['sys', 'fr', 'en'];
 
     return (
-        <CustomNestedMenuItem
+        <BaseUiMenubar
             label={!isMinimized ? settingsLabel : ''}
             leftIcon={<DisplaySettings />}
             sx={submenuFooterStyle.subMenu}
@@ -71,6 +71,6 @@ export function SettingsMenu({
                     />
                 ))}
             </CustomNestedMenuItem>
-        </CustomNestedMenuItem>
+        </BaseUiMenubar>
     );
 }

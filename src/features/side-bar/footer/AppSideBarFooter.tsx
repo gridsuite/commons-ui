@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Divider, MenuList, Stack } from '@mui/material';
+import { Divider, Stack } from '@mui/material';
 import { KeyboardDoubleArrowLeft, KeyboardDoubleArrowRight, Logout } from '@mui/icons-material';
 import { UserProfile } from 'oidc-client-ts';
 import { ApplicationMenu } from './applications/ApplicationMenu';
@@ -13,6 +13,7 @@ import { SideBarMenuItem } from './common/SideBarMenuItem';
 import { ProfileMenu } from './profile/ProfileMenu';
 import { SettingsMenu } from './settings/SettingsMenu';
 import { GsLang, GsTheme, Metadata } from '../../../utils';
+import { Menubar } from '../../../components/ui/menus/base-ui-menu';
 
 export interface AppSideBarFooterProps {
     isMinimized: boolean;
@@ -46,7 +47,7 @@ export function AppSideBarFooter({
                 p: 1,
             }}
         >
-            <MenuList disablePadding>
+            <Menubar>
                 {isUserLoggedIn && (
                     <>
                         <ApplicationMenu isMinimized={isMinimized} appsAndUrls={appsAndUrls} />
@@ -77,7 +78,7 @@ export function AppSideBarFooter({
                     showLabel={!isMinimized}
                     disabled={isSmallScreen}
                 />
-            </MenuList>
+            </Menubar>
         </Stack>
     );
 }

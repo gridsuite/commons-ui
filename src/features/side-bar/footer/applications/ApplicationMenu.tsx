@@ -10,8 +10,8 @@ import { useIntl } from 'react-intl';
 import { OtherAppRedirection } from './OtherAppRedirection';
 import { MinimizedSubMenuHeader } from '../common/MinimizedSubMenuHeader';
 import { submenuFooterStyle } from '../common/submenu-footer.style';
-import { CustomNestedMenuItem } from '../../../../components';
 import { Metadata } from '../../../../utils';
+import { BaseUiMenubar } from '../../../../components/ui/menus/base-ui-menu';
 
 export function ApplicationMenu({
     isMinimized,
@@ -20,11 +20,7 @@ export function ApplicationMenu({
     const intl = useIntl();
     const applicationLabel = intl.formatMessage({ id: 'top-bar/myApps' });
     return (
-        <CustomNestedMenuItem
-            label={!isMinimized ? applicationLabel : ''}
-            leftIcon={<Apps />}
-            sx={submenuFooterStyle.subMenu}
-        >
+        <BaseUiMenubar label={!isMinimized ? applicationLabel : ''} leftIcon={<Apps />} sx={submenuFooterStyle.subMenu}>
             {isMinimized && <MinimizedSubMenuHeader label={applicationLabel} />}
 
             {appsAndUrls
@@ -32,6 +28,6 @@ export function ApplicationMenu({
                 .map((item) => (
                     <OtherAppRedirection key={item.name} app={item} />
                 ))}
-        </CustomNestedMenuItem>
+        </BaseUiMenubar>
     );
 }

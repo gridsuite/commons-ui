@@ -8,7 +8,8 @@
 import { Box, Divider } from '@mui/material';
 import { Person } from '@mui/icons-material';
 import { UserProfile } from 'oidc-client-ts';
-import { CustomMenuItem } from '../../../../components';
+import { Menu } from '@base-ui/react/menu';
+import { CustomMenuItem } from '../../../../components/ui/menus/base-ui-menu';
 
 export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfile }>) {
     return (
@@ -16,7 +17,7 @@ export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfi
             <CustomMenuItem
                 sx={{
                     px: 1.5,
-                    '&.Mui-disabled, &[data-disabled]': {
+                    '&[data-disabled]': {
                         opacity: 1,
                     },
                 }}
@@ -33,7 +34,7 @@ export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfi
                     <Box component="span">{userProfile?.email}</Box>
                 </Box>
             </CustomMenuItem>
-            <Divider />
+            <Menu.Separator render={<Divider />} />
         </>
     );
 }

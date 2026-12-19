@@ -5,20 +5,22 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+const keepColorOnHighlight = {
+    color: 'inherit',
+    '&:hover, &[data-highlighted], &[data-popup-open]': {
+        /* override attributes from Base Ui to avoid changing color on hover */
+        color: 'inherit',
+    },
+} as const;
+
 export const submenuFooterStyle = {
     subMenu: {
         pl: 1.5,
         mb: 0.5,
-        color: 'inherit',
-        '&:hover': {
-            color: 'inherit',
-        },
+        ...keepColorOnHighlight,
     },
     subMenuChildren: {
         pl: 2,
-        color: 'inherit',
-        '&:hover': {
-            color: 'inherit',
-        },
+        ...keepColorOnHighlight,
     },
 };

@@ -9,7 +9,7 @@ import { Stack, Switch } from '@mui/material';
 import { ChangeEvent } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { DARK_THEME, GsTheme, LIGHT_THEME } from '../../../../utils';
-import { CustomMenuItem } from '../../../../components';
+import { CustomMenuItem } from '../../../../components/ui/menus/base-ui-menu';
 import { submenuFooterStyle } from '../common/submenu-footer.style';
 
 interface DarkModeToggleProps {
@@ -36,7 +36,7 @@ export function DarkModeToggle({ currentTheme, setTheme }: Readonly<DarkModeTogg
                 }}
             >
                 <FormattedMessage id="top-bar/darkMode" />
-                <Switch checked={isDarkMode} onChange={toggleMode} />
+                <Switch size="small" checked={isDarkMode} onChange={toggleMode} />
             </Stack>
         </CustomMenuItem>
     );
