@@ -8,7 +8,7 @@
 import { Done } from '@mui/icons-material';
 import { FormattedMessage } from 'react-intl';
 import { GsLang } from '../../../../utils';
-import { CustomMenuItem } from '../../../../components';
+import { CustomMenuItem } from '../../../../components/ui/menus/base-ui-menu';
 import { submenuFooterStyle } from '../common/submenu-footer.style';
 
 interface LanguageSelectionProps {

@@ -6,7 +6,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BaseUiMenu } from './custom-menu';
+import { BaseUiMenu } from './base-ui-menu';
 import { CustomMenuItem, CustomNestedMenuItem } from './custom-nested-menu';
 
 describe('CustomNestedMenuItem', () => {

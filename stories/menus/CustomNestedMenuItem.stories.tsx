@@ -7,7 +7,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuList } from '@mui/material';
-import { CustomMenuItem, CustomNestedMenuItem } from '../../src';
+import { BaseUiMenu, CustomMenuItem, CustomNestedMenuItem } from '../../src';
 
 const meta = {
     title: 'UI/ContextMenu/CustomNestedMenuItem',
@@ -24,10 +24,12 @@ const meta = {
         children: { control: false },
     },
     render: (args) => (
-        <CustomNestedMenuItem label="SubMenu" {...args}>
-            <CustomMenuItem>CSV</CustomMenuItem>
-            <CustomMenuItem>JSON</CustomMenuItem>
-        </CustomNestedMenuItem>
+        <BaseUiMenu open>
+            <CustomNestedMenuItem label="SubMenu" {...args}>
+                <CustomMenuItem>CSV</CustomMenuItem>
+                <CustomMenuItem>JSON</CustomMenuItem>
+            </CustomNestedMenuItem>
+        </BaseUiMenu>
     ),
 } satisfies Meta<typeof CustomNestedMenuItem>;
 

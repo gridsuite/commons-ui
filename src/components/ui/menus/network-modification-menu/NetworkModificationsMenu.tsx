@@ -8,9 +8,8 @@
 import { Divider } from '@mui/material';
 import { useIntl } from 'react-intl';
 import { MenuDefinition, MenuSection } from './networkModificationsMenu.type';
-import { ChildMenuItem } from './ChildMenuItem';
-import { CustomNestedMenuItem } from './custom-nested-menu';
-import { BaseUiMenu } from './custom-menu';
+import { ChildMenuItem } from '../ChildMenuItem';
+import { BaseUiMenu, CustomNestedMenuItem } from '../base-ui-menu';
 
 interface NetworkModificationMenuProps {
     open: boolean;

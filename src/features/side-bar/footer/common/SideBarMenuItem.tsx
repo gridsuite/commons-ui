@@ -9,7 +9,7 @@ import { Tooltip, Typography } from '@mui/material';
 import { ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import { submenuFooterStyle } from './submenu-footer.style';
-import { CustomMenuItem } from '../../../../components';
+import { MenuRootButton } from '../../../../components/ui/menus/base-ui-menu';
 
 interface SideBarMenuItemProps {
     label: string;
@@ -31,7 +31,7 @@ export function SideBarMenuItem({
     const intl = useIntl();
     return (
         <Tooltip placement="right-start" title={tooltip && intl.formatMessage({ id: tooltip })}>
-            <CustomMenuItem disabled={disabled} onClick={onClick} sx={submenuFooterStyle.subMenu}>
+            <MenuRootButton disabled={disabled} onClick={onClick} sx={submenuFooterStyle.subMenu}>
                 {icon}{' '}
                 {showLabel && (
                     <Typography
@@ -42,7 +42,7 @@ export function SideBarMenuItem({
                         {intl.formatMessage({ id: label })}
                     </Typography>
                 )}
-            </CustomMenuItem>
+            </MenuRootButton>
         </Tooltip>
     );
 }

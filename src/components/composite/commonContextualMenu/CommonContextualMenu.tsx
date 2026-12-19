@@ -8,16 +8,13 @@
 import { ReactNode, useCallback } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Divider, ListItemIcon, ListItemText } from '@mui/material';
-import { BaseUiMenu, CustomMenuItem, type BaseUiMenuProps, CustomNestedMenuItem } from '../../ui/menus';
-import { mergeSx } from '../../../utils/styles';
+import { CustomMenuItem, CustomNestedMenuItem, BaseUiMenu, type BaseUiMenuProps } from '../../ui/menus/base-ui-menu';
 import type { MuiStyles } from '../../../utils/styles';
+import { mergeSx } from '../../../utils/styles';
 
 const styles = {
     menu: {
         border: '1px solid #d3d4d5',
-    },
-    nestedItem: {
-        paddingLeft: 2,
     },
 } as const satisfies MuiStyles;
 
@@ -64,7 +61,10 @@ export function CommonContextualMenu({
                             disabled={menuItem.disabled ?? false}
                         >
                             {icon && <ListItemIcon sx={{ minWidth: '25px' }}>{icon}</ListItemIcon>}
-                            <ListItemText primary={<FormattedMessage id={menuItem.messageDescriptorId} />} />
+                            <ListItemText
+                                sx={{ my: 0 }}
+                                primary={<FormattedMessage id={menuItem.messageDescriptorId} />}
+                            />
                         </CustomMenuItem>
                     );
                 }
@@ -74,7 +74,6 @@ export function CommonContextualMenu({
                         label={intl.formatMessage({ id: menuItem.messageDescriptorId })}
                         disabled={menuItem.disabled}
                         leftIcon={menuItem.icon}
-                        sx={styles.nestedItem}
                     >
                         {renderMenuItems(menuItem.subMenuItems)}
                     </CustomNestedMenuItem>

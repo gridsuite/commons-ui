@@ -7,14 +7,7 @@
 
 import { ListItemText, Typography } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
-import { MuiStyles } from '../../../utils';
-import { CustomMenuItem } from './custom-nested-menu';
-
-const styles = {
-    menuItem: {
-        paddingLeft: '12px',
-    },
-} as const satisfies MuiStyles;
+import { CustomMenuItem } from './base-ui-menu/custom-nested-menu';
 
 interface ChildMenuItemProps {
     item: {
@@ -26,8 +19,9 @@ interface ChildMenuItemProps {
 
 export function ChildMenuItem({ item }: Readonly<ChildMenuItemProps>) {
     return (
-        <CustomMenuItem sx={styles.menuItem} onClick={item.action} disabled={item.disabled}>
+        <CustomMenuItem onClick={item.action} disabled={item.disabled}>
             <ListItemText
+                sx={{ my: 0 }}
                 primary={
                     <Typography>
                         <FormattedMessage id={item.id} />
