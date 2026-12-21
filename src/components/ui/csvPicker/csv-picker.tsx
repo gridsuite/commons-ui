@@ -36,7 +36,7 @@ export type CsvPickerProps<TData = unknown> = {
     maxLineNumber?: number;
     disabled?: boolean;
     language: string;
-    parseConfig?: Partial<ParseConfig<TData>>;
+    parseConfig?: Omit<Partial<ParseConfig<TData>>, 'complete' | 'step' | 'chunk'>;
     selectedFile?: File;
     onFileChange: (file: File | undefined) => void;
     onFileError: (error: string | undefined) => void;
