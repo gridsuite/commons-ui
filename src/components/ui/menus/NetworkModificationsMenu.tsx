@@ -68,21 +68,15 @@ export function NetworkModificationsMenu({
     };
 
     const renderMenuSections = (sections: MenuSection[]) => {
-        return sections.flatMap((section, sectionIndex) => {
-            const visibleItems = section.items.filter((item) => !item.hide);
-
-            if (visibleItems.length === 0) {
-                return [];
-            }
-
-            const sectionElements = visibleItems.map((menuItem) => renderMenuItem(menuItem));
-
-            if (sectionIndex < sections.length - 1) {
-                sectionElements.push(<Divider key={`section-divider-${section.id}`} />);
-            }
-
-            return sectionElements;
-        });
+        return sections
+            .map((section) => ({ ...section, items: section.items.filter((item) => !item.hide) }))
+            .filter((section) => section.items.length > 0)
+            .map((section, index) => (
+                <div key={section.id}>
+                    {index > 0 && <Divider />}
+                    {section.items.map((menuItem) => renderMenuItem(menuItem))}
+                </div>
+            ));
     };
 
     return (
@@ -97,6 +91,9 @@ export function NetworkModificationsMenu({
             transformOrigin={{
                 vertical: 'top',
                 horizontal: 'left',
+            }}
+            slotProps={{
+                paper: { sx: { mt: 0.5 } },
             }}
         >
             <div>{renderMenuSections(menuSections)}</div>

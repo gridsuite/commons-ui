@@ -13,6 +13,11 @@ export type GsLang = GsLangUser | typeof LANG_SYSTEM;
 
 const supportedLanguages = new Set<string>([LANG_FRENCH, LANG_ENGLISH]);
 
+export const getLanguageFromLocale = (locale: string): GsLangUser => {
+    const language = locale.split(/[-_]/)[0].toLowerCase();
+    return supportedLanguages.has(language) ? (language as GsLangUser) : LANG_ENGLISH;
+};
+
 export const getSystemLanguage = () => {
     const systemLanguage = navigator.language.split(/[-_]/)[0];
     return supportedLanguages.has(systemLanguage) ? (systemLanguage as GsLangUser) : LANG_ENGLISH;
