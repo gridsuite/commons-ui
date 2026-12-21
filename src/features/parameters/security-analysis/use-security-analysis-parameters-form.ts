@@ -220,9 +220,12 @@ export const useSecurityAnalysisParametersForm = (
         if (!params) {
             return;
         }
-        reset(toFormValueSaParameters(params));
+        reset({
+            ...getNameElementEditorEmptyFormData(name, description),
+            ...toFormValueSaParameters(params),
+        });
         setParamsFormInitialized(true);
-    }, [paramsLoaded, params, reset]);
+    }, [description, name, paramsLoaded, params, reset]);
 
     return {
         formMethods,

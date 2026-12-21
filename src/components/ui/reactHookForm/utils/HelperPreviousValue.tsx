@@ -9,7 +9,7 @@ import { useIntl } from 'react-intl';
 import { FormHelperText, Stack, Typography } from '@mui/material';
 import { InfoOutlined, WarningAmberRounded } from '@mui/icons-material';
 import { CustomTooltip } from '../../../ui/tooltip/CustomTooltip';
-import { Input } from '../../../../utils';
+import { Input, isTechnicalExtremeValue } from '../../../../utils';
 
 export interface HelperPreviousValueProps {
     previousValue?: Input;
@@ -31,7 +31,8 @@ export function HelperPreviousValue({
     if (
         (!previousValue && previousValue !== 0) ||
         Number.isNaN(previousValue) ||
-        previousValue === 'NaN' /* TODO to remove when network-map-server never return string 'NaN' */
+        previousValue === 'NaN' /* TODO to remove when network-map-server never return string 'NaN' */ ||
+        isTechnicalExtremeValue(previousValue)
     ) {
         return undefined;
     }

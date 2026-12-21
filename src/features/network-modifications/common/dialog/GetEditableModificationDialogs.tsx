@@ -296,6 +296,13 @@ import {
     networkReductionFormToDto,
     NetworkReductionForm,
 } from '../../networkReduction';
+import {
+    operatingStatusFormSchema,
+    emptyOperatingStatusFormData,
+    operatingStatusDtoToForm,
+    operatingStatusFormToDto,
+    OperatingStatusForm,
+} from '../../operatingStatus';
 
 export type SpecificModificationDialogProps = Pick<
     ModificationDialogProps<any, any>,
@@ -1049,6 +1056,20 @@ export const GetEditableModificationDialogs = (
                 errorHeaderId: 'NetworkReductionError',
                 titleId: 'NetworkReduction',
                 ModificationForm: NetworkReductionForm,
+                removeOptional: true,
+                dialogWidth: 'md',
+            },
+        ],
+        [
+            ModificationType.OPERATING_STATUS_MODIFICATION,
+            {
+                formSchema: operatingStatusFormSchema,
+                emptyFormData: emptyOperatingStatusFormData,
+                dtoToForm: operatingStatusDtoToForm,
+                formToDto: operatingStatusFormToDto,
+                errorHeaderId: 'OperatingStatusModificationError',
+                titleId: 'OperatingStatusModification',
+                ModificationForm: OperatingStatusForm,
                 removeOptional: true,
                 dialogWidth: 'md',
             },

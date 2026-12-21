@@ -29,7 +29,6 @@ export function SecurityAnalysisParametersDialog({
     name,
     description,
     activeDirectory,
-    language,
     userProfile,
 }: Readonly<ParametersEditionDialogProps>) {
     const parametersBackend = useParametersBackend(
@@ -61,7 +60,6 @@ export function SecurityAnalysisParametersDialog({
                 ...securityAnalysisMethods.formMethods,
                 validationSchema: securityAnalysisMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}
