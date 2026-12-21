@@ -35,7 +35,7 @@ export const parseTapChangerImportRow = (
     row: Record<string, string>,
     intl: IntlShape,
     isPhaseTapChanger = false
-): Record<string, string | number> => {
+): Record<string, number> => {
     const fields: { field: string; messageId: string; defaultValue: number }[] = [
         { field: FieldConstants.STEPS_RESISTANCE, messageId: 'ImportFileResistance', defaultValue: 0 },
         { field: FieldConstants.STEPS_REACTANCE, messageId: 'ImportFileReactance', defaultValue: 0 },

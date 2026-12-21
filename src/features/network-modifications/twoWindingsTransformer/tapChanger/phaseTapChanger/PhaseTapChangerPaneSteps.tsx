@@ -104,7 +104,7 @@ export function PhaseTapChangerPaneSteps({
         ];
     }, [intl]);
 
-    const handleImportRow = (val: Record<string, string>) => parseTapChangerImportRow(val, intl, true);
+    const handleImportRow = (row: Record<string, string>) => parseTapChangerImportRow(row, intl, true);
 
     return (
         <TapChangerSteps

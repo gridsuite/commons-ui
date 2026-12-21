@@ -95,7 +95,7 @@ export function RatioTapChangerPaneSteps({
         ];
     }, [intl]);
 
-    const handleImportRow = (val: Record<string, string>) => parseTapChangerImportRow(val, intl);
+    const handleImportRow = (row: Record<string, string>) => parseTapChangerImportRow(row, intl);
 
     return (
         <TapChangerSteps
