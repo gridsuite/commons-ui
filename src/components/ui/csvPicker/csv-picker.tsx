@@ -5,9 +5,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { useCallback, useState } from 'react';
+import { type ReactNode, useCallback, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Button, Grid, Tooltip, Typography } from '@mui/material';
+import { Button, Grid, IconButton, type SxProps, type Theme, Tooltip, Typography } from '@mui/material';
 import { useCSVReader } from 'react-papaparse';
 import type { ParseConfig, ParseResult } from 'papaparse';
 import { getCsvDelimiter, hasNonEmptyRows } from '../../../utils';
@@ -29,6 +29,13 @@ type CsvPickerCallbacks<TData> =
 export type CsvPickerProps<TData = unknown> = {
     label: string;
     /**
+     * When provided, the picker is rendered as an icon button (with `label` as tooltip)
+     * instead of the file name and text button.
+     */
+    icon?: ReactNode;
+    /** Style applied to the icon button, only used with `icon`. */
+    iconButtonSx?: SxProps<Theme>;
+    /**
      * Columns that must be present in the imported file. The file is accepted as soon as it
      * contains every column listed here, in any order; any column that matches none of them is
      * ignored (not rejected). Pass an empty array to accept any header.
@@ -46,6 +53,8 @@ export type CsvPickerProps<TData = unknown> = {
 
 export function CsvPicker<TData = unknown>({
     label,
+    icon,
+    iconButtonSx,
     requiredColumns,
     maxLineNumber,
     disabled = false,
@@ -116,36 +125,50 @@ export function CsvPicker<TData = unknown>({
                 }}
                 onUploadAccepted={handleUploadAccepted}
             >
-                {({ getRootProps }: any) => (
-                    <Grid
-                        container
-                        spacing={1}
-                        wrap="nowrap"
-                        sx={{
-                            alignItems: 'center',
-                            justifyContent: 'right',
-                        }}
-                    >
-                        <Grid>
-                            <Tooltip title={selectedFile?.name}>
-                                <Typography sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                    {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
-                                </Typography>
+                {({ getRootProps }: any) =>
+                    icon ? (
+                        !isReadOnly && (
+                            <Tooltip title={<FormattedMessage id={label} />}>
+                                <span>
+                                    <IconButton {...getRootProps()} sx={iconButtonSx} disabled={disabled}>
+                                        {icon}
+                                    </IconButton>
+                                </span>
                             </Tooltip>
-                        </Grid>
-                        {!isReadOnly && (
-                            <Grid size="auto">
-                                <Button
-                                    {...getRootProps()}
-                                    variant={selectedFile ? 'contained' : 'text'}
-                                    disabled={disabled}
-                                >
-                                    <FormattedMessage id={label} />
-                                </Button>
+                        )
+                    ) : (
+                        <Grid
+                            container
+                            spacing={1}
+                            wrap="nowrap"
+                            sx={{
+                                alignItems: 'center',
+                                justifyContent: 'right',
+                            }}
+                        >
+                            <Grid>
+                                <Tooltip title={selectedFile?.name}>
+                                    <Typography
+                                        sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}
+                                    >
+                                        {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
+                                    </Typography>
+                                </Tooltip>
                             </Grid>
-                        )}
-                    </Grid>
-                )}
+                            {!isReadOnly && (
+                                <Grid size="auto">
+                                    <Button
+                                        {...getRootProps()}
+                                        variant={selectedFile ? 'contained' : 'text'}
+                                        disabled={disabled}
+                                    >
+                                        <FormattedMessage id={label} />
+                                    </Button>
+                                </Grid>
+                            )}
+                        </Grid>
+                    )
+                }
             </CSVReader>
             {!isReadOnly && onAppend && onReplace && (
                 <CsvPickerConfirmationDialog
