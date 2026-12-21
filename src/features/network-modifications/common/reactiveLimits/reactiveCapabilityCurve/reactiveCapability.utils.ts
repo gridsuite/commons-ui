@@ -17,15 +17,17 @@ import type { GeneratorFormInfos } from '../../../generator';
 export const INSERT = 'INSERT';
 export const REMOVE = 'REMOVE';
 
-const getCreationRowSchema = () =>
-    object().shape({
-        [FieldConstants.MAX_Q]: number().nullable().default(null),
-        [FieldConstants.MIN_Q]: number()
-            .nullable()
-            .default(null)
-            .max(ref(FieldConstants.MAX_Q), 'ReactiveCapabilityCurveCreationErrorQminPQmaxPIncoherence'),
-        [FieldConstants.P]: number().nullable().default(null),
+const getCreationRowSchema = (isRequired: boolean) => {
+    const rowNumber = () => (isRequired ? number().nullable().required() : number().nullable().default(null));
+    return object().shape({
+        [FieldConstants.MAX_Q]: rowNumber(),
+        [FieldConstants.MIN_Q]: rowNumber().max(
+            ref(FieldConstants.MAX_Q),
+            'ReactiveCapabilityCurveCreationErrorQminPQmaxPIncoherence'
+        ),
+        [FieldConstants.P]: rowNumber(),
     });
+};
 
 export const getRowEmptyFormData = () => ({
     [FieldConstants.P]: null,
@@ -73,10 +75,6 @@ function ifOneFieldThenAllFields(values: ReactiveCapabilityCurve, context: TestC
     if (!values) {
         return true;
     }
-    const hasAnyValue = values.some((v) => v.p != null || v.maxQ != null || v.minQ != null);
-    if (!hasAnyValue) {
-        return true;
-    }
     const errors: ValidationError[] = [];
     values.forEach((value, index) => {
         (['p', 'maxQ', 'minQ'] as const).forEach((field) => {
@@ -96,12 +94,11 @@ function ifOneFieldThenAllFields(values: ReactiveCapabilityCurve, context: TestC
 
 export const getReactiveCapabilityCurveValidationSchemaArray = (positiveAndNegativePExist = false) =>
     array()
-        .of(getCreationRowSchema())
         .nullable()
         .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
             is: 'CURVE',
             then: (schema) => {
-                let resultSchema = schema;
+                let resultSchema = schema.of(getCreationRowSchema(true));
                 if (positiveAndNegativePExist) {
                     resultSchema = resultSchema
                         .test(
@@ -129,6 +126,7 @@ export const getReactiveCapabilityCurveValidationSchemaArray = (positiveAndNegat
                         checkAllPValuesBetweenMinMax
                     );
             },
+            otherwise: (schema) => schema.of(getCreationRowSchema(false)),
         });
 
 export const getReactiveCapabilityCurveValidationSchema = (

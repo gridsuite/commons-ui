@@ -28,7 +28,7 @@ import { ModifyElementSelection } from '../../../ui/dialogs/modifyElementSelecti
 import { exportFilter } from '../../../../services/study';
 import { EquipmentType } from '../../../../utils/types/equipmentType';
 import { FILTER_EQUIPMENTS_ATTRIBUTES } from './ExplicitNamingFilterConstants';
-import { LANG_SYSTEM, snackWithFallback } from '../../../../utils';
+import { getLanguageFromLocale, snackWithFallback } from '../../../../utils';
 import { CsvDownloadButton, CsvPicker, useCustomFormContext } from '../../../ui';
 
 function getDuplicatedEquipmentIds(rows: { [FieldConstants.EQUIPMENT_ID]?: string | null }[] = []) {
@@ -113,9 +113,10 @@ export function ExplicitNamingFilterForm({
     isEditing,
 }: Readonly<ExplicitNamingFilterFormProps>) {
     const intl = useIntl();
+    const language = getLanguageFromLocale(intl.locale);
     const { snackError } = useSnackMessage();
 
-    const { getValues, setValue, isDeveloperMode, language } = useCustomFormContext();
+    const { getValues, setValue, isDeveloperMode } = useCustomFormContext();
     const { isSubmitted, submitCount } = useFormState();
 
     const watchEquipmentType = useWatch({
@@ -330,7 +331,7 @@ export function ExplicitNamingFilterForm({
                             <CsvPicker<Record<string, string>>
                                 label="UploadCSV"
                                 requiredColumns={csvFileHeaders}
-                                language={language ?? LANG_SYSTEM}
+                                language={language}
                                 selectedFile={selectedFile}
                                 onFileChange={setSelectedFile}
                                 onFileError={setFileErrorMessage}

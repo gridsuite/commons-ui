@@ -24,7 +24,7 @@ import { FilterType } from './constants/FilterConstants';
 import { MAX_CHAR_DESCRIPTION } from '../../../utils/constants/uiConstants';
 import { EXPERT_FILTER_QUERY } from './expert/expertFilterConstants';
 import { FILTER_EQUIPMENTS_ATTRIBUTES } from './explicitNaming/ExplicitNamingFilterConstants';
-import { DESCRIPTION_LIMIT_ERROR, GsLang, NAME_EMPTY } from '../../../utils';
+import { DESCRIPTION_LIMIT_ERROR, NAME_EMPTY } from '../../../utils';
 import { snackWithFallback } from '../../../utils/error';
 import { isDisabledValidationButton } from '../../../utils/form-utils';
 
@@ -53,7 +53,6 @@ export interface FilterCreationDialogProps {
     open: boolean;
     onClose: () => void;
     activeDirectory?: UUID;
-    language?: GsLang;
     sourceFilterForExplicitNamingConversion?: {
         id: UUID;
         equipmentType: string;
@@ -66,7 +65,6 @@ export function FilterCreationDialog({
     open,
     onClose,
     activeDirectory,
-    language,
     sourceFilterForExplicitNamingConversion = undefined,
     filterType,
     isDeveloperMode,
@@ -136,7 +134,6 @@ export function FilterCreationDialog({
                 ...formMethods,
                 validationSchema: formSchema,
                 removeOptional: true,
-                language,
                 isDeveloperMode,
             }}
             titleId={titleId}

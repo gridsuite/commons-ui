@@ -34,3 +34,14 @@ export function validateValueIsANumber(value?: string | number | null | boolean)
     }
     return !Number.isNaN(toNumber(value));
 }
+
+/*
+ * Returns true if the value is a purely technical extreme value (Double.MAX_VALUE or -Double.MAX_VALUE),
+ * which stands for "no value defined" and must not be shown to the user.
+ */
+export function isTechnicalExtremeValue(value?: string | number | null | boolean): boolean {
+    if (typeof value === 'boolean' || !validateValueIsANumber(value)) {
+        return false;
+    }
+    return Math.abs(toNumber(value)) === Number.MAX_VALUE;
+}

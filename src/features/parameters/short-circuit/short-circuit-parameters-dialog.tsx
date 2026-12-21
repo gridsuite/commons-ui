@@ -30,7 +30,6 @@ export function ShortCircuitParametersEditionDialog({
     description,
     activeDirectory,
     userProfile,
-    language,
 }: Readonly<ParametersEditionDialogProps>) {
     const parametersBackend = useParametersBackend(
         userProfile,
@@ -66,7 +65,6 @@ export function ShortCircuitParametersEditionDialog({
                 ...shortCircuitMethods.formMethods,
                 validationSchema: shortCircuitMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}
