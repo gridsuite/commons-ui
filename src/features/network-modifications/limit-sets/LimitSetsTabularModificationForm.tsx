@@ -15,7 +15,6 @@ import type { ParseConfig, ParseResult } from 'papaparse';
 import { v4 as uuid4 } from 'uuid';
 import {
     AutocompleteInput,
-    BooleanNullableCellRenderer,
     CsvDownloadButton,
     CsvPicker,
     CustomAgGridTable,
@@ -26,9 +25,10 @@ import {
 } from '../../../components';
 import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
-import { TABULAR_BOOLEAN, TabularFieldConstants } from '../tabular/tabular.constants';
+import { TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
-import { applyCsvError, findFirstCsvError, getCellDataType, makeCsvParseConfig } from '../tabular/tabularCsv';
+import { getTabularFieldTypeColDef } from '../tabular/tabular.utils';
+import { applyCsvError, findFirstCsvError, makeCsvParseConfig } from '../tabular/tabularCsv';
 import { useTabularCsv } from '../tabular/useTabularCsv';
 import {
     LIMIT_SETS_TABULAR_MODIFICATION_EQUIPMENT_TYPES,
@@ -192,14 +192,19 @@ export function LimitSetsTabularModificationForm({
 
     const columnDefs = useMemo<ColDef[]>(
         () =>
-            csvColumns.map((column) => ({
-                field: column.id,
-                cellDataType: getCellDataType(column),
-                pinned: column.id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
-                headerName: `${intl.formatMessage({ id: column.name ?? column.id })} ${column.index ?? ''}`,
-                cellRenderer: column.type === TABULAR_BOOLEAN ? BooleanNullableCellRenderer : DefaultCellRenderer,
+            csvColumns.map(({ id, name, type, index, options }) => ({
+                field: id,
+                pinned: id === TabularFieldConstants.EQUIPMENT_ID ? true : undefined,
+                headerName: `${intl.formatMessage({ id: name ?? id })} ${index ?? ''}`,
+                editable: !isReadOnly,
+                singleClickEdit: true,
+                // Force the cell data type from the field definition instead of relying on AG Grid's
+                // type inference from the data: inference is per-column and based on the cell values,
+                // so a CSV providing unexpected values (e.g. 0/1 in a boolean column) would mistype the
+                // whole column (numbers/text instead of checkboxes, and vice versa).
+                ...getTabularFieldTypeColDef(type, options),
             })),
-        [csvColumns, intl]
+        [csvColumns, intl, isReadOnly]
     );
 
     const limitSetModificationsDefaultColDef = useMemo(

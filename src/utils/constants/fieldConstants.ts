@@ -111,6 +111,7 @@ export enum FieldConstants {
     NOMINAL_VOLTAGE_2 = 'nominalVoltage2',
     NOMINAL_VOLTAGE_3 = 'nominalVoltage3',
     NOMINAL_VOLTAGE = 'nominalVoltage',
+    OPERATING_STATUS_ACTION = 'action',
     OPERATION_TYPE = 'type',
     OPERATOR_ACTIVE_POWER_LIMIT_SIDE1 = 'operatorActivePowerLimitSide1',
     OPERATOR_ACTIVE_POWER_LIMIT_SIDE2 = 'operatorActivePowerLimitSide2',

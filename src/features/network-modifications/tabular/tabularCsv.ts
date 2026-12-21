@@ -36,9 +36,6 @@ const isNumberOrBooleanField = (
 ): fieldDef is TabularField & { type: typeof TABULAR_NUMBER | typeof TABULAR_BOOLEAN } =>
     fieldDef?.type === TABULAR_NUMBER || fieldDef?.type === TABULAR_BOOLEAN;
 
-export const getCellDataType = (fieldDef: TabularField | undefined) =>
-    isNumberOrBooleanField(fieldDef) ? fieldDef.type : 'text';
-
 /**
  * Types the CSV cells from their field definition: only number and boolean columns are converted,
  * any other column (ids, names, enums, user added properties...) stays a string.
