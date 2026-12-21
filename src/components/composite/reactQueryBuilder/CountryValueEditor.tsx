@@ -7,8 +7,9 @@
 
 import { ValueEditorProps } from 'react-querybuilder';
 import { SyntheticEvent, useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useLocalizedCountries } from '../../../hooks/useLocalizedCountries';
-import { useCustomFormContext } from '../../ui/reactHookForm/provider/useCustomFormContext';
+import { getLanguageFromLocale } from '../../../utils/langs';
 import { fetchFavoriteAndDefaultCountries } from '../../../services';
 import { AutocompleteWithFavorites } from './AutocompleteWithFavorites';
 import { useConvertValue } from './hooks/useConvertValue';
@@ -17,8 +18,8 @@ import { useValid } from './hooks/useValid';
 export function CountryValueEditor(props: ValueEditorProps) {
     const { value, handleOnChange, title } = props;
 
-    const { language } = useCustomFormContext();
-    const { translate, countryCodes } = useLocalizedCountries(language!);
+    const { locale } = useIntl();
+    const { translate, countryCodes } = useLocalizedCountries(getLanguageFromLocale(locale));
     const [favoriteCountryCodes, setFavoriteCountryCodes] = useState<string[]>([]);
     const [initialized, setInitialized] = useState<boolean>(false);
 
