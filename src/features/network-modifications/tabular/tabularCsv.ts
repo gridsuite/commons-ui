@@ -46,10 +46,13 @@ export const makeCsvParseConfig = (
 ): Partial<ParseConfig<CsvRow>> => ({
     dynamicTyping: (field: string | number) => isNumberOrBooleanField(getFieldDef(String(field))),
     transform: (value: string, field: string | number) => {
-        if (value === '') {
+        const trimmedValue = value.trim();
+        if (trimmedValue === '') {
             return null;
         }
-        return getFieldDef(String(field))?.type === TABULAR_NUMBER ? transformIfFrenchNumber(value, language) : value;
+        return getFieldDef(String(field))?.type === TABULAR_NUMBER
+            ? transformIfFrenchNumber(trimmedValue, language)
+            : trimmedValue;
     },
 });
 
