@@ -28,7 +28,6 @@ export function SensitivityAnalysisParametersDialog({
     name,
     description,
     activeDirectory,
-    language,
     userProfile,
     globalBuildStatus,
     isRootNode = false,
@@ -71,7 +70,6 @@ export function SensitivityAnalysisParametersDialog({
                 ...sensitivityAnalysisMethods.formMethods,
                 validationSchema: sensitivityAnalysisMethods.formSchema,
                 removeOptional: true,
-                language,
             }}
             titleId={titleId}
             disabledSave={isDisabledValidationButton(errors)}
