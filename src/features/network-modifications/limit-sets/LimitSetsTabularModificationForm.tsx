@@ -6,9 +6,9 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { type FieldValues, type UseFieldArrayReturn, useWatch } from 'react-hook-form';
+import { useWatch } from 'react-hook-form';
 import { Grid, Stack } from '@mui/material';
 import { ColDef } from 'ag-grid-community';
 import type { ParseConfig, ParseResult } from 'papaparse';
@@ -17,23 +17,35 @@ import {
     AutocompleteInput,
     CsvDownloadButton,
     CsvPicker,
-    type CsvProps,
     CustomAgGridTable,
     DefaultCellRenderer,
     InputWithPopupConfirmation,
     IntegerInput,
     useCustomFormContext,
 } from '../../../components';
-import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows, transformIfFrenchNumber } from '../../../utils';
+import { FieldConstants, getCsvDelimiter, type GsLang, hasNonEmptyRows } from '../../../utils';
 import { AGGRID_LOCALES } from '../../../translations/not-intl/aggrid-locales';
 import { TabularFieldConstants } from '../tabular/tabular.constants';
 import type { TabularField } from '../tabular/tabular.types';
-import { getTabularFieldTypeColDef, isFieldTypeOk, setFieldTypeError } from '../tabular/tabular.utils';
+import { getTabularFieldTypeColDef } from '../tabular/tabular.utils';
+import { applyCsvError, findFirstCsvError, makeCsvParseConfig } from '../tabular/tabularCsv';
+import { useTabularCsv } from '../tabular/useTabularCsv';
 import {
     LIMIT_SETS_TABULAR_MODIFICATION_EQUIPMENT_TYPES,
     LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS,
     LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS,
 } from './limitSetsTabular.constants';
+
+/**
+ * Field definition of any column the CSV may contain, including the temporary limits beyond the count displayed
+ * (repeatable fields suffixed by their index). Used to type the cells at parse time: when the count is increased
+ * afterwards, the grid shows these columns typed as numbers, so their values must already be numbers.
+ */
+const getLimitSetsCsvFieldDef = (key: string): TabularField | undefined =>
+    LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS.find((field) => field.id === key) ??
+    LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.find(
+        (field) => key.startsWith(field.id) && /^\d+$/.test(key.slice(field.id.length))
+    );
 
 export interface LimitSetsTabularModificationFormProps {
     dataFetching?: boolean;
@@ -44,11 +56,9 @@ export function LimitSetsTabularModificationForm({
 }: Readonly<LimitSetsTabularModificationFormProps>) {
     const intl = useIntl();
     const language = intl.locale as GsLang;
-    const [isFetching, setIsFetching] = useState<boolean>(dataFetching);
     const [repeatableColumns, setRepeatableColumns] = useState<TabularField[]>([]);
-    const tableRef = useRef<UseFieldArrayReturn<FieldValues, string>>(null);
 
-    const { setValue, clearErrors, getValues, setError, trigger, isReadOnly } = useCustomFormContext();
+    const { setValue, clearErrors, setError, trigger, isReadOnly } = useCustomFormContext();
 
     const getTypeLabel = useCallback((type: string) => intl.formatMessage({ id: type }), [intl]);
 
@@ -69,12 +79,12 @@ export function LimitSetsTabularModificationForm({
         name: FieldConstants.TYPE,
     });
 
-    const [selectedFile, setSelectedFile] = useState<File | undefined>();
-    const [fileErrorMessage, setFileErrorMessage] = useState<string | undefined>();
+    // Only the displayed columns (unlike getLimitSetsCsvFieldDef)
+    const getFieldDef = useCallback((key: string) => csvColumns.find((field) => field.id === key), [csvColumns]);
 
     const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
         () => ({
-            dynamicTyping: true,
+            ...makeCsvParseConfig(getLimitSetsCsvFieldDef, language),
             transformHeader: (header) => {
                 // transform header to modification field
                 const transformedHeader = LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS.find(
@@ -82,7 +92,6 @@ export function LimitSetsTabularModificationForm({
                 )?.id;
                 return transformedHeader ?? header;
             },
-            transform: (value) => transformIfFrenchNumber(value, language),
         }),
         [intl, language]
     );
@@ -90,60 +99,14 @@ export function LimitSetsTabularModificationForm({
     const getDataFromCsvFile = useCallback(
         (results: ParseResult<Record<string, unknown>>, file: File) => {
             clearErrors(TabularFieldConstants.MODIFICATIONS_TABLE);
-            let requiredFieldNameInError: string = '';
-            let fieldTypeInError: string = '';
-            let expectedTypeForFieldInError: string = '';
-            let expectedValues: string[] | undefined;
-
-            let keyLabel: string = '';
-            // check if the csv contains an error
-            if (
-                results.data
-                    .flatMap((result) => Object.entries(result))
-                    .some(([key, value]) => {
-                        // Detection of repeatable fields
-                        const fieldDef = csvColumns?.find(
-                            (field) =>
-                                field.id === key ||
-                                (LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.includes(field) &&
-                                    key.startsWith(field.id))
-                        );
-                        if (fieldDef === undefined) {
-                            return false; // unknown column (e.g. beyond the temporary limits count): nothing to check
-                        }
-                        keyLabel = `${intl.formatMessage({ id: fieldDef.name ?? fieldDef.id })}${fieldDef.index ? ` ${fieldDef.index}` : ''}`;
-
-                        // check required fields are defined
-                        if (fieldDef.required && (value === undefined || value === null)) {
-                            requiredFieldNameInError = keyLabel;
-                            return true; // “yes, we found an error here” → break loop
-                        }
-
-                        // check the field types
-                        if (!isFieldTypeOk(value, fieldDef)) {
-                            fieldTypeInError = keyLabel;
-                            expectedTypeForFieldInError = fieldDef.type ?? '';
-                            expectedValues = fieldDef.options;
-                            return true; // “yes, we found an error here” → break loop
-                        }
-                        return false; // keep looking
-                    })
-            ) {
-                if (requiredFieldNameInError !== '') {
-                    setError(TabularFieldConstants.MODIFICATIONS_TABLE, {
-                        type: 'custom',
-                        message: intl.formatMessage({ id: 'FieldRequired' }, { requiredFieldNameInError }),
-                    });
-                } else if (fieldTypeInError !== '') {
-                    setFieldTypeError(
-                        fieldTypeInError,
-                        expectedTypeForFieldInError,
-                        TabularFieldConstants.MODIFICATIONS_TABLE,
-                        setError,
-                        intl,
-                        expectedValues
-                    );
-                }
+            const error = findFirstCsvError(results.data, {
+                getFieldDef,
+                checkRequired: true,
+                // unknown column (e.g. beyond the temporary limits count): nothing to check
+                skipCell: (_key, _value, fieldDef) => fieldDef === undefined,
+            });
+            if (error) {
+                applyCsvError(error, setError, intl);
             }
 
             setValue(TabularFieldConstants.CSV_FILENAME, file.name);
@@ -152,7 +115,7 @@ export function LimitSetsTabularModificationForm({
                 ...row,
             }));
         },
-        [clearErrors, csvColumns, intl, setError, setValue]
+        [clearErrors, getFieldDef, intl, setError, setValue]
     );
 
     const computeRepeatableColumns = useCallback(() => {
@@ -195,27 +158,24 @@ export function LimitSetsTabularModificationForm({
         return commentData;
     }, [intl, csvTranslatedColumns, language]);
 
-    const resetOnTypeChange = useCallback(() => {
-        setValue(TabularFieldConstants.CSV_FILENAME, undefined);
-        setSelectedFile(undefined);
-        setFileErrorMessage(undefined);
-        clearErrors(TabularFieldConstants.MODIFICATIONS_TABLE);
-        tableRef.current?.replace([]);
-    }, [clearErrors, setValue]);
+    const columnIds = useMemo(() => csvColumns.map((column) => column.id), [csvColumns]);
 
-    const csvFilename = getValues(TabularFieldConstants.CSV_FILENAME);
+    const {
+        tableRef,
+        selectedFile,
+        setSelectedFile,
+        fileErrorMessage,
+        setFileErrorMessage,
+        getRows,
+        resetCsv,
+        getTemplateData,
+        csvProps,
+        makeDefaultRowData,
+    } = useTabularCsv({ columnIds, commentLines, fileName: 'limitset_modification_template', language });
 
     useEffect(() => {
         computeRepeatableColumns();
     }, [computeRepeatableColumns]);
-
-    useEffect(() => {
-        setSelectedFile(csvFilename ? new File([], csvFilename) : undefined);
-    }, [csvFilename]);
-
-    useEffect(() => {
-        setIsFetching(dataFetching);
-    }, [dataFetching]);
 
     const equipmentTypeField = (
         <InputWithPopupConfirmation
@@ -226,8 +186,8 @@ export function LimitSetsTabularModificationForm({
             getOptionLabel={(option: string) => getTypeLabel(option)}
             size="small"
             formProps={{ variant: 'outlined' }}
-            shouldOpenPopup={() => hasNonEmptyRows(getValues(TabularFieldConstants.MODIFICATIONS_TABLE))}
-            onValueChange={resetOnTypeChange}
+            shouldOpenPopup={() => hasNonEmptyRows(getRows())}
+            onValueChange={resetCsv}
             message="changeTypeMessage"
             validateButtonLabel="button.changeType"
         />
@@ -260,34 +220,6 @@ export function LimitSetsTabularModificationForm({
             cellRenderer: DefaultCellRenderer,
         }),
         []
-    );
-
-    const makeDefaultRowData = useCallback(
-        () => ({
-            [FieldConstants.AG_GRID_ROW_UUID]: uuid4(),
-            ...Object.fromEntries(csvColumns.map((column) => [column.id, null])),
-        }),
-        [csvColumns]
-    );
-
-    const getTemplateData = useCallback(
-        () => [csvColumns.map((column) => column.id), ...commentLines],
-        [csvColumns, commentLines]
-    );
-
-    const getTableData = useCallback(() => {
-        const headers = csvColumns.map((column) => column.id);
-        const rows = (getValues(TabularFieldConstants.MODIFICATIONS_TABLE) ?? []) as Record<string, unknown>[];
-        return [...getTemplateData(), ...rows.map((row) => headers.map((id) => row[id] ?? ''))];
-    }, [csvColumns, getValues, getTemplateData]);
-
-    const csvProps = useMemo<CsvProps>(
-        () => ({
-            fileName: 'limitset_modification_template',
-            language,
-            getTableData,
-        }),
-        [language, getTableData]
     );
 
     return (
@@ -344,7 +276,7 @@ export function LimitSetsTabularModificationForm({
                                 selectedFile={selectedFile}
                                 onFileChange={setSelectedFile}
                                 onFileError={setFileErrorMessage}
-                                getTableData={() => getValues(TabularFieldConstants.MODIFICATIONS_TABLE)}
+                                getTableData={getRows}
                                 onReplace={(results, file) =>
                                     tableRef.current?.replace(getDataFromCsvFile(results, file))
                                 }
@@ -361,7 +293,7 @@ export function LimitSetsTabularModificationForm({
                             columnDefs={columnDefs}
                             defaultColDef={limitSetModificationsDefaultColDef}
                             makeDefaultRowData={makeDefaultRowData}
-                            loading={isFetching}
+                            loading={dataFetching}
                             pagination
                             rowSelection={{ mode: 'multiRow' }}
                             overrideLocales={AGGRID_LOCALES}
