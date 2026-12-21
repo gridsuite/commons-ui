@@ -282,14 +282,17 @@ export function NetworkModificationsTable({
         lastClickedRowId.current = null;
     }, [lastClickedRowId, table, rowStateResetKey]);
 
-    // the modification to expand may not be displayed yet, so it is expanded as soon as its row is
+    // the modification to expand may not be displayed yet, so it is expanded as soon as its row is.
+    // The request is kept until the row is seen expanded: rows can still show the previous tree when the request
+    // arrives, and the row is then expanded again once rebuilt (rows also change when a row is expanded)
     useEffect(() => {
         const rowToExpand = rows.find((row) => row.original.uuid === modificationUuidToExpandRef.current);
-        if (rowToExpand) {
+        if (rowToExpand?.getIsExpanded()) {
             modificationUuidToExpandRef.current = null;
-            rowToExpand.toggleExpanded(true);
+        } else {
+            rowToExpand?.toggleExpanded(true);
         }
-    }, [rows]);
+    }, [rows, modificationUuidToExpand]);
 
     useEffect(() => {
         if (highlightedModificationUuidRef.current && containerRef.current) {
