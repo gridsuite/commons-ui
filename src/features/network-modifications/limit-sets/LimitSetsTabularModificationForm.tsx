@@ -36,6 +36,17 @@ import {
     LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS,
 } from './limitSetsTabular.constants';
 
+/**
+ * Field definition of any column the CSV may contain, including the temporary limits beyond the count displayed
+ * (repeatable fields suffixed by their index). Used to type the cells at parse time: when the count is increased
+ * afterwards, the grid shows these columns typed as numbers, so their values must already be numbers.
+ */
+const getLimitSetsCsvFieldDef = (key: string): TabularField | undefined =>
+    LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS.find((field) => field.id === key) ??
+    LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.find(
+        (field) => key.startsWith(field.id) && /^\d+$/.test(key.slice(field.id.length))
+    );
+
 export interface LimitSetsTabularModificationFormProps {
     dataFetching?: boolean;
 }
@@ -68,20 +79,12 @@ export function LimitSetsTabularModificationForm({
         name: FieldConstants.TYPE,
     });
 
-    // Detection of repeatable fields
-    const getFieldDef = useCallback(
-        (key: string) =>
-            csvColumns.find(
-                (field) =>
-                    field.id === key ||
-                    (LIMIT_SETS_TABULAR_MODIFICATION_REPEATABLE_FIELDS.includes(field) && key.startsWith(field.id))
-            ),
-        [csvColumns]
-    );
+    // Only the displayed columns (unlike getLimitSetsCsvFieldDef)
+    const getFieldDef = useCallback((key: string) => csvColumns.find((field) => field.id === key), [csvColumns]);
 
     const parseConfig = useMemo<Partial<ParseConfig<Record<string, unknown>>>>(
         () => ({
-            ...makeCsvParseConfig(getFieldDef, language),
+            ...makeCsvParseConfig(getLimitSetsCsvFieldDef, language),
             transformHeader: (header) => {
                 // transform header to modification field
                 const transformedHeader = LIMIT_SETS_TABULAR_MODIFICATION_FIXED_FIELDS.find(
@@ -90,7 +93,7 @@ export function LimitSetsTabularModificationForm({
                 return transformedHeader ?? header;
             },
         }),
-        [getFieldDef, intl, language]
+        [intl, language]
     );
 
     const getDataFromCsvFile = useCallback(
