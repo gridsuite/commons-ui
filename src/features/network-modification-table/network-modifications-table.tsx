@@ -289,7 +289,7 @@ export function NetworkModificationsTable({
             modificationUuidToExpandRef.current = null;
             rowToExpand.toggleExpanded(true);
         }
-    }, [rows, modificationUuidToExpand]);
+    }, [rows]);
 
     useEffect(() => {
         if (highlightedModificationUuidRef.current && containerRef.current) {
