@@ -5,15 +5,14 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Box, Typography } from '@mui/material';
+import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { BrokenImage } from '@mui/icons-material';
 import { ReactNode, useMemo } from 'react';
 import { mergeSx, type SxStyle, type MuiStyles } from '../../utils/styles';
+import { EnvironmentChip } from '../side-bar/EnvironmentChip';
 
 // Logo size constants
-const LOGO_WIDTH = 32;
-const LOGO_HEIGHT = 32;
-const LOGO_WIDTH_DENSE = 26;
+const LOGO_FALLBACK_SIZE = 32; //SVGs without intrinsic dimensions
 const LOGO_HEIGHT_DENSE = 26;
 
 const getStyles = (dense: boolean = false) => {
@@ -21,15 +20,28 @@ const getStyles = (dense: boolean = false) => {
         container: {
             display: 'flex',
             alignItems: 'center',
+            position: 'relative',
         },
-        logo: (_theme) => ({
+        // the environment chip is absolutely positioned and overflows the container: reserve its space
+        environmentSpacing: {
+            marginRight: { xs: 2, lg: 3.5 },
+        },
+        logo: {
+            position: 'relative',
+            display: 'inline-flex',
             flexShrink: 0,
-            width: dense ? LOGO_WIDTH_DENSE : LOGO_WIDTH,
-            height: dense ? LOGO_HEIGHT_DENSE : LOGO_HEIGHT,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-        }),
+            // the logo can be narrower than the chip: don't let it truncate the label, and place it on the top right corner
+            '& > .MuiChip-root': {
+                width: 'max-content',
+                maxWidth: 'none',
+                left: '50%',
+                right: 'auto',
+                transform: 'translateY(-58%)',
+            },
+            ...(dense
+                ? { '& > svg': { width: 'auto', height: LOGO_HEIGHT_DENSE } }
+                : { '& > svg:not([width])': { width: LOGO_FALLBACK_SIZE, height: LOGO_FALLBACK_SIZE } }),
+        },
         title: (theme) => ({
             marginLeft: theme.spacing(dense ? 0.5 : 1),
             display: { xs: 'none', lg: 'block' },
@@ -46,6 +58,7 @@ const getStyles = (dense: boolean = false) => {
 export interface GridLogoProps extends Omit<LogoTextProps, 'style'> {
     appLogo: ReactNode;
     dense?: boolean;
+    environment: string;
 }
 
 export function LogoText({ appName, appColor, style, onClick, dense = false }: Readonly<Partial<LogoTextProps>>) {
@@ -58,12 +71,32 @@ export function LogoText({ appName, appColor, style, onClick, dense = false }: R
     );
 }
 
-export function GridLogo({ appLogo, appName, appColor, onClick, dense = false }: Readonly<Partial<GridLogoProps>>) {
+export function GridLogo({
+    appLogo,
+    appName,
+    appColor,
+    onClick,
+    environment,
+    dense = false,
+}: Readonly<Partial<GridLogoProps> & Pick<GridLogoProps, 'environment'>>) {
     const styles = useMemo(() => getStyles(dense), [dense]);
+    const isLargeScreen = useMediaQuery((theme: Theme) => theme.breakpoints.up('lg'));
+
     return (
-        <Box sx={mergeSx(styles.container, onClick && styles.clickable)} onClick={onClick}>
-            <Box sx={styles.logo}>{appLogo || <BrokenImage />}</Box>
+        <Box
+            sx={mergeSx(
+                styles.container,
+                environment ? styles.environmentSpacing : undefined,
+                onClick && styles.clickable
+            )}
+            onClick={onClick}
+        >
+            <Box sx={styles.logo}>
+                {appLogo || <BrokenImage />}
+                {!isLargeScreen && <EnvironmentChip environment={environment} variant="minimized" />}
+            </Box>
             <LogoText appName={appName} appColor={appColor} style={styles.title} dense={dense} />
+            {isLargeScreen && <EnvironmentChip environment={environment} variant="expanded" />}
         </Box>
     );
 }
