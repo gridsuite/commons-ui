@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { FieldValues, UseFieldArrayReturn, useFormState, useWatch } from 'react-hook-form';
-import { Alert, alpha, Grid, Stack, useTheme } from '@mui/material';
+import { alpha, Grid, Stack, useTheme } from '@mui/material';
 import { ColDef, GridApi, RowClassRules, ValueParserParams } from 'ag-grid-community';
 import { v4 as uuid4 } from 'uuid';
 import type { UUID } from 'node:crypto';
@@ -28,7 +28,7 @@ import { ModifyElementSelection } from '../../../ui/dialogs/modifyElementSelecti
 import { exportFilter } from '../../../../services/study';
 import { EquipmentType } from '../../../../utils/types/equipmentType';
 import { FILTER_EQUIPMENTS_ATTRIBUTES } from './ExplicitNamingFilterConstants';
-import { LANG_SYSTEM, snackWithFallback } from '../../../../utils';
+import { getLanguageFromLocale, snackWithFallback } from '../../../../utils';
 import { CsvDownloadButton, CsvPicker, useCustomFormContext } from '../../../ui';
 
 function getDuplicatedEquipmentIds(rows: { [FieldConstants.EQUIPMENT_ID]?: string | null }[] = []) {
@@ -113,9 +113,10 @@ export function ExplicitNamingFilterForm({
     isEditing,
 }: Readonly<ExplicitNamingFilterFormProps>) {
     const intl = useIntl();
+    const language = getLanguageFromLocale(intl.locale);
     const { snackError } = useSnackMessage();
 
-    const { getValues, setValue, isDeveloperMode, language } = useCustomFormContext();
+    const { getValues, setValue, isDeveloperMode } = useCustomFormContext();
     const { isSubmitted, submitCount } = useFormState();
 
     const watchEquipmentType = useWatch({
@@ -330,7 +331,7 @@ export function ExplicitNamingFilterForm({
                             <CsvPicker<Record<string, string>>
                                 label="UploadCSV"
                                 requiredColumns={csvFileHeaders}
-                                language={language ?? LANG_SYSTEM}
+                                language={language}
                                 selectedFile={selectedFile}
                                 onFileChange={setSelectedFile}
                                 onFileError={setFileErrorMessage}
@@ -340,11 +341,6 @@ export function ExplicitNamingFilterForm({
                             />
                         </Grid>
                     </Grid>
-                    {fileErrorMessage && (
-                        <Grid>
-                            <Alert severity="error">{fileErrorMessage}</Alert>
-                        </Grid>
-                    )}
                     <Grid sx={{ flexGrow: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
                         <CustomAgGridTable
                             ref={tableRef}
@@ -376,6 +372,7 @@ export function ExplicitNamingFilterForm({
                                 language,
                                 getTableData,
                             }}
+                            fileErrorMessage={fileErrorMessage}
                         />
                     </Grid>
                 </>
