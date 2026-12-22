@@ -153,6 +153,17 @@ export const businessErrorsFr = {
     'actions.invalidContingencyListPayload': 'Le contenu de la liste de contingences est invalide.',
     'actions.networkNotFound': 'Réseau non trouvé.',
     'studyConfig.element.notFound': "L'élément {element} avec l'id : {elementId} est introuvable",
+    'studyConfig.spreadsheetConfig.notFound': 'La configuration de tableur {elementId} est introuvable.',
+    'studyConfig.spreadsheetConfigCollection.notFound':
+        'La collection de configurations de tableur {elementId} est introuvable.',
+    'studyConfig.spreadsheetColumn.notFound': 'La colonne de tableur {elementId} est introuvable.',
+    'studyConfig.spreadsheetConfigInCollection.notFound':
+        'La configuration de tableur {elementId} est introuvable dans la collection {collectionId}.',
+    'studyConfig.workspacesConfig.notFound': "La configuration d'espaces de travail {elementId} est introuvable.",
+    'studyConfig.workspace.notFound': "L'espace de travail {elementId} est introuvable.",
+    'studyConfig.panel.notFound': 'Le panneau {elementId} est introuvable.',
+    'studyConfig.networkVisualizationParam.notFound':
+        'Les paramètres de visualisation réseau {elementId} sont introuvables.',
     'studyConfig.wrongSpreadsheetConfigOrder':
         'Le nouvel ordre doit contenir exactement les mêmes configurations que la collection',
     'studyConfig.failToReadConfig':
