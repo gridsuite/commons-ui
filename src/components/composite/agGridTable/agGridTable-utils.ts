@@ -6,6 +6,8 @@
  */
 
 import type { ReactNode } from 'react';
+import type { FieldValues } from 'react-hook-form';
+import { FieldConstants } from '../../../utils';
 
 export interface CsvProps {
     fileName: string;
@@ -14,3 +16,8 @@ export interface CsvProps {
     extraButtons?: ReactNode;
     hasTableData?: boolean;
 }
+
+export const findRowIndexByUuid = (rows: FieldValues[] | undefined, rowData: FieldValues | undefined) =>
+    (rows ?? []).findIndex(
+        (row) => row[FieldConstants.AG_GRID_ROW_UUID] === rowData?.[FieldConstants.AG_GRID_ROW_UUID]
+    );
