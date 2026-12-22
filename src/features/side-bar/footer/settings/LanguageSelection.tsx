@@ -26,7 +26,7 @@ export function LanguageSelection({
     };
 
     return (
-        <CustomMenuItem sx={submenuFooterStyle.subMenuChildren} onClick={onClick}>
+        <CustomMenuItem sx={submenuFooterStyle.subMenuChildren} onClick={onClick} closeOnClick={false}>
             <FormattedMessage id={`top-bar/language/${language}`} />
             <Done color="info" sx={{ ml: 1, visibility: isSelectedLanguage ? 'initial' : 'hidden' }} />
         </CustomMenuItem>

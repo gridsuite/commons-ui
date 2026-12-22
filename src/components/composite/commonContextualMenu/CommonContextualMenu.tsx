@@ -7,24 +7,16 @@
 
 import { ReactNode, useCallback } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Divider, ListItemIcon, ListItemText, Menu, MenuProps, styled } from '@mui/material';
-import { CustomMenuItem, CustomNestedMenuItem } from '../../ui/menus';
+import { Divider, ListItemIcon, ListItemText } from '@mui/material';
+import { BaseUiMenu, CustomMenuItem, type BaseUiMenuProps, CustomNestedMenuItem } from '../../ui/menus';
+import { mergeSx } from '../../../utils/styles';
 import type { MuiStyles } from '../../../utils/styles';
 
-const StyledMenu = styled((props: MenuProps) => <Menu elevation={0} {...props} />)({
-    '.MuiMenu-paper': {
+const styles = {
+    menu: {
         border: '1px solid #d3d4d5',
     },
-});
-
-const styles = {
     nestedItem: {
-        '.MuiMenuItem-root, .MuiTypography-root': {
-            paddingLeft: 0.5,
-        },
-        '.MuiMenuItem-root, .MuiSvgIcon-root': {
-            marginTop: '2px',
-        },
         paddingLeft: 2,
     },
 } as const satisfies MuiStyles;
@@ -42,12 +34,17 @@ export type MenuItemType =
           subMenuItems?: MenuItemType[];
       };
 
-export interface CommonContextualMenuProps extends MenuProps {
+export interface CommonContextualMenuProps extends Omit<BaseUiMenuProps, 'children'> {
     menuItems?: MenuItemType[];
     defaultIcon?: ReactNode;
 }
 
-export function CommonContextualMenu({ menuItems, defaultIcon, ...menuProps }: Readonly<CommonContextualMenuProps>) {
+export function CommonContextualMenu({
+    menuItems,
+    defaultIcon,
+    sx,
+    ...menuProps
+}: Readonly<CommonContextualMenuProps>) {
     const intl = useIntl();
 
     const renderMenuItems = useCallback(
@@ -88,8 +85,8 @@ export function CommonContextualMenu({ menuItems, defaultIcon, ...menuProps }: R
     );
 
     return (
-        <StyledMenu keepMounted {...menuProps}>
+        <BaseUiMenu {...menuProps} sx={mergeSx(styles.menu, sx)}>
             {renderMenuItems(menuItems)}
-        </StyledMenu>
+        </BaseUiMenu>
     );
 }

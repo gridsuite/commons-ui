@@ -5,17 +5,18 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Box, Divider, MenuItem } from '@mui/material';
+import { Box, Divider } from '@mui/material';
 import { Person } from '@mui/icons-material';
 import { UserProfile } from 'oidc-client-ts';
+import { CustomMenuItem } from '../../../../components';
 
 export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfile }>) {
     return (
         <>
-            <MenuItem
+            <CustomMenuItem
                 sx={{
                     px: 1.5,
-                    '&.Mui-disabled': {
+                    '&.Mui-disabled, &[data-disabled]': {
                         opacity: 1,
                     },
                 }}
@@ -31,7 +32,7 @@ export function ProfileInfos({ userProfile }: Readonly<{ userProfile?: UserProfi
                     {userProfile?.name} <br />
                     <Box component="span">{userProfile?.email}</Box>
                 </Box>
-            </MenuItem>
+            </CustomMenuItem>
             <Divider />
         </>
     );
