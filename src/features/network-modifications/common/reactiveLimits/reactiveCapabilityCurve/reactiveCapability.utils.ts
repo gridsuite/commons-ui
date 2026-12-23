@@ -95,6 +95,7 @@ function ifOneFieldThenAllFields(values: ReactiveCapabilityCurve, context: TestC
 export const getReactiveCapabilityCurveValidationSchemaArray = (positiveAndNegativePExist = false) =>
     array()
         .nullable()
+        .of(getCreationRowSchema(false))
         .when([FieldConstants.REACTIVE_CAPABILITY_CURVE_CHOICE], {
             is: 'CURVE',
             then: (schema) => {
