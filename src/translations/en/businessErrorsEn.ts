@@ -147,15 +147,6 @@ export const businessErrorsEn = {
     'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
     'actions.networkNotFound': 'Network not found.',
     'studyConfig.element.notFound': 'Element {element} with id: {elementId} not found',
-    'studyConfig.spreadsheetConfig.notFound': 'Spreadsheet configuration {elementId} not found.',
-    'studyConfig.spreadsheetConfigCollection.notFound': 'Spreadsheet configuration collection {elementId} not found.',
-    'studyConfig.spreadsheetColumn.notFound': 'Spreadsheet column {elementId} not found.',
-    'studyConfig.spreadsheetConfigInCollection.notFound':
-        'Spreadsheet configuration {elementId} not found in collection {collectionId}.',
-    'studyConfig.workspacesConfig.notFound': 'Workspaces configuration {elementId} not found.',
-    'studyConfig.workspace.notFound': 'Workspace {elementId} not found.',
-    'studyConfig.panel.notFound': 'Panel {elementId} not found.',
-    'studyConfig.networkVisualizationParam.notFound': 'Network visualization parameters {elementId} not found.',
     'studyConfig.wrongSpreadsheetConfigOrder': 'New order must contain exactly the same configs as the collection',
     'studyConfig.failToReadConfig':
         'Failed to read the configuration of the element of type {type} in the study: {message}',
