@@ -31,6 +31,30 @@ export const getTapSideLabel = (twt: any, tap: any, intl: IntlShape) => {
     return null;
 };
 
+export const parseTapChangerImportRow = (
+    row: Record<string, string>,
+    intl: IntlShape,
+    isPhaseTapChanger = false
+): Record<string, number> => {
+    const fields: { field: string; messageId: string; defaultValue: number }[] = [
+        { field: FieldConstants.STEPS_RESISTANCE, messageId: 'ImportFileResistance', defaultValue: 0 },
+        { field: FieldConstants.STEPS_REACTANCE, messageId: 'ImportFileReactance', defaultValue: 0 },
+        { field: FieldConstants.STEPS_CONDUCTANCE, messageId: 'ImportFileConductance', defaultValue: 0 },
+        { field: FieldConstants.STEPS_SUSCEPTANCE, messageId: 'ImportFileSusceptance', defaultValue: 0 },
+        { field: FieldConstants.STEPS_RATIO, messageId: 'Ratio', defaultValue: 1 },
+    ];
+    if (isPhaseTapChanger) {
+        fields.push({ field: FieldConstants.STEPS_ALPHA, messageId: 'ImportFileAlpha', defaultValue: 1 });
+    }
+
+    return Object.fromEntries(
+        fields.map(({ field, messageId, defaultValue }) => {
+            const parsedValue = Number.parseFloat(row[intl.formatMessage({ id: messageId })]);
+            return [field, Number.isNaN(parsedValue) ? defaultValue : parsedValue];
+        })
+    );
+};
+
 const STEP_DATA_FIELDS = [
     FieldConstants.STEPS_TAP,
     FieldConstants.STEPS_RESISTANCE,

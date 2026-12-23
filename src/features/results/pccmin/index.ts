@@ -9,3 +9,4 @@ export * from './pcc-min-result-table';
 export * from './pcc-min-result-view';
 export * from './pcc-min-result.type';
 export * from './pcc-min-result-constants';
+export * from './pcc-min-result-util';
