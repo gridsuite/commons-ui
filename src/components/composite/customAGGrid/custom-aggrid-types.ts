@@ -76,7 +76,7 @@ export type ColumnFilterConfig = Record<string, FilterConfig[]>;
 export type TableColumnFilter = Record<string, ColumnFilterConfig>;
 
 export type FilterParams = {
-    type: TableType;
+    type: string;
     tab: string;
     dataType?: string;
     comparators?: string[];
