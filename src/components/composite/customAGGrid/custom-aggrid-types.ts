@@ -37,6 +37,7 @@ export enum FilterTextComparators {
     STARTS_WITH = 'startsWith',
     IS_EMPTY = 'blank',
     IS_NOT_EMPTY = 'notBlank',
+    DOES_NOT_CONTAIN = 'notContains',
 }
 
 export enum FilterNumberComparators {
@@ -44,7 +45,20 @@ export enum FilterNumberComparators {
     NOT_EQUAL = 'notEqual',
     LESS_THAN_OR_EQUAL = 'lessThanOrEqual',
     GREATER_THAN_OR_EQUAL = 'greaterThanOrEqual',
+    BETWEEN = 'between',
+    NOT_IN = 'notIn',
 }
+
+export type FilterRange = { min: string; max: string };
+
+export const isRangeComparator = (type: string) =>
+    type === FilterNumberComparators.BETWEEN || type === FilterNumberComparators.NOT_IN;
+
+export const isFilterRange = (value: unknown): value is FilterRange =>
+    typeof value === 'object' && value !== null && 'min' in value && 'max' in value;
+
+// a range filter is only active once both bounds are filled
+export const isIncompleteRange = (value: unknown) => isFilterRange(value) && (!value.min || !value.max);
 
 export enum UndisplayedFilterNumberComparators {
     GREATER_THAN = 'greaterThan',
