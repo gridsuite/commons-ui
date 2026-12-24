@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { MouseEvent, PropsWithChildren, ReactNode, useMemo, useState } from 'react';
+import { MouseEvent, PropsWithChildren, ReactNode, useEffect, useMemo, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 import {
     AppBar,
@@ -51,6 +51,7 @@ import { type Metadata } from '../../utils/types/metadata';
 import { DARK_THEME, type GsTheme, LIGHT_THEME, type MuiStyles } from '../../utils/styles';
 import { type GsLang, LANG_ENGLISH, LANG_FRENCH, LANG_SYSTEM } from '../../utils/langs';
 import { DevModeBanner } from './DevModeBanner';
+import { Environment, fetchEnv } from '../../services';
 
 const getStyles = (dense: boolean = false) => {
     return {
@@ -167,7 +168,7 @@ function abbreviationFromUserName(name: string) {
     return tab[0] + tab[tab.length - 1];
 }
 
-export type TopBarProps = Omit<GridLogoProps, 'onClick'> &
+export type TopBarProps = Omit<GridLogoProps, 'onClick' | 'environment'> &
     Omit<LogoutProps, 'disabled'> &
     Omit<AboutDialogProps, 'open' | 'onClose'> & {
         onLogoClick: GridLogoProps['onClick'];
@@ -225,6 +226,12 @@ export function TopBar({
         setFalse: closeUserSettingsDialog,
         setTrue: openUserSettingsDialog,
     } = useStateBoolean(false);
+
+    const [environment, setEnvironment] = useState<Environment | ''>('');
+
+    useEffect(() => {
+        fetchEnv().then((env) => setEnvironment(env?.environment ?? ''));
+    }, []);
 
     const handleToggleSettingsMenu = (event: MouseEvent) => {
         setAnchorElSettingsMenu(event.currentTarget);
@@ -289,8 +296,17 @@ export function TopBar({
     };
 
     const logoClickable = useMemo(
-        () => <GridLogo onClick={onLogoClick} appLogo={appLogo} appName={appName} appColor={appColor} dense={dense} />,
-        [onLogoClick, appLogo, appName, appColor, dense]
+        () => (
+            <GridLogo
+                onClick={onLogoClick}
+                appLogo={appLogo}
+                appName={appName}
+                appColor={appColor}
+                dense={dense}
+                environment={environment}
+            />
+        ),
+        [onLogoClick, appLogo, appName, appColor, dense, environment]
     );
 
     return (
