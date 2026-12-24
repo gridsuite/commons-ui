@@ -13,8 +13,8 @@ import * as yup from 'yup';
 import {
     getAdvancedLoadFlowParametersFormSchema,
     getCommonLoadFlowParametersFormSchema,
-    mapLimitReductions,
-    setLimitReductions,
+    mapLimitScalings,
+    setLimitScalings,
     splitCommonParameters,
     TAB_FIELDS,
     TAB_VALUES,
@@ -25,15 +25,15 @@ import {
     COMMON_PARAMETERS,
     PROVIDER,
     SPECIFIC_PARAMETERS,
-    toFormValuesLimitReductions,
+    toFormValuesLimitScalings,
     VERSION_PARAMETER,
 } from '../common';
 import {
-    getLimitReductionsFormSchema,
-    ILimitReductionsByVoltageLevel,
-    LIMIT_REDUCTIONS_FORM,
-} from '../common/limitreductions/columns-definitions';
-import { PARAM_LIMIT_REDUCTION, PARAM_PROVIDER_OPENLOADFLOW } from './constants';
+    getLimitScalingsFormSchema,
+    ILimitScalingsByVoltageLevel,
+    LIMIT_SCALINGS_FORM,
+} from '../common/limitscalings/columns-definitions';
+import { PARAM_LIMIT_SCALING, PARAM_PROVIDER_OPENLOADFLOW } from './constants';
 import { DESCRIPTION, NAME } from '../../../components/ui';
 import { updateParametersElement } from '../common/update-parameters-element';
 import {
@@ -67,7 +67,7 @@ export interface UseLoadFlowParametersFormReturn {
     tabIndexesWithError: TabValues[];
     formattedProviders: { id: string; label: string }[];
     specificParametersDescriptionForProvider: SpecificParameterInfos[];
-    defaultLimitReductions: ILimitReductionsByVoltageLevel[];
+    defaultLimitScalings: ILimitScalingsByVoltageLevel[];
     toLoadFlowFormValues: (_params: LoadFlowParametersInfos) => any;
     formatNewParams: (formData: Record<string, any>) => LoadFlowParametersInfos;
     params: LoadFlowParametersInfos | null;
@@ -86,9 +86,8 @@ export const useLoadFlowParametersForm = (
     name: string | null,
     description: string | null
 ): UseLoadFlowParametersFormReturn => {
-    const { providers, params, updateParameters, specificParamsDescription, defaultLimitReductions } =
-        parametersBackend;
-    const [limitReductionNumber, setLimitReductionNumber] = useState(0);
+    const { providers, params, updateParameters, specificParamsDescription, defaultLimitScalings } = parametersBackend;
+    const [limitScalingNumber, setLimitScalingNumber] = useState(0);
     const [specificParametersDescriptionForProvider, setSpecificParametersDescriptionForProvider] = useState<
         SpecificParameterInfos[]
     >(() => (params?.provider && specificParamsDescription?.[params.provider]) || NO_SPECIFIC_PARAMETERS);
@@ -98,24 +97,24 @@ export const useLoadFlowParametersForm = (
         return yup
             .object({
                 [PROVIDER]: yup.string().required(),
-                [PARAM_LIMIT_REDUCTION]: yup.number().nullable(),
+                [PARAM_LIMIT_SCALING]: yup.number().nullable(),
                 ...getCommonLoadFlowParametersFormSchema().fields,
                 ...getAdvancedLoadFlowParametersFormSchema().fields,
-                ...getLimitReductionsFormSchema(limitReductionNumber).fields,
+                ...getLimitScalingsFormSchema(limitScalingNumber).fields,
                 ...getSpecificParametersFormSchema(specificParametersDescriptionForProvider).fields,
             })
             .concat(getNameElementEditorSchema(name));
-    }, [name, limitReductionNumber, specificParametersDescriptionForProvider]);
+    }, [name, limitScalingNumber, specificParametersDescriptionForProvider]);
 
     const formMethods = useForm({
         defaultValues: {
             ...getNameElementEditorEmptyFormData(name, description),
             [PROVIDER]: null,
-            [PARAM_LIMIT_REDUCTION]: null,
+            [PARAM_LIMIT_SCALING]: null,
             [COMMON_PARAMETERS]: {},
             [ADVANCED_PARAMETERS]: {},
             [SPECIFIC_PARAMETERS]: {},
-            [LIMIT_REDUCTIONS_FORM]: [],
+            [LIMIT_SCALINGS_FORM]: [],
         },
         resolver: yupResolver(formSchema as unknown as yup.ObjectSchema<any>),
     });
@@ -124,17 +123,17 @@ export const useLoadFlowParametersForm = (
     const watchProvider = watch(PROVIDER);
 
     const currentProvider = watchProvider ?? params?.provider;
-    const defaultLimitReductionNumber = defaultLimitReductions?.at(0)?.temporaryLimitReductions?.length ?? 0;
+    const defaultLimitScalingNumber = defaultLimitScalings?.at(0)?.temporaryLimitReductions?.length ?? 0;
 
-    // The form schema depends on the provider, so must sync limitReductionNumber and specificParametersDescriptionForProvider
+    // The form schema depends on the provider, so must sync limitScalingNumber and specificParametersDescriptionForProvider
     // to recompute the above yup schema => using effect has a limit, i.e. cycle dependence: schema -> watch -> recompute state > schema
     // Should build schema directly based on form value, for example, by using lazy
     useEffect(() => {
-        setLimitReductionNumber(currentProvider === PARAM_PROVIDER_OPENLOADFLOW ? defaultLimitReductionNumber : 0);
+        setLimitScalingNumber(currentProvider === PARAM_PROVIDER_OPENLOADFLOW ? defaultLimitScalingNumber : 0);
         setSpecificParametersDescriptionForProvider(
             (currentProvider && specificParamsDescription?.[currentProvider]) || NO_SPECIFIC_PARAMETERS
         );
-    }, [currentProvider, defaultLimitReductionNumber, specificParamsDescription]);
+    }, [currentProvider, defaultLimitScalingNumber, specificParamsDescription]);
 
     const toLimitReduction = useCallback((provider: string, limitReduction: number) => {
         if (provider === PARAM_PROVIDER_OPENLOADFLOW) {
@@ -144,24 +143,24 @@ export const useLoadFlowParametersForm = (
         return limitReduction;
     }, []);
 
-    const toLimitReductions = useCallback(
+    const toLimitScalings = useCallback(
         (provider: string, formLimits: Record<string, any>[]) => {
             if (provider === PARAM_PROVIDER_OPENLOADFLOW) {
                 if (formLimits?.length === 0) {
                     return [];
                 }
                 if (!params?.limitReductions) {
-                    return defaultLimitReductions.map((vlLimits, indexVl) =>
-                        mapLimitReductions(vlLimits, formLimits, indexVl)
+                    return defaultLimitScalings.map((vlLimits, indexVl) =>
+                        mapLimitScalings(vlLimits, formLimits, indexVl)
                     );
                 }
                 return params?.limitReductions.map((vlLimits, indexVl) =>
-                    mapLimitReductions(vlLimits, formLimits, indexVl)
+                    mapLimitScalings(vlLimits, formLimits, indexVl)
                 );
             }
             return null;
         },
-        [defaultLimitReductions, params?.limitReductions]
+        [defaultLimitScalings, params?.limitReductions]
     );
 
     const formatNewParams = useCallback(
@@ -171,7 +170,7 @@ export const useLoadFlowParametersForm = (
             );
             return {
                 provider: formData[PROVIDER],
-                limitReduction: toLimitReduction(formData[PROVIDER], formData[PARAM_LIMIT_REDUCTION]),
+                limitReduction: toLimitReduction(formData[PROVIDER], formData[PARAM_LIMIT_SCALING]),
                 commonParameters: {
                     [VERSION_PARAMETER]: formData[COMMON_PARAMETERS][VERSION_PARAMETER], // PowSyBl requires that "version" appears first
                     ...formData[COMMON_PARAMETERS],
@@ -186,10 +185,10 @@ export const useLoadFlowParametersForm = (
                       }
                     : {},
 
-                limitReductions: toLimitReductions(formData[PROVIDER], formData[LIMIT_REDUCTIONS_FORM]),
+                limitReductions: toLimitScalings(formData[PROVIDER], formData[LIMIT_SCALINGS_FORM]),
             };
         },
-        [specificParametersDescriptionForProvider, toLimitReduction, toLimitReductions]
+        [specificParametersDescriptionForProvider, toLimitReduction, toLimitScalings]
     );
 
     const toLoadFlowFormValues = useCallback(
@@ -202,7 +201,7 @@ export const useLoadFlowParametersForm = (
 
             return {
                 [PROVIDER]: _params.provider,
-                [PARAM_LIMIT_REDUCTION]: _params.limitReduction,
+                [PARAM_LIMIT_SCALING]: _params.limitReduction,
                 [COMMON_PARAMETERS]: {
                     ...commonParams,
                 },
@@ -212,7 +211,7 @@ export const useLoadFlowParametersForm = (
                 [SPECIFIC_PARAMETERS]: {
                     ...formatSpecificParameters(specificParametersDesc, specificParameters),
                 },
-                [LIMIT_REDUCTIONS_FORM]: toFormValuesLimitReductions(_params.limitReductions)[LIMIT_REDUCTIONS_FORM],
+                [LIMIT_SCALINGS_FORM]: toFormValuesLimitScalings(_params.limitReductions)[LIMIT_SCALINGS_FORM],
             };
         },
         [specificParamsDescription]
@@ -285,15 +284,15 @@ export const useLoadFlowParametersForm = (
                 params?.specificParametersPerProvider,
                 formMethods
             );
-            setLimitReductions(
+            setLimitScalings(
                 nextProvider,
-                defaultLimitReductions,
+                defaultLimitScalings,
                 params?.limitReductions ?? null,
                 params?.limitReduction ?? null,
                 formMethods
             );
         },
-        [defaultLimitReductions, formMethods, specificParamsDescription, params]
+        [defaultLimitScalings, formMethods, specificParamsDescription, params]
     );
 
     return {
@@ -304,7 +303,7 @@ export const useLoadFlowParametersForm = (
         tabIndexesWithError,
         formattedProviders,
         specificParametersDescriptionForProvider,
-        defaultLimitReductions,
+        defaultLimitScalings,
         toLoadFlowFormValues,
         formatNewParams,
         params,
