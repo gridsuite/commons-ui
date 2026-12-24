@@ -146,4 +146,19 @@ export const businessErrorsEn = {
     'actions.contingencyListNotFound': 'Contingency list not found.',
     'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
     'actions.networkNotFound': 'Network not found.',
+    'studyConfig.networkVisualizationParam.notFound':
+        'NetworkVisualization parameter not found with id: {parametersId}',
+    'studyConfig.panel.notFound': 'Panel not found with id: {panelId}',
+    'studyConfig.spreadsheetConfigCollection.notFound':
+        'Spreadsheet config collection not found with id: {spreadsheetConfigId}',
+    'studyConfig.spreadsheetConfig.notFound': 'Spreadsheet config not found with id: {spreadsheetConfigId}',
+    'studyConfig.spreadsheetConfig.notFoundInCollection': 'Spreadsheet configuration not found in collection',
+    'studyConfig.spreadsheetColumn.notFound': 'Spreadsheet column not found with id: {columnId}',
+    'studyConfig.workspacesConfig.notFound': 'Workspaces config not found with id: {workspacesConfigId}',
+    'studyConfig.workspaces.notFound': 'Workspaces not found with id: {workspacesId}',
+    'studyConfig.wrongSpreadsheetConfigOrder': 'New order must contain exactly the same configs as the collection',
+    'studyConfig.failToReadConfig':
+        'Failed to read the configuration of the element of type {type} in the study: {message}',
+    'studyConfig.panelIsNoTNadPanel': 'Panel {panelId} is not a zone nodal image panel',
+    'studyConfig.unknownDiagramLayout': 'Layout of type {type} is not a layout known by Gridsuite',
 };
