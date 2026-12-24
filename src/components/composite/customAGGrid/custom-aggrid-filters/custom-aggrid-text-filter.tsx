@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import React, { useMemo } from 'react';
-import { Grid, IconButton, InputAdornment, Stack, TextField } from '@mui/material';
+import { Grid, IconButton, InputAdornment, Stack, SxProps, TextField, Theme } from '@mui/material';
 import { Clear as ClearIcon } from '@mui/icons-material';
 import { useIntl } from 'react-intl';
 import { mergeSx, MuiStyles } from '../../../../utils';
@@ -30,9 +30,11 @@ const styles = {
 interface CustomAggridTextFilterProps {
     value: unknown;
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-    onClear: () => void;
+    onClear?: () => void;
     isNumberInput: boolean;
     decimalAfterDot: number;
+    placeholder?: string;
+    sx?: SxProps<Theme>;
 }
 
 export function CustomAggridTextFilter({
@@ -41,6 +43,8 @@ export function CustomAggridTextFilter({
     onClear,
     isNumberInput,
     decimalAfterDot = 0,
+    sx,
+    placeholder,
 }: CustomAggridTextFilterProps) {
     const intl = useIntl();
 
@@ -58,19 +62,18 @@ export function CustomAggridTextFilter({
                     fullWidth
                     value={value || ''}
                     onChange={onChange}
-                    placeholder={intl.formatMessage({
-                        id: 'filter.filterOoo',
-                    })}
-                    sx={mergeSx(styles.input, isNumberInput ? styles.noArrows : undefined)}
+                    placeholder={placeholder ?? intl.formatMessage({ id: 'filter.filterOoo' })}
+                    sx={mergeSx(styles.input, isNumberInput ? styles.noArrows : undefined, sx)}
                     slotProps={{
                         input: {
-                            endAdornment: value ? (
-                                <InputAdornment position="end">
-                                    <IconButton aria-label="clear filter" onClick={onClear} edge="end" size="small">
-                                        <ClearIcon />
-                                    </IconButton>
-                                </InputAdornment>
-                            ) : null,
+                            endAdornment:
+                                value && onClear ? (
+                                    <InputAdornment position="end">
+                                        <IconButton aria-label="clear filter" onClick={onClear} edge="end" size="small">
+                                            <ClearIcon />
+                                        </IconButton>
+                                    </InputAdornment>
+                                ) : null,
                         },
 
                         htmlInput: {

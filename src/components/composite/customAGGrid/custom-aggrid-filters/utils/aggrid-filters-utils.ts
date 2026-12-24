@@ -68,9 +68,13 @@ const formatCustomFiltersForAgGrid = (filters: FilterConfig[]): FilterModel => {
             let operator = 'OR';
             if (
                 groupFilters.length === 2 &&
-                groupFilters.every((f) => f?.originalType === FilterNumberComparators.EQUALS)
+                groupFilters.every(
+                    (f) =>
+                        f?.originalType === FilterNumberComparators.EQUALS ||
+                        f?.originalType === FilterNumberComparators.BETWEEN
+                )
             ) {
-                operator = 'AND'; // For EQUALS with tolerance
+                operator = 'AND'; // For EQUALS with tolerance and BETWEEN
             }
 
             // Create a combined filter model with 'OR' for all conditions
