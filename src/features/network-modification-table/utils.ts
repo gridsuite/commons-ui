@@ -257,23 +257,18 @@ type InheritedFromShared = Pick<BasicComposedModificationMetadata, 'parentShared
 // points to. Both become sub modifications, the content of a shared composite standing right under its reference.
 export function formatToComposedModification(
     modifications: NetworkModificationMetadata[],
-    parentCompositeUuid?: UUID,
     inheritedFromShared: InheritedFromShared = {}
 ): ComposedModificationMetadata[] {
     return modifications.map(({ modificationsInfos, referencedInfos, ...modification }) => {
         let subModifications: ComposedModificationMetadata[] = [];
         if (isCompositeModification(modification)) {
-            subModifications = formatToComposedModification(
-                modificationsInfos ?? [],
-                modification.uuid,
-                inheritedFromShared
-            );
+            subModifications = formatToComposedModification(modificationsInfos ?? [], inheritedFromShared);
         } else if (isReferenceModification(modification) && referencedInfos) {
             // a shared modification that is not a composite shows as the only sub modification of its reference
             const sharedContent = isCompositeModification(referencedInfos)
                 ? (referencedInfos.modificationsInfos ?? [])
                 : [referencedInfos];
-            subModifications = formatToComposedModification(sharedContent, modification.referencedId, {
+            subModifications = formatToComposedModification(sharedContent, {
                 parentSharedUuid: modification.referencedId,
                 childFromReadOnlyShared:
                     !!inheritedFromShared.childFromReadOnlyShared || isSharedModificationReadOnly(modification),
@@ -282,7 +277,6 @@ export function formatToComposedModification(
         return {
             ...modification,
             subModifications,
-            parentCompositeUuid,
             ...inheritedFromShared,
             rowKey: crypto.randomUUID(),
         };
@@ -455,10 +449,7 @@ export function moveSubModificationInTree(
         }
         const newTargetSubs = [...targetMod.subModifications];
         const insertIdx = beforeRowKey ? newTargetSubs.findIndex((m) => m.rowKey === beforeRowKey) : -1;
-        newTargetSubs.splice(insertIdx === -1 ? newTargetSubs.length : insertIdx, 0, {
-            ...movedMod,
-            parentCompositeUuid: targetMod.uuid,
-        });
+        newTargetSubs.splice(insertIdx === -1 ? newTargetSubs.length : insertIdx, 0, movedMod);
         return updateSubModificationsOfACompositeInTree(
             targetParentRowKey,
             newTargetSubs,
@@ -468,6 +459,6 @@ export function moveSubModificationInTree(
 
     const insertIdx = beforeRowKey ? modsWithoutTheMovedModification.findIndex((m) => m.rowKey === beforeRowKey) : -1;
     const result = [...modsWithoutTheMovedModification];
-    result.splice(insertIdx === -1 ? result.length : insertIdx, 0, { ...movedMod, parentCompositeUuid: undefined });
+    result.splice(insertIdx === -1 ? result.length : insertIdx, 0, movedMod);
     return result;
 }
