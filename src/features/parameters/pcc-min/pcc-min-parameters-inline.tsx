@@ -40,10 +40,7 @@ export function PccMinParametersInLine({
 
     const resetPccMinParams = useCallback(() => {
         resetPccMinParameters(studyUuid).catch((error) => {
-            snackError({
-                messageTxt: error.message,
-                headerId: 'resetPccMinParametersError',
-            });
+            snackWithFallback(snackError, error, { headerId: 'resetPccMinParametersError' });
         });
     }, [studyUuid, snackError]);
 
