@@ -61,6 +61,10 @@ const getStyles = (dense: boolean = false) => {
                 paddingRight: `${theme.spacing(0.875)} !important`,
             }),
         }),
+        // the expanded environment chip overflows the logo: reserve its space
+        logo: {
+            marginRight: { xs: 1, lg: 5 },
+        },
         grow: {
             flexGrow: 1,
             display: 'flex',
@@ -167,7 +171,7 @@ function abbreviationFromUserName(name: string) {
     return tab[0] + tab[tab.length - 1];
 }
 
-export type TopBarProps = Omit<GridLogoProps, 'onClick'> &
+export type TopBarProps = Omit<GridLogoProps, 'onClick' | 'expanded' | 'inTopBar'> &
     Omit<LogoutProps, 'disabled'> &
     Omit<AboutDialogProps, 'open' | 'onClose'> & {
         onLogoClick: GridLogoProps['onClick'];
@@ -289,8 +293,19 @@ export function TopBar({
     };
 
     const logoClickable = useMemo(
-        () => <GridLogo onClick={onLogoClick} appLogo={appLogo} appName={appName} appColor={appColor} dense={dense} />,
-        [onLogoClick, appLogo, appName, appColor, dense]
+        () => (
+            <Box sx={styles.logo}>
+                <GridLogo
+                    inTopBar
+                    onClick={onLogoClick}
+                    appLogo={appLogo}
+                    appName={appName}
+                    appColor={appColor}
+                    dense={dense}
+                />
+            </Box>
+        ),
+        [onLogoClick, appLogo, appName, appColor, dense, styles.logo]
     );
 
     return (
