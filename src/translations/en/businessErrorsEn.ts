@@ -147,18 +147,20 @@ export const businessErrorsEn = {
     'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
     'actions.networkNotFound': 'Network not found.',
     'studyConfig.networkVisualizationParam.notFound':
-        'NetworkVisualization parameter not found with id: {parametersId}',
-    'studyConfig.panel.notFound': 'Panel not found with id: {panelId}',
+        'The network visualization parameter with ID {parametersId} was not found.',
+    'studyConfig.panel.notFound': 'The panel with ID {panelId} was not found.',
     'studyConfig.spreadsheetConfigCollection.notFound':
-        'Spreadsheet config collection not found with id: {spreadsheetConfigId}',
-    'studyConfig.spreadsheetConfig.notFound': 'Spreadsheet config not found with id: {spreadsheetConfigId}',
-    'studyConfig.spreadsheetConfig.notFoundInCollection': 'Spreadsheet configuration not found in collection',
-    'studyConfig.spreadsheetColumn.notFound': 'Spreadsheet column not found with id: {columnId}',
-    'studyConfig.workspacesConfig.notFound': 'Workspaces config not found with id: {workspacesConfigId}',
-    'studyConfig.workspaces.notFound': 'Workspaces not found with id: {workspacesId}',
-    'studyConfig.wrongSpreadsheetConfigOrder': 'New order must contain exactly the same configs as the collection',
-    'studyConfig.failToReadConfig':
-        'Failed to read the configuration of the element of type {type} in the study: {message}',
-    'studyConfig.panelIsNoTNadPanel': 'Panel {panelId} is not a zone nodal image panel',
-    'studyConfig.unknownDiagramLayout': 'Layout of type {type} is not a layout known by Gridsuite',
+        'The spreadsheet configuration collection with ID {spreadsheetConfigId} was not found.',
+    'studyConfig.spreadsheetConfig.notFound':
+        'The spreadsheet configuration with ID {spreadsheetConfigId} was not found.',
+    'studyConfig.spreadsheetConfig.notFoundInCollection':
+        'The spreadsheet configuration was not found in the collection.',
+    'studyConfig.spreadsheetColumn.notFound': 'The spreadsheet column with ID {columnId} was not found.',
+    'studyConfig.workspacesConfig.notFound': 'The workspace configuration with ID {workspacesConfigId} was not found.',
+    'studyConfig.workspaces.notFound': 'The workspace with ID {workspacesId} was not found.',
+    'studyConfig.wrongSpreadsheetConfigOrder':
+        'The new order must contain exactly the same spreadsheet configurations as the collection.',
+    'studyConfig.failToReadConfig': 'Failed to read the default {type} configuration: {message}',
+    'studyConfig.panelIsNoTNadPanel': 'Panel with ID {panelId} is not a zone nodal image panel.',
+    'studyConfig.unknownDiagramLayout': 'The diagram layout type {type} is not supported.',
 };

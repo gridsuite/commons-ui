@@ -23,6 +23,42 @@ const studyConfigErrors = [
     { key: 'studyConfig.unknownDiagramLayout', parameters: ['type'] },
 ] as const;
 
+const expectedEnglishMessages = [
+    {
+        key: 'studyConfig.networkVisualizationParam.notFound',
+        message: 'The network visualization parameter with ID {parametersId} was not found.',
+    },
+    { key: 'studyConfig.panel.notFound', message: 'The panel with ID {panelId} was not found.' },
+    {
+        key: 'studyConfig.spreadsheetConfigCollection.notFound',
+        message: 'The spreadsheet configuration collection with ID {spreadsheetConfigId} was not found.',
+    },
+    {
+        key: 'studyConfig.spreadsheetConfig.notFound',
+        message: 'The spreadsheet configuration with ID {spreadsheetConfigId} was not found.',
+    },
+    {
+        key: 'studyConfig.spreadsheetConfig.notFoundInCollection',
+        message: 'The spreadsheet configuration was not found in the collection.',
+    },
+    {
+        key: 'studyConfig.spreadsheetColumn.notFound',
+        message: 'The spreadsheet column with ID {columnId} was not found.',
+    },
+    {
+        key: 'studyConfig.workspacesConfig.notFound',
+        message: 'The workspace configuration with ID {workspacesConfigId} was not found.',
+    },
+    { key: 'studyConfig.workspaces.notFound', message: 'The workspace with ID {workspacesId} was not found.' },
+    {
+        key: 'studyConfig.wrongSpreadsheetConfigOrder',
+        message: 'The new order must contain exactly the same spreadsheet configurations as the collection.',
+    },
+    { key: 'studyConfig.failToReadConfig', message: 'Failed to read the default {type} configuration: {message}' },
+    { key: 'studyConfig.panelIsNoTNadPanel', message: 'Panel with ID {panelId} is not a zone nodal image panel.' },
+    { key: 'studyConfig.unknownDiagramLayout', message: 'The diagram layout type {type} is not supported.' },
+] as const;
+
 const placeholders = (message: string): string[] => [...message.matchAll(/\{(\w+)\}/g)].map(([, name]) => name).sort();
 
 const studyConfigKeys = (translations: Record<string, string>): string[] =>
@@ -42,6 +78,16 @@ describe('study-config business error translations', () => {
         const expectedKeys = studyConfigErrors.map(({ key }) => key).sort();
         expect(studyConfigKeys(businessErrorsEn)).toEqual(expectedKeys);
         expect(studyConfigKeys(businessErrorsFr)).toEqual(expectedKeys);
+    });
+
+    it.each(expectedEnglishMessages)('uses backend wording for $key', ({ key, message }) => {
+        expect(businessErrorsEn[key]).toBe(message);
+    });
+
+    it('uses the plural form for missing workspaces in French', () => {
+        expect(businessErrorsFr['studyConfig.workspaces.notFound']).toBe(
+            "Espaces de travail non trouvés avec l'id : {workspacesId}"
+        );
     });
 
     it('no longer provides the generic not-found translation', () => {
