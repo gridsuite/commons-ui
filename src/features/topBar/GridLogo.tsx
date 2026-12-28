@@ -12,10 +12,9 @@ import { mergeSx, type SxStyle, type MuiStyles } from '../../utils/styles';
 import { Environment, fetchEnv } from '../../services';
 import { EnvironmentChip } from '../side-bar/EnvironmentChip';
 
-// mockup frame of the app logos
 const LOGO_SIZE = 38;
 const LOGO_SIZE_DENSE = 32;
-// width of the visible drawing in the top bar
+// width logo specific to the top bar
 const TOP_BAR_LOGO_WIDTH = 32;
 const TOP_BAR_LOGO_WIDTH_DENSE = 26;
 // the logo files have a transparent margin: their drawing is 25.12px wide inside the 38px frame
