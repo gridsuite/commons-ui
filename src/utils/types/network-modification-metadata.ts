@@ -30,7 +30,6 @@ export interface NetworkModificationMetadata {
 
 export interface BasicComposedModificationMetadata extends NetworkModificationMetadata {
     subModifications: ComposedModificationMetadata[];
-    parentCompositeUuid?: UUID;
     sublevelCount?: number;
     name?: string;
     // Uuid of the closest shared modification holding it, at any depth, if any
