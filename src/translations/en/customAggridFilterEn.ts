@@ -23,4 +23,6 @@ export const customAggridFilterEn = {
     'filter.rounded': 'Filtering precision rounded to',
     'filter.roundedToOne': 'Filtering precision rounded to the nearest unit.',
     'filter.warnRounding': 'From 13 decimal places after the comma, filters become imprecise.',
+    'filter.min': 'Min',
+    'filter.max': 'Max',
 };

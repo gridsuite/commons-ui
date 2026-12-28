@@ -42,6 +42,8 @@ const rangeToConditions = (filter: FilterConfig, range: FilterRange, tolerance?:
         return [];
     }
     const { min, max } = range;
+    // in case the user entered min > max, we swap them
+    const [lower, upper] = parseFloat(min) <= parseFloat(max) ? [min, max] : [max, min];
     // it's either BETWEEN or NOT_IN
     const isBetween = filter.type === FilterNumberComparators.BETWEEN;
     // the direction for the min bound is always -1 and for the max bound 1
@@ -51,12 +53,12 @@ const rangeToConditions = (filter: FilterConfig, range: FilterRange, tolerance?:
     };
     return [
         toCondition(
-            min,
+            lower,
             isBetween ? FilterNumberComparators.GREATER_THAN_OR_EQUAL : UndisplayedFilterNumberComparators.LESS_THAN,
             -1
         ),
         toCondition(
-            max,
+            upper,
             isBetween ? FilterNumberComparators.LESS_THAN_OR_EQUAL : UndisplayedFilterNumberComparators.GREATER_THAN,
             1
         ),

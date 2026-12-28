@@ -6,6 +6,7 @@
  */
 import { IconButton, Stack } from '@mui/material';
 import { Close as CloseIcon } from '@mui/icons-material';
+import { useIntl } from 'react-intl';
 import { CustomAggridComparatorSelector } from './custom-aggrid-comparator-selector';
 import { CustomAggridTextFilter } from './custom-aggrid-text-filter';
 import {
@@ -18,6 +19,7 @@ import { useCustomAggridComparatorFilter } from './hooks';
 import { countDecimalPlacesFromString } from '../../../../utils/rounding';
 
 export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggridFilterParams) {
+    const intl = useIntl();
     const {
         selectedFilterData,
         selectedFilterComparator,
@@ -37,7 +39,7 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
         selectedFilterComparator === FilterTextComparators.IS_EMPTY ||
         selectedFilterComparator === FilterTextComparators.IS_NOT_EMPTY;
 
-    const isComparorWithTwoValues = isRangeComparator(selectedFilterComparator);
+    const isRange = isRangeComparator(selectedFilterComparator);
 
     return (
         <Stack
@@ -62,7 +64,7 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
                 )}
             </div>
 
-            {isComparorWithTwoValues && (
+            {isRange && (
                 <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 0.5, width: '250px' }}>
                     {(['min', 'max'] as const).map((bound) => {
                         const value = isFilterRange(selectedFilterData) ? selectedFilterData[bound] : '';
@@ -73,7 +75,7 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
                                 onChange={handleRangeChange(bound)}
                                 isNumberInput
                                 decimalAfterDot={countDecimalPlacesFromString(value)}
-                                placeholder={bound === 'min' ? 'Min' : 'Max'}
+                                placeholder={intl.formatMessage({ id: `filter.${bound}` })}
                                 sx={{ minWidth: 0, maxWidth: '100%' }}
                             />
                         );
@@ -85,7 +87,7 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
                     )}
                 </Stack>
             )}
-            {!isComparatorWithoutValue && !isComparorWithTwoValues && (
+            {!isComparatorWithoutValue && !isRange && (
                 <CustomAggridTextFilter
                     value={selectedFilterData}
                     onChange={handleFilterTextChange}

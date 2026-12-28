@@ -23,4 +23,6 @@ export const customAggridFilterFr = {
     'filter.rounded': 'Précision du filtrage à',
     'filter.roundedToOne': "Précision du filtrage à l'unité.",
     'filter.warnRounding': 'À partir de 13 décimales après la virgule, les filtres deviennent imprécis.',
+    'filter.min': 'Min',
+    'filter.max': 'Max',
 };
