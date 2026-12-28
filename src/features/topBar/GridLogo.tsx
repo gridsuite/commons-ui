@@ -89,13 +89,7 @@ export function GridLogo({
     const [environment, setEnvironment] = useState<Environment | ''>('');
 
     useEffect(() => {
-        let cancelled = false;
-        fetchEnv()
-            .then((env) => !cancelled && setEnvironment(env?.environment ?? 'DEV'))
-            .catch(() => {});
-        return () => {
-            cancelled = true;
-        };
+        fetchEnv().then((env) => setEnvironment(env?.environment ?? ''));
     }, []);
 
     return (
