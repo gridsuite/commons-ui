@@ -15,8 +15,8 @@ import {
 } from '../utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
 import { fetchElementNames } from './directory';
+import { fetchExploreParameter } from './explore';
 
-const GET_PARAMETERS_PREFIX = `${PREFIX_STUDY_SERVER_QUERIES}/v1/sensitivity-analysis/parameters`;
 const getStudyUrl = (studyUuid: UUID | null) =>
     `${PREFIX_STUDY_SERVER_QUERIES}/v1/studies/${safeEncodeURIComponent(studyUuid)}`;
 
@@ -160,9 +160,7 @@ export function fetchSensitivityAnalysisParameters(
     parameterUuid: string
 ): Promise<SensitivityAnalysisParametersInfosEnriched> {
     console.info('get sensitivity analysis parameters');
-    const url = `${GET_PARAMETERS_PREFIX}/${parameterUuid}`;
-    console.debug(url);
-    const parametersPromise: Promise<SensitivityAnalysisParametersInfos> = backendFetchJson(url);
+    const parametersPromise = fetchExploreParameter<SensitivityAnalysisParametersInfos>(parameterUuid);
     return parametersPromise.then((parameters) => enrichSensitivityAnalysisParameters(parameters));
 }
 

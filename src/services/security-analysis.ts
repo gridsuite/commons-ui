@@ -10,6 +10,7 @@ import { backendFetch, backendFetchJson, safeEncodeURIComponent } from './utils'
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
 import { IdName, mapSecurityAnalysisParameters, SAParameters, SAParametersEnriched } from '../utils';
 import { fetchElementNames } from './directory';
+import { fetchExploreParameter } from './explore';
 
 export const getStudyUrl = (studyUuid: UUID | null) =>
     `${PREFIX_STUDY_SERVER_QUERIES}/v1/studies/${safeEncodeURIComponent(studyUuid)}`;
@@ -62,9 +63,7 @@ export function enrichSecurityAnalysisParameters(parameters: SAParameters): Prom
 
 export function fetchSecurityAnalysisParameters(parameterUuid: string): Promise<SAParametersEnriched> {
     console.info('fetch security analysis parameters');
-    const url = `${getSecurityAnalysisUrl()}parameters/${encodeURIComponent(parameterUuid)}`;
-    console.debug(url);
-    const parametersPromise: Promise<SAParameters> = backendFetchJson(url);
+    const parametersPromise = fetchExploreParameter<SAParameters>(parameterUuid);
     return parametersPromise.then((parameters) => enrichSecurityAnalysisParameters(parameters));
 }
 
