@@ -36,7 +36,7 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     onCreate?: (dto: Omit<ModificationData, 'uuid'>) => Promise<unknown>;
     emptyFormData?: FormData;
     fetchModification: (modificationUuid: UUID) => Promise<Response>;
-    saveModification: (params: { modificationUuid: UUID; body: string }) => Promise<unknown>;
+    updateModification: (params: { modificationUuid: UUID; body: string }) => Promise<unknown>;
 }
 
 interface WithId {
@@ -65,7 +65,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     emptyFormData,
     isReadOnly = false,
     fetchModification,
-    saveModification,
+    updateModification,
 }: Readonly<ModificationDialogProps<FormData, ModificationData>>) {
     const { snackError } = useSnackMessage();
     const [modificationData, setModificationData] = useState<ModificationData>();
@@ -118,7 +118,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
                     if (!modificationData) {
                         return;
                     }
-                    await saveModification({
+                    await updateModification({
                         modificationUuid: modificationData.uuid,
                         body: JSON.stringify(formToDto(form, modificationData)),
                     });
@@ -141,7 +141,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
             onUpdated,
             snackError,
             errorHeaderId,
-            saveModification,
+            updateModification,
         ]
     );
 
