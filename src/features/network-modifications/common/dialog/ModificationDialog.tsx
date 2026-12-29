@@ -12,7 +12,6 @@ import { ObjectSchema } from 'yup';
 import { Breakpoint } from '@mui/material';
 import { CustomMuiDialog, CustomMuiDialogProps } from '../../../../components';
 import { useSnackMessage, useTabs, UseTabsProps } from '../../../../hooks';
-import { fetchNetworkModification, updateModification } from '../../../../services';
 import { removeNullFields, snackWithFallback } from '../../../../utils';
 
 export interface ModificationDialogProps<FormData extends FieldValues, ModificationData extends WithId> {
@@ -36,6 +35,8 @@ export interface ModificationDialogProps<FormData extends FieldValues, Modificat
     isReadOnly?: boolean;
     onCreate?: (dto: Omit<ModificationData, 'uuid'>) => Promise<unknown>;
     emptyFormData?: FormData;
+    fetchModification: (modificationUuid: UUID) => Promise<Response>;
+    saveModification: (params: { modificationUuid: UUID; body: string }) => Promise<unknown>;
 }
 
 interface WithId {
@@ -63,6 +64,8 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
     onCreate,
     emptyFormData,
     isReadOnly = false,
+    fetchModification,
+    saveModification,
 }: Readonly<ModificationDialogProps<FormData, ModificationData>>) {
     const { snackError } = useSnackMessage();
     const [modificationData, setModificationData] = useState<ModificationData>();
@@ -97,7 +100,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
         if (!modificationUuid) {
             return;
         }
-        fetchNetworkModification(modificationUuid)
+        fetchModification(modificationUuid)
             .then((res) => res.json())
             .then((res) => setModificationData(removeNullFields(res)))
             .catch((error) => {
@@ -106,7 +109,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
                 });
                 onClose();
             });
-    }, [modificationUuid, onClose, snackError]);
+    }, [modificationUuid, onClose, snackError, fetchModification]);
 
     const onSubmit = useCallback(
         async (form: FormData) => {
@@ -115,7 +118,7 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
                     if (!modificationData) {
                         return;
                     }
-                    await updateModification({
+                    await saveModification({
                         modificationUuid: modificationData.uuid,
                         body: JSON.stringify(formToDto(form, modificationData)),
                     });
@@ -130,7 +133,16 @@ export function ModificationDialog<FormData extends FieldValues, ModificationDat
                 snackWithFallback(snackError, error, { headerId: errorHeaderId });
             }
         },
-        [modificationUuid, modificationData, formToDto, onCreate, onUpdated, snackError, errorHeaderId]
+        [
+            modificationUuid,
+            modificationData,
+            formToDto,
+            onCreate,
+            onUpdated,
+            snackError,
+            errorHeaderId,
+            saveModification,
+        ]
     );
 
     return (
