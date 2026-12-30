@@ -227,7 +227,6 @@ export const useModificationsDragAndDrop = ({
             const movingUuid = sourceRow.original.uuid;
             const sourceParent = sourceRow.depth > 0 ? sourceRow.getParentRow() : undefined;
             const sourceCompositeRowKey = (sourceParent?.id as UUID | undefined) ?? null;
-            const sourceContainerId = sourceParent?.original.uuid ?? null;
 
             const isDraggingDown = destination.index > source.index;
             // Only composites can be entered via this "drag down onto an expanded row" gesture.
@@ -287,7 +286,6 @@ export const useModificationsDragAndDrop = ({
             onMoveModifications([
                 {
                     modificationUuid: movingUuid,
-                    sourceCompositeUuid: sourceContainerId,
                     targetCompositeUuid: targetContainerId,
                     insertBeforeUuid,
                 },
