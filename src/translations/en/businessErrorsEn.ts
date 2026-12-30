@@ -146,4 +146,21 @@ export const businessErrorsEn = {
     'actions.contingencyListNotFound': 'Contingency list not found.',
     'actions.invalidContingencyListPayload': 'The contingency list payload is invalid.',
     'actions.networkNotFound': 'Network not found.',
+    'studyConfig.networkVisualizationParam.notFound':
+        'The network visualization parameter with ID {parametersId} was not found.',
+    'studyConfig.panel.notFound': 'The panel with ID {panelId} was not found.',
+    'studyConfig.spreadsheetConfigCollection.notFound':
+        'The spreadsheet configuration collection with ID {spreadsheetConfigId} was not found.',
+    'studyConfig.spreadsheetConfig.notFound':
+        'The spreadsheet configuration with ID {spreadsheetConfigId} was not found.',
+    'studyConfig.spreadsheetConfig.notFoundInCollection':
+        'The spreadsheet configuration was not found in the collection.',
+    'studyConfig.spreadsheetColumn.notFound': 'The spreadsheet column with ID {columnId} was not found.',
+    'studyConfig.workspacesConfig.notFound': 'The workspace configuration with ID {workspacesConfigId} was not found.',
+    'studyConfig.workspaces.notFound': 'The workspace with ID {workspacesId} was not found.',
+    'studyConfig.wrongSpreadsheetConfigOrder':
+        'The new order must contain exactly the same spreadsheet configurations as the collection.',
+    'studyConfig.failToReadConfig': 'Failed to read the default {type} configuration: {message}',
+    'studyConfig.panelIsNoTNadPanel': 'Panel with ID {panelId} is not a zone nodal image panel.',
+    'studyConfig.unknownDiagramLayout': 'The diagram layout type {type} is not supported.',
 };
