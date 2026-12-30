@@ -6,9 +6,10 @@
  */
 import type { UUID } from 'node:crypto';
 import { NetworkVisualizationParameters } from '../features/parameters/network-visualizations/network-visualizations.types';
-import { fetchExploreParameter } from './explore';
+import { ElementType } from '../utils';
+import { fetchParameter } from './explore';
 
 export function getNetworkVisualizationsParameters(paramsUuid: UUID): Promise<NetworkVisualizationParameters> {
     console.info('get network visualization parameters');
-    return fetchExploreParameter(paramsUuid);
+    return fetchParameter(paramsUuid, ElementType.NETWORK_VISUALIZATIONS_PARAMETERS);
 }

@@ -124,9 +124,10 @@ export function updateParameter(
     });
 }
 
-export function fetchExploreParameter<T = unknown>(parameterUuid: UUID | string): Promise<T> {
-    const url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/parameters/${safeEncodeURIComponent(parameterUuid)}`;
-    console.debug(url);
+export function fetchParameter<T = unknown>(parameterUuid: UUID | string, parameterType: ElementType): Promise<T> {
+    const urlSearchParams = new URLSearchParams();
+    urlSearchParams.append('type', parameterType);
+    const url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/parameters/${safeEncodeURIComponent(parameterUuid)}?${urlSearchParams.toString()}`;
     return backendFetchJson(url) as Promise<T>;
 }
 

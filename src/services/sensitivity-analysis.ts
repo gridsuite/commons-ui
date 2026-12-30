@@ -7,6 +7,7 @@
 import type { UUID } from 'node:crypto';
 import { backendFetch, backendFetchJson, safeEncodeURIComponent } from './utils';
 import {
+    ElementType,
     FactorsCount,
     IdName,
     mapSensitivityAnalysisParameters,
@@ -15,7 +16,7 @@ import {
 } from '../utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
 import { fetchElementNames } from './directory';
-import { fetchExploreParameter } from './explore';
+import { fetchParameter } from './explore';
 
 const getStudyUrl = (studyUuid: UUID | null) =>
     `${PREFIX_STUDY_SERVER_QUERIES}/v1/studies/${safeEncodeURIComponent(studyUuid)}`;
@@ -160,7 +161,10 @@ export function fetchSensitivityAnalysisParameters(
     parameterUuid: string
 ): Promise<SensitivityAnalysisParametersInfosEnriched> {
     console.info('get sensitivity analysis parameters');
-    const parametersPromise = fetchExploreParameter<SensitivityAnalysisParametersInfos>(parameterUuid);
+    const parametersPromise = fetchParameter<SensitivityAnalysisParametersInfos>(
+        parameterUuid,
+        ElementType.SENSITIVITY_PARAMETERS
+    );
     return parametersPromise.then((parameters) => enrichSensitivityAnalysisParameters(parameters));
 }
 

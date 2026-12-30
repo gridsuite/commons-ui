@@ -8,8 +8,9 @@
 import { UUID } from 'node:crypto';
 import { backendFetch, backendFetchJson } from './utils';
 import { ShortCircuitParametersInfos } from '../features/parameters/short-circuit/short-circuit-parameters.type';
+import { ElementType } from '../utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
-import { fetchExploreParameter } from './explore';
+import { fetchParameter } from './explore';
 
 function getShortCircuitUrl() {
     return `${PREFIX_STUDY_SERVER_QUERIES}/v1/shortcircuit/`;
@@ -24,7 +25,7 @@ export function getShortCircuitSpecificParametersDescription() {
 
 export function fetchShortCircuitParameters(parameterUuid: string): Promise<ShortCircuitParametersInfos> {
     console.info('get short circuit analysis parameters');
-    return fetchExploreParameter(parameterUuid);
+    return fetchParameter(parameterUuid, ElementType.SHORT_CIRCUIT_PARAMETERS);
 }
 
 export function updateShortCircuitParameters(parameterUuid: UUID, newParams: any) {

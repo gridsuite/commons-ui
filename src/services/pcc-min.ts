@@ -10,7 +10,7 @@ import { getStudyUrl } from './security-analysis';
 import { ElementType, FilterIdentifier, FILTERS, PccMinParameters, PccMinParametersEnriched } from '../utils';
 import { mapPccMinParameters } from '../utils/types/pcc-min.type';
 import { fetchElementNames } from './directory';
-import { fetchExploreParameter } from './explore';
+import { fetchParameter } from './explore';
 
 function collectAllElementIds(params: PccMinParameters): Set<string> {
     return new Set(params[FILTERS]);
@@ -48,7 +48,7 @@ export function getPccMinStudyParameters(studyUuid: UUID): Promise<PccMinParamet
 
 export function fetchPccMinParameters(parameterUuid: UUID): Promise<PccMinParametersEnriched> {
     console.info('fetch pcc min parameters');
-    const parametersPromise = fetchExploreParameter<PccMinParameters>(parameterUuid);
+    const parametersPromise = fetchParameter<PccMinParameters>(parameterUuid, ElementType.PCC_MIN_PARAMETERS);
     return parametersPromise.then((parameters) => enrichPccMinParameters(parameters));
 }
 
