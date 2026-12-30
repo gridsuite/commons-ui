@@ -49,6 +49,7 @@ interface NetworkModificationsTableProps extends Omit<NetworkModificationEditorN
     columns: ColumnDef<ComposedModificationMetadata>[];
     highlightedModificationUuid: UUID | null;
     modificationUuidsToReset?: UUID[]; // those modifications are unselected and unexpanded
+    modificationUuidToExpand?: UUID | null; // this modification is expanded once displayed
     modificationToEditLabel: UUID | null; // the editing of this modification is triggered
     currentRootNetworkUuid?: UUID;
     rootNetworks?: RootNetworkRowInfo[];
@@ -72,6 +73,7 @@ export function NetworkModificationsTable({
     highlightedModificationUuid,
     modificationToEditLabel,
     modificationUuidsToReset,
+    modificationUuidToExpand,
     currentRootNetworkUuid,
     rootNetworks,
     isDisabled = false,
@@ -109,6 +111,10 @@ export function NetworkModificationsTable({
     useEffect(() => {
         modificationToEditLabelRef.current = modificationToEditLabel;
     }, [modificationToEditLabel]);
+    const modificationUuidToExpandRef = useRef(modificationUuidToExpand);
+    useEffect(() => {
+        modificationUuidToExpandRef.current = modificationUuidToExpand;
+    }, [modificationUuidToExpand]);
     const highlightedModificationUuidRef = useRef(highlightedModificationUuid);
     useEffect(() => {
         highlightedModificationUuidRef.current = highlightedModificationUuid;
@@ -275,6 +281,18 @@ export function NetworkModificationsTable({
         table.resetExpanded();
         lastClickedRowId.current = null;
     }, [lastClickedRowId, table, rowStateResetKey]);
+
+    // the modification to expand may not be displayed yet, so it is expanded as soon as its row is.
+    // The request is kept until the row is seen expanded: rows can still show the previous tree when the request
+    // arrives, and the row is then expanded again once rebuilt (rows also change when a row is expanded)
+    useEffect(() => {
+        const rowToExpand = rows.find((row) => row.original.uuid === modificationUuidToExpandRef.current);
+        if (rowToExpand?.getIsExpanded()) {
+            modificationUuidToExpandRef.current = null;
+        } else {
+            rowToExpand?.toggleExpanded(true);
+        }
+    }, [rows, modificationUuidToExpand]);
 
     useEffect(() => {
         if (highlightedModificationUuidRef.current && containerRef.current) {

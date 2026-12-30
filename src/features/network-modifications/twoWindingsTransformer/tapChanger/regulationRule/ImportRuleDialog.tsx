@@ -8,10 +8,9 @@
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, Stack } from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { useCSVDownloader } from 'react-papaparse';
 import type Papa from 'papaparse';
-import { FieldConstants, getCsvDelimiter, GsLang, transformIfFrenchNumber } from '../../../../../utils';
-import { CancelButton, CsvPicker, MAX_ROWS_NUMBER } from '../../../../../components';
+import { FieldConstants, GsLang, transformIfFrenchNumber } from '../../../../../utils';
+import { CancelButton, CsvDownloadButton, CsvPicker, MAX_ROWS_NUMBER } from '../../../../../components';
 
 // Tap-changer rule imports treat every column as optional: no column is required.
 const NO_REQUIRED_COLUMNS: string[] = [];
@@ -32,7 +31,6 @@ export function ImportRuleDialog({
     handleImportTapRule,
 }: ImportRuleDialogProps) {
     const { locale } = useIntl();
-    const { CSVDownloader } = useCSVDownloader();
 
     const [selectedFile, setSelectedFile] = useState<File | undefined>();
     const [fileErrorMessage, setFileErrorMessage] = useState<string | undefined>();
@@ -78,19 +76,17 @@ export function ImportRuleDialog({
             <DialogContent>
                 <Stack spacing={2}>
                     <Grid>
-                        <CSVDownloader
-                            data={[csvColumns]}
-                            filename={
+                        <CsvDownloadButton
+                            data={() => [csvColumns]}
+                            fileName={
                                 tapChanger === FieldConstants.PHASE_TAP_CHANGER
                                     ? 'tap-dephasing-rule'
                                     : 'tap-regulating-rule'
                             }
-                            config={{ delimiter: getCsvDelimiter(language) }}
-                        >
-                            <Button variant="contained">
-                                <FormattedMessage id="GenerateSkeleton" />
-                            </Button>
-                        </CSVDownloader>
+                            language={language}
+                            labelId="GenerateSkeleton"
+                            variant="contained"
+                        />
                     </Grid>
                     <Grid>
                         <CsvPicker<Record<string, string>>

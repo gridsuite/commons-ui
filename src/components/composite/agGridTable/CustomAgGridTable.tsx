@@ -5,13 +5,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { type FieldValues, useFieldArray, type UseFieldArrayReturn } from 'react-hook-form';
-import { Box, useTheme } from '@mui/material';
+import { Alert, Box, Stack, useTheme } from '@mui/material';
 import type {
     ColDef,
     ColGroupDef,
-    CellEditingStoppedEvent,
     ColumnState,
     GridReadyEvent,
     RowDataUpdatedEvent,
@@ -20,12 +19,15 @@ import type {
     RowDragLeaveEvent,
     RowDragMoveEvent,
     SortChangedEvent,
+    ValueSetterParams,
 } from 'ag-grid-community';
 import { BottomTableButtons } from './BottomTableButtons';
-import { type CsvProps } from './agGridTable-utils';
+import { type CsvProps, findRowIndexByUuid } from './agGridTable-utils';
 import { FieldConstants, hasNonEmptyRows } from '../../../utils';
 import { CustomAGGrid, type CustomAGGridProps } from '../customAGGrid';
 import { useCustomFormContext } from '../../ui';
+import { ErrorInput } from '../../ui/reactHookForm/errorManagement/ErrorInput';
+import { FieldErrorAlert } from '../../ui/reactHookForm/errorManagement/FieldErrorAlert';
 
 const getDropIndicatorPosition = ({ overNode, y }: RowDragMoveEvent | RowDragEndEvent) => {
     if (!overNode) {
@@ -48,7 +50,8 @@ const makeColumnReadOnly = (columnDef: ColDef | ColGroupDef): ColDef | ColGroupD
 
 const style = (customProps: any) => ({
     grid: (theme: any) => ({
-        height: '100%',
+        flexGrow: 1,
+        minHeight: 0,
 
         // overrides the default computed max height for ag grid default selector editor to make it more usable
         // can be removed if a custom selector editor is implemented
@@ -99,6 +102,7 @@ export type CustomAgGridTableProps = Required<Pick<CustomAGGridProps, 'columnDef
         | 'alwaysShowVerticalScroll'
         | 'stopEditingWhenCellsLoseFocus'
         | 'rowSelection'
+        | 'rowDragText'
         | 'overrideLocales'
         | 'loading'
         | 'rowClassRules'
@@ -108,11 +112,23 @@ export type CustomAgGridTableProps = Required<Pick<CustomAGGridProps, 'columnDef
         makeDefaultRowData: any;
         csvProps?: CsvProps;
         cssProps?: unknown;
+        fileErrorMessage?: string;
+        fileWarningMessage?: string;
     };
 
 export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, string>, Readonly<CustomAgGridTableProps>>(
     function CustomAgGridTableComponent(
-        { name, makeDefaultRowData, csvProps, cssProps, rowSelection, stopEditingWhenCellsLoseFocus = true, ...props },
+        {
+            name,
+            makeDefaultRowData,
+            csvProps,
+            cssProps,
+            rowSelection,
+            stopEditingWhenCellsLoseFocus = true,
+            fileErrorMessage,
+            fileWarningMessage,
+            ...props
+        },
         ref
     ) {
         // FIXME: right type => Theme -->  not defined there ( gridStudy and gridExplore definition not the same )
@@ -122,7 +138,7 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
         const [newRowAdded, setNewRowAdded] = useState(false);
         const [isSortApplied, setIsSortApplied] = useState(false);
 
-        const { control, getValues, watch, clearErrors, isReadOnly } = useCustomFormContext();
+        const { control, getValues, watch, subscribe, clearErrors, isReadOnly } = useCustomFormContext();
         const useFieldArrayOutput = useFieldArray({
             control,
             name,
@@ -146,14 +162,7 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
 
         const noRowSelected = selectedRows.length === 0;
 
-        const getIndex = useCallback(
-            (val: any) => {
-                return getValues(name).findIndex(
-                    (row: any) => row[FieldConstants.AG_GRID_ROW_UUID] === val[FieldConstants.AG_GRID_ROW_UUID]
-                );
-            },
-            [getValues, name]
-        );
+        const getIndex = useCallback((val: any) => findRowIndexByUuid(getValues(name), val), [getValues, name]);
 
         const handleMoveRowUp = () => {
             selectedRows
@@ -185,14 +194,6 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
             }
         };
 
-        useEffect(() => {
-            if (gridApi) {
-                gridApi.api.refreshCells({
-                    force: true,
-                });
-            }
-        }, [gridApi, rowData]);
-
         const handleAddRow = () => {
             append(makeDefaultRowData());
             setNewRowAdded(true);
@@ -211,23 +212,59 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
             event.api.ensureIndexVisible(lastIndex, 'bottom');
         };
 
-        const onCellEditingStopped = useCallback(
-            (event: CellEditingStoppedEvent) => {
-                if (isReadOnly) {
-                    return;
+        // The form is the source of truth: an edited value is written to the form row, never to node.data,
+        // and the grid redraws the row from the new rowData.
+        const valueSetter = useCallback(
+            ({ data, colDef, newValue }: ValueSetterParams) => {
+                const rowIndex = getIndex(data);
+                if (isReadOnly || rowIndex === -1 || !colDef.field) {
+                    return false;
                 }
-                const rowIndex = getIndex(event.data);
-                if (rowIndex === -1) {
-                    return;
-                }
-                update(rowIndex, event.data);
+                update(rowIndex, { ...getValues(`${name}.${rowIndex}`), [colDef.field]: newValue });
                 // Editing a cell clears any field-level error set on the table (e.g. a CSV import
                 // validation error), so the user can recover and submit after correcting a value.
                 // TODO remove when yup will be set up for tabular form
                 clearErrors(name);
+                // node.data is left untouched: the grid is updated later, when the new rowData is rendered
+                return false;
             },
-            [getIndex, update, clearErrors, isReadOnly, name]
+            [getIndex, update, getValues, clearErrors, isReadOnly, name]
         );
+
+        const columnDefs = useMemo(
+            () => (isReadOnly ? props.columnDefs?.map(makeColumnReadOnly) : props.columnDefs),
+            [isReadOnly, props.columnDefs]
+        );
+
+        const defaultColDef = useMemo(
+            () => ({ valueSetter, ...props.defaultColDef }),
+            [valueSetter, props.defaultColDef]
+        );
+
+        // Cells holding form inputs, and callers using setValue, write a single field of a row:
+        // the rowData array is unchanged, so the row has to be redrawn here.
+        useEffect(() => {
+            const api = gridApi?.api;
+            if (!api) {
+                return undefined;
+            }
+            const rowPrefix = `${name}.`;
+            return subscribe({
+                name,
+                formState: { values: true },
+                callback: ({ name: changedFieldPath }) => {
+                    // only row fields: whole-array changes are already managed through rowData
+                    if (!changedFieldPath?.startsWith(rowPrefix)) {
+                        return;
+                    }
+                    const rowIndex = changedFieldPath.slice(rowPrefix.length).split('.')[0];
+                    const formRow = getValues(`${name}.${rowIndex}`);
+                    if (formRow && api.getRowNode(formRow[FieldConstants.AG_GRID_ROW_UUID])) {
+                        api.applyTransaction({ update: [formRow] });
+                    }
+                },
+            });
+        }, [gridApi, subscribe, getValues, name]);
 
         const onSortChanged = useCallback((event: SortChangedEvent) => {
             const isAnycolumnhasSort = event.api.getColumnState().some((col: ColumnState) => col.sort);
@@ -285,6 +322,11 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
 
         return (
             <>
+                <Stack spacing={1} sx={{ mb: 1, '&:empty': { display: 'none' } }}>
+                    {fileErrorMessage && <Alert severity="error">{fileErrorMessage}</Alert>}
+                    {fileWarningMessage && <Alert severity="warning">{fileWarningMessage}</Alert>}
+                    <ErrorInput name={name} InputField={FieldErrorAlert} />
+                </Stack>
                 <Box className={theme.aggrid.theme} sx={style(cssProps).grid}>
                     <CustomAGGrid
                         rowData={rowData}
@@ -300,22 +342,18 @@ export const CustomAgGridTable = forwardRef<UseFieldArrayReturn<FieldValues, str
                             setSelectedRows(event.api.getSelectedRows());
                         }}
                         onRowDataUpdated={newRowAdded ? onRowDataUpdated : undefined}
-                        onCellEditingStopped={onCellEditingStopped}
                         onSortChanged={onSortChanged}
                         getRowId={(row) => row.data[FieldConstants.AG_GRID_ROW_UUID]}
+                        suppressFieldDotNotation
                         stopEditingWhenCellsLoseFocus={stopEditingWhenCellsLoseFocus}
                         theme="legacy"
                         {...props}
                         onGridReady={onGridReady}
-                        columnDefs={
-                            isReadOnly
-                                ? (props.columnDefs?.map(makeColumnReadOnly) ?? props.columnDefs)
-                                : props.columnDefs
-                        }
+                        columnDefs={columnDefs}
+                        defaultColDef={defaultColDef}
                     />
                 </Box>
                 <BottomTableButtons
-                    name={name}
                     handleAddRow={handleAddRow}
                     handleDeleteRows={handleDeleteRows}
                     handleMoveRowDown={handleMoveRowDown}

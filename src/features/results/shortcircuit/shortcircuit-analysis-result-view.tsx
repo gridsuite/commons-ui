@@ -7,46 +7,33 @@
 
 import { useCallback } from 'react';
 import { Box, LinearProgress } from '@mui/material';
-import { DisplayedColumnsChangedEvent, GridReadyEvent, RowDataUpdatedEvent } from 'ag-grid-community';
 import { RESULTS_LOADING_DELAY } from '../constants';
-import { SCAFaultResult, SCAFeederResult, ShortCircuitAnalysisType } from './shortcircuit-analysis-result.type';
-import {
-    FilterEnumsType,
-    ShortCircuitAnalysisResultTable,
-    ShortcircuitColumnFilter,
-} from './shortcircuit-analysis-result-table';
 import { useOpenLoaderShortWait } from '../../../hooks';
 import { RunningStatus } from '../../../utils';
 import { CustomTablePagination } from '../../../components';
 import { RESULT_PAGE_OPTIONS } from '../common/utils';
 import { ResultsPaginationInput } from '../common/types';
+import {
+    ShortCircuitAnalysisResultTable,
+    ShortCircuitAnalysisResultTableProps,
+} from './shortcircuit-analysis-result-table';
+import { SCAFaultResult } from './shortcircuit-analysis-result.type';
 
-export interface ShortCircuitAnalysisResultViewProps {
-    analysisType: ShortCircuitAnalysisType;
-    result: SCAFaultResult[] | SCAFeederResult[] | undefined;
-    analysisStatus: RunningStatus;
-    isFetching: boolean;
+export interface ShortCircuitAnalysisResultViewProps extends ShortCircuitAnalysisResultTableProps {
     pagination: ResultsPaginationInput;
-    filterEnums: FilterEnumsType;
-    columnFilters?: ShortcircuitColumnFilter[];
-    onRowDataUpdated: (event: RowDataUpdatedEvent) => void;
-    onDisplayedColumnsChanged: (event: DisplayedColumnsChangedEvent) => void;
-    onVoltageLevelClick?: (voltageLevelId: string) => void;
-    onGridReady: (params: GridReadyEvent) => void;
     customTablePaginationProps?: Record<string, unknown>;
 }
 
 export function ShortCircuitAnalysisResultView({
     analysisType,
     result,
-    analysisStatus,
+    columnDefs,
     isFetching,
+    computationStatus,
+    hasColumnFilters,
     pagination,
-    filterEnums,
-    columnFilters,
     onRowDataUpdated,
     onDisplayedColumnsChanged,
-    onVoltageLevelClick,
     onGridReady,
     customTablePaginationProps,
 }: ShortCircuitAnalysisResultViewProps) {
@@ -68,7 +55,7 @@ export function ShortCircuitAnalysisResultView({
 
     const openLoader = useOpenLoaderShortWait({
         isLoading:
-            analysisStatus === RunningStatus.RUNNING || analysisStatus === RunningStatus.PRELOADING || isFetching,
+            computationStatus === RunningStatus.RUNNING || computationStatus === RunningStatus.PRELOADING || isFetching,
         delay: RESULTS_LOADING_DELAY,
     });
 
@@ -78,14 +65,13 @@ export function ShortCircuitAnalysisResultView({
             <ShortCircuitAnalysisResultTable
                 result={result as SCAFaultResult[] | undefined}
                 analysisType={analysisType}
+                columnDefs={columnDefs}
                 isFetching={isFetching}
-                filterEnums={filterEnums}
-                columnFilters={columnFilters}
+                hasColumnFilters={hasColumnFilters}
                 onDisplayedColumnsChanged={onDisplayedColumnsChanged}
                 onRowDataUpdated={onRowDataUpdated}
-                shortCircuitAnalysisStatus={analysisStatus}
+                computationStatus={computationStatus}
                 onGridReady={onGridReady}
-                onVoltageLevelClick={onVoltageLevelClick}
             />
             <CustomTablePagination
                 rowsPerPageOptions={RESULT_PAGE_OPTIONS}
