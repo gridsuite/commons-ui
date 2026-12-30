@@ -23,6 +23,8 @@ export const equipmentTypesForPredefinedPropertiesMapper = (type: string): strin
             return 'shuntCompensator';
         case 'VOLTAGE_LEVEL':
             return 'voltageLevel';
+        case 'SWITCH':
+            return 'switch';
         case 'BUSBAR_SECTION':
         case 'BOUNDARY_LINE':
         case 'HVDC_LINE':
