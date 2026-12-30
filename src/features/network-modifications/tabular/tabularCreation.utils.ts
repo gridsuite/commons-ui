@@ -140,6 +140,8 @@ export const TABULAR_CREATION_FIELDS: TabularFields = {
         { id: TabularFieldConstants.TARGET_Q, required: true, type: TABULAR_NUMBER },
         { id: TabularFieldConstants.PARTICIPATE, required: true, type: TABULAR_BOOLEAN },
         { id: FieldConstants.DROOP, required: false, type: TABULAR_NUMBER },
+        { id: FieldConstants.TRANSIENT_REACTANCE, required: false, type: TABULAR_NUMBER },
+        { id: TabularFieldConstants.STEP_UP_TRANSFORMER_REACTANCE, required: false, type: TABULAR_NUMBER },
         ...VOLTAGE_REGULATION_FIELDS,
     ],
     SHUNT_COMPENSATOR: [
