@@ -10,7 +10,7 @@ import { CustomMuiDialog } from '../../../components/ui/dialogs';
 import { ParametersEditionDialogProps } from '../common';
 import {
     fetchLoadFlowParameters,
-    getLoadFlowDefaultLimitReductions,
+    getLoadFlowDefaultLimitScalings,
     getLoadFlowProviders,
     getLoadFlowSpecificParametersDescription,
     resetLoadFlowParameters,
@@ -46,7 +46,7 @@ export function LoadFlowParametersEditionDialog({
             backendUpdateParameters: setLoadFlowParameters,
             backendResetParameters: resetLoadFlowParameters,
             backendFetchSpecificParametersDescription: getLoadFlowSpecificParametersDescription,
-            backendFetchDefaultLimitReductions: getLoadFlowDefaultLimitReductions,
+            backendFetchDefaultLimitScalings: getLoadFlowDefaultLimitScalings,
         }
     );
 
