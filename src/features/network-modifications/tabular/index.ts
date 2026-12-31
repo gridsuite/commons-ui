@@ -10,6 +10,7 @@ export * from './properties';
 export * from './tabular.constants';
 export * from './tabular.types';
 export * from './tabular.utils';
+export * from './tabularCsv';
 export * from './tabularCreation.utils';
 export * from './tabularModification.utils';
 export * from './TabularForm';

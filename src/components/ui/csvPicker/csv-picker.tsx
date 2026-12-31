@@ -45,7 +45,7 @@ export type CsvPickerProps<TData = unknown> = {
     language: string;
     parseConfig?: Omit<Partial<ParseConfig<TData>>, 'complete' | 'step' | 'chunk'>;
     selectedFile?: File;
-    onFileChange: (file: File | undefined) => void;
+    onFileChange?: (file: File | undefined) => void;
     onFileError: (error: string | undefined) => void;
     getTableData?: () => unknown[];
 } & CsvPickerCallbacks<TData>;
@@ -101,11 +101,11 @@ export function CsvPicker<TData = unknown>({
                         setPendingImport({ results, file: acceptedFile });
                     } else {
                         onReplace(results, acceptedFile);
-                        onFileChange(acceptedFile);
+                        onFileChange?.(acceptedFile);
                     }
                 } else {
                     onComplete?.(results, acceptedFile);
-                    onFileChange(acceptedFile);
+                    onFileChange?.(acceptedFile);
                 }
             }
         },
@@ -190,11 +190,11 @@ export function CsvPicker<TData = unknown>({
                     pendingImport={pendingImport}
                     onReplace={(r, f) => {
                         onReplace(r, f);
-                        onFileChange(f);
+                        onFileChange?.(f);
                     }}
                     onAppend={(r, f) => {
                         onAppend(r, f);
-                        onFileChange(f);
+                        onFileChange?.(f);
                     }}
                     onClose={() => setPendingImport(null)}
                 />
