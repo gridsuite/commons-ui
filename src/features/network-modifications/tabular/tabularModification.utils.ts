@@ -189,6 +189,8 @@ export const TABULAR_MODIFICATION_FIELDS: TabularFields = {
         { id: TabularFieldConstants.TARGET_Q, type: TABULAR_NUMBER },
         { id: TabularFieldConstants.PARTICIPATE, type: TABULAR_BOOLEAN },
         { id: FieldConstants.DROOP, type: TABULAR_NUMBER },
+        { id: FieldConstants.TRANSIENT_REACTANCE, type: TABULAR_NUMBER },
+        { id: TabularFieldConstants.STEP_UP_TRANSFORMER_REACTANCE, type: TABULAR_NUMBER },
         ...VOLTAGE_REGULATION_FIELDS,
     ],
     SHUNT_COMPENSATOR: [

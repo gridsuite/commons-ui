@@ -8,8 +8,9 @@
 import type { UUID } from 'node:crypto';
 import { backendFetch, backendFetchJson, safeEncodeURIComponent } from './utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
-import { IdName, mapSecurityAnalysisParameters, SAParameters, SAParametersEnriched } from '../utils';
+import { ElementType, IdName, mapSecurityAnalysisParameters, SAParameters, SAParametersEnriched } from '../utils';
 import { fetchElementNames } from './directory';
+import { fetchParameter } from './explore';
 
 export const getStudyUrl = (studyUuid: UUID | null) =>
     `${PREFIX_STUDY_SERVER_QUERIES}/v1/studies/${safeEncodeURIComponent(studyUuid)}`;
@@ -62,9 +63,7 @@ export function enrichSecurityAnalysisParameters(parameters: SAParameters): Prom
 
 export function fetchSecurityAnalysisParameters(parameterUuid: string): Promise<SAParametersEnriched> {
     console.info('fetch security analysis parameters');
-    const url = `${getSecurityAnalysisUrl()}parameters/${encodeURIComponent(parameterUuid)}`;
-    console.debug(url);
-    const parametersPromise: Promise<SAParameters> = backendFetchJson(url);
+    const parametersPromise = fetchParameter<SAParameters>(parameterUuid, ElementType.SECURITY_ANALYSIS_PARAMETERS);
     return parametersPromise.then((parameters) => enrichSecurityAnalysisParameters(parameters));
 }
 

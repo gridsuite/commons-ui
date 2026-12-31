@@ -6,7 +6,7 @@
  */
 
 import type { UUID } from 'node:crypto';
-import { backendFetch, backendFetchJson, backendFetchText, safeEncodeURIComponent } from './utils';
+import { backendFetch, backendFetchJson, safeEncodeURIComponent } from './utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
 import { ComposedModificationMetadata, NetworkModificationMetadata } from '../utils';
 
@@ -28,12 +28,6 @@ export interface ModificationMoveInfos {
     modificationUuid: UUID;
     targetCompositeUuid?: UUID | null;
     insertBeforeUuid?: UUID | null;
-}
-
-export function fetchNetworkModification(modificationUuid: UUID) {
-    const modificationFetchUrl = `${PREFIX_STUDY_SERVER_QUERIES}/v1/network-modifications/${safeEncodeURIComponent(modificationUuid)}`;
-    console.debug(modificationFetchUrl);
-    return backendFetch(modificationFetchUrl);
 }
 
 export function unshareNetworkModification(
@@ -71,35 +65,6 @@ export function fetchBusBarSectionsForNewCoupler(
         `?${urlSearchParams.toString()}`;
     console.debug(url);
     return backendFetchJson(url);
-}
-
-export function updateModification({ modificationUuid, body }: { modificationUuid: UUID; body: string }) {
-    const url = `${PREFIX_STUDY_SERVER_QUERIES}/v1/network-modifications/${safeEncodeURIComponent(modificationUuid)}`;
-
-    console.info('Updating modification', { url });
-
-    return backendFetchText(url, {
-        method: 'PUT',
-        headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-        },
-        body,
-    });
-}
-
-/**
- * Activate or deactivate network modifications, directly on the network-modification-server.
- */
-export function updateNetworkModificationsActivation(modificationUuids: UUID[], active: boolean) {
-    const urlSearchParams = new URLSearchParams({ active: String(active) });
-    const url = `${PREFIX_STUDY_SERVER_QUERIES}/v1/network-modifications/activation?${urlSearchParams.toString()}`;
-    console.debug(url);
-    return backendFetch(url, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(modificationUuids),
-    });
 }
 
 /** Moves modifications into nodeUuid, all coming from originNodeUuid (defaults to nodeUuid) */

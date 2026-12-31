@@ -124,6 +124,13 @@ export function updateParameter(
     });
 }
 
+export function fetchParameter<T = unknown>(parameterUuid: UUID | string, parameterType: ElementType): Promise<T> {
+    const urlSearchParams = new URLSearchParams();
+    urlSearchParams.append('type', parameterType);
+    const url = `${PREFIX_EXPLORE_SERVER_QUERIES}/v1/explore/parameters/${safeEncodeURIComponent(parameterUuid)}?${urlSearchParams.toString()}`;
+    return backendFetchJson(url) as Promise<T>;
+}
+
 export function elementAlreadyExists(
     elementUuid: UUID | null | undefined,
     directoryUuid: UUID | null | undefined,
