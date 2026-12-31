@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useMemo } from 'react';
-import { FieldValues, Resolver, useForm } from 'react-hook-form';
+import { FieldValues, Resolver, useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { UUID } from 'node:crypto';
 import * as yup from 'yup';
@@ -14,6 +14,7 @@ import { saveExpertFilter, saveExplicitNamingFilter } from './utils/filterApi';
 import { useSnackMessage } from '../../../hooks/useSnackMessage';
 import { CustomMuiDialog } from '../../ui/dialogs/customMuiDialog/CustomMuiDialog';
 import {
+    getDuplicatedEquipmentIds,
     explicitNamingFilterSchema,
     getExplicitNamingFilterEmptyFormData,
 } from './explicitNaming/ExplicitNamingFilterForm';
@@ -81,6 +82,13 @@ export function FilterCreationDialog({
     const {
         formState: { errors },
     } = formMethods;
+    const equipmentRows = useWatch({ control: formMethods.control, name: FILTER_EQUIPMENTS_ATTRIBUTES });
+    const hasDuplicateEquipment =
+        filterType?.id === FilterType.EXPLICIT_NAMING.id && getDuplicatedEquipmentIds(equipmentRows).size > 0;
+    const hasFormErrors =
+        filterType?.id === FilterType.EXPLICIT_NAMING.id
+            ? Object.keys(errors).length > 0
+            : isDisabledValidationButton(errors);
 
     const onSubmit = useCallback(
         (filterForm: FieldValues) => {
@@ -137,7 +145,7 @@ export function FilterCreationDialog({
                 isDeveloperMode,
             }}
             titleId={titleId}
-            disabledSave={isDisabledValidationButton(errors)}
+            disabledSave={hasDuplicateEquipment || hasFormErrors}
             unscrollableFullHeight
         >
             <FilterForm
