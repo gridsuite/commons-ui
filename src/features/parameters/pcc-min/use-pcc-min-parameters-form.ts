@@ -93,10 +93,7 @@ export const UsePccMinParametersForm = ({
             if (studyUuid) {
                 updatePccMinParameters(studyUuid, fromPccMinParametersFormToParamValuesEnriched(formData)).catch(
                     (error) => {
-                        snackError({
-                            messageTxt: error.message,
-                            headerId: 'updatePccMinParametersError',
-                        });
+                        snackWithFallback(snackError, error, { headerId: 'updatePccMinParametersError' });
                     }
                 );
             }
@@ -135,10 +132,7 @@ export const UsePccMinParametersForm = ({
                     });
                 })
                 .catch((error: Error) => {
-                    snackError({
-                        messageTxt: error.message,
-                        headerId: 'paramsRetrievingError',
-                    });
+                    snackWithFallback(snackError, error, { headerId: 'paramsRetrievingError' });
                 })
                 .finally(() => {
                     clearTimeout(timer);
