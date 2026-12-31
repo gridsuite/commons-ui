@@ -8,7 +8,7 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import PropTypes from 'prop-types';
 import { useCallback, useEffect, useState } from 'react';
-import { SubmitHandler, useForm, UseFormReturn } from 'react-hook-form';
+import { SubmitHandler, useForm, UseFormReturn, useWatch } from 'react-hook-form';
 import { v4 as uuid4 } from 'uuid';
 import * as yup from 'yup';
 import type { UUID } from 'node:crypto';
@@ -16,7 +16,7 @@ import { useSnackMessage } from '../../../../hooks/useSnackMessage';
 import { FieldConstants } from '../../../../utils/constants/fieldConstants';
 import { CustomMuiDialog } from '../../../ui/dialogs/customMuiDialog/CustomMuiDialog';
 import { saveExplicitNamingFilter } from '../utils/filterApi';
-import { explicitNamingFilterSchema } from './ExplicitNamingFilterForm';
+import { explicitNamingFilterSchema, getDuplicatedEquipmentIds } from './ExplicitNamingFilterForm';
 
 import { FetchStatus } from '../../../../utils/constants/fetchStatus';
 import { FilterForm } from '../FilterForm';
@@ -26,7 +26,7 @@ import { FilterEditionProps } from '../filter.type';
 import { HeaderFilterSchema } from '../HeaderFilterForm';
 import { FILTER_EQUIPMENTS_ATTRIBUTES } from './ExplicitNamingFilterConstants';
 import { snackWithFallback } from '../../../../utils/error';
-import { isDisabledValidationButton, isOnlyNameOrDescriptionModified } from '../../../../utils/form-utils';
+import { isOnlyNameOrDescriptionModified } from '../../../../utils/form-utils';
 import { updateElement } from '../../../../services/explore';
 import { ElementType } from '../../../../utils';
 
@@ -66,6 +66,8 @@ export function ExplicitNamingFilterEditionDialog({
         reset,
         formState: { errors },
     } = formMethods;
+    const equipmentRows = useWatch({ control: formMethods.control, name: FILTER_EQUIPMENTS_ATTRIBUTES });
+    const hasDuplicateEquipment = getDuplicatedEquipmentIds(equipmentRows).size > 0;
 
     // Fetch the filter data from back-end if necessary and fill the form with it
     useEffect(() => {
@@ -142,7 +144,7 @@ export function ExplicitNamingFilterEditionDialog({
                 isDeveloperMode,
             }}
             titleId={titleId}
-            disabledSave={isDisabledValidationButton(errors)}
+            disabledSave={hasDuplicateEquipment || Object.keys(errors).length > 0}
             isDataFetching={dataFetchStatus === FetchStatus.FETCHING}
             unscrollableFullHeight
         >

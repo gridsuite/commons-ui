@@ -31,7 +31,7 @@ import { FILTER_EQUIPMENTS_ATTRIBUTES } from './ExplicitNamingFilterConstants';
 import { getLanguageFromLocale, snackWithFallback } from '../../../../utils';
 import { CsvDownloadButton, CsvPicker, useCustomFormContext } from '../../../ui';
 
-function getDuplicatedEquipmentIds(rows: { [FieldConstants.EQUIPMENT_ID]?: string | null }[] = []) {
+export function getDuplicatedEquipmentIds(rows: { [FieldConstants.EQUIPMENT_ID]?: string | null }[] = []) {
     const seen = new Set<string>();
     const duplicates = new Set<string>();
     rows.forEach((row) => {
@@ -117,7 +117,7 @@ export function ExplicitNamingFilterForm({
     const { snackError } = useSnackMessage();
 
     const { getValues, setValue, isDeveloperMode } = useCustomFormContext();
-    const { isSubmitted, submitCount } = useFormState();
+    const { submitCount } = useFormState();
 
     const watchEquipmentType = useWatch({
         name: FieldConstants.EQUIPMENT_TYPE,
@@ -250,9 +250,9 @@ export function ExplicitNamingFilterForm({
     const rowClassRules = useMemo<RowClassRules<FilterTableRow>>(
         () => ({
             'duplicate-equipment-row': ({ data }) =>
-                isSubmitted && !!data && duplicatedEquipmentIds.has(data[FieldConstants.EQUIPMENT_ID]),
+                !!data && duplicatedEquipmentIds.has(data[FieldConstants.EQUIPMENT_ID]),
         }),
-        [isSubmitted, duplicatedEquipmentIds]
+        [duplicatedEquipmentIds]
     );
 
     useEffect(() => {
