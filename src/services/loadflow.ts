@@ -7,6 +7,9 @@
 import type { UUID } from 'node:crypto';
 import { backendFetch, backendFetchJson } from './utils';
 import { PREFIX_STUDY_SERVER_QUERIES } from './study';
+import { fetchParameter } from './explore';
+import type { LoadFlowParametersInfos } from '../utils/types/loadflow.type';
+import { ElementType } from '../utils';
 
 export function getLoadFlowUrl() {
     return `${PREFIX_STUDY_SERVER_QUERIES}/v1/loadflow/`;
@@ -33,11 +36,9 @@ export function getLoadFlowDefaultLimitScalings() {
     return backendFetchJson(getLoadFlowDefaultLimitScalingsUrl);
 }
 
-export function fetchLoadFlowParameters(parameterUuid: string) {
+export function fetchLoadFlowParameters(parameterUuid: string): Promise<LoadFlowParametersInfos> {
     console.info('fetch load flow parameters');
-    const url = `${getLoadFlowUrl()}parameters/${encodeURIComponent(parameterUuid)}`;
-    console.debug(url);
-    return backendFetchJson(url);
+    return fetchParameter<LoadFlowParametersInfos>(parameterUuid, ElementType.LOADFLOW_PARAMETERS);
 }
 
 export function setLoadFlowParameters(parameterUuid: UUID, newParams: any) {
