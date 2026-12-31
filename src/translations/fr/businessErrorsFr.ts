@@ -59,6 +59,7 @@ export const businessErrorsFr = {
     'useradmin.profileAlreadyExists': 'Le profil utilisateur existe déjà.',
     'useradmin.groupNotFound': "Le groupe de l'utilisateur est introuvable.",
     'useradmin.groupAlreadyExists': "Le groupe d'utilisateurs existe déjà.",
+    'useradmin.groupStillReferenced': "Le groupe d'utilisateurs est encore référencé par des utilisateurs.",
     'useradmin.announcementInvalidPeriod': "La période de l'annonce est invalide.",
     'useradmin.announcementOverlap': "La période de l'annonce chevauche une autre annonce existante.",
     'filter.filterCycleDetected': 'Cycle de filtre détecté: {filters}',
