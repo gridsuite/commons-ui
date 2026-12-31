@@ -5,12 +5,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Box, Divider, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { Divider, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { Info } from '@mui/icons-material';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode } from 'react';
 import { SideBarDialogType, useAppSideBarDialogs } from './dialogs/AppSideBarDialogProvider';
-import { Environment, fetchEnv } from '../../services';
-import { EnvironmentChip } from './EnvironmentChip';
+import { GridLogo } from '../topBar/GridLogo';
 
 interface AppSideBarHeaderProps {
     isMinimized: boolean;
@@ -30,11 +29,6 @@ export function AppSideBarHeader({
     appVersion,
 }: Readonly<AppSideBarHeaderProps>) {
     const { setOpenDialog } = useAppSideBarDialogs();
-    const [environment, setEnvironment] = useState<Environment | ''>('');
-
-    useEffect(() => {
-        fetchEnv().then((env) => setEnvironment(env?.environment ?? ''));
-    }, []);
 
     return (
         <Stack
@@ -51,30 +45,7 @@ export function AppSideBarHeader({
                     justifyContent: isMinimized ? 'center' : 'flex-start',
                 }}
             >
-                <Box sx={{ position: 'relative', display: 'inline-block' }}>
-                    {appLogo}
-
-                    {isMinimized && <EnvironmentChip environment={environment} variant="minimized" />}
-                </Box>
-
-                {!isMinimized && (
-                    <Box sx={{ position: 'relative', display: 'inline-block' }}>
-                        <Typography
-                            sx={{
-                                fontSize: 18,
-                            }}
-                        >
-                            <Box component="span" style={{ fontWeight: 'bold' }}>
-                                Grid
-                            </Box>
-                            <Box component="span" sx={{ color: appNameColor }}>
-                                {appName}
-                            </Box>
-                        </Typography>
-
-                        <EnvironmentChip environment={environment} variant="expanded" />
-                    </Box>
-                )}
+                <GridLogo expanded={!isMinimized} appLogo={appLogo} appName={appName} appColor={appNameColor} />
             </Stack>
 
             <Stack

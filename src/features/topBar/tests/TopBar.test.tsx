@@ -10,7 +10,7 @@ import { IntlProvider } from 'react-intl';
 
 import { red } from '@mui/material/colors';
 import { createTheme, ThemeProvider } from '@mui/material';
-import { expect, it } from '@jest/globals';
+import { expect, it, jest } from '@jest/globals';
 import { User } from 'oidc-client-ts';
 import { TopBar } from '../TopBar';
 import { Metadata } from '../../../index';
@@ -44,7 +44,13 @@ const theme = createTheme({
     },
 });
 
-it('renders', () => {
+it('renders', async () => {
+    window.matchMedia = jest.fn().mockReturnValue({
+        matches: true,
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+    }) as unknown as typeof window.matchMedia;
+    global.fetch = jest.fn(() => Promise.resolve({ json: () => Promise.resolve({ environment: 'DEV' }) } as Response));
     const mockUser = new User({
         profile: {
             name: 'John Doe',
@@ -61,7 +67,7 @@ it('renders', () => {
         expires_at: 123343,
         session_state: null,
     });
-    const { container } = render(
+    const { container, findByText } = render(
         <ThemeProvider theme={theme}>
             <IntlProvider locale="en" messages={topBarEn}>
                 <TopBar
@@ -83,4 +89,5 @@ it('renders', () => {
         </ThemeProvider>
     );
     expect(container.textContent).toContain('GridDemotestchildJD');
+    expect(await findByText('DEV')).toBeTruthy();
 });

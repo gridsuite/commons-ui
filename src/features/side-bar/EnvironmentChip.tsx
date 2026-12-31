@@ -7,12 +7,15 @@
 
 import { Chip } from '@mui/material';
 import { Environment } from '../../services';
+import { mergeSx, type SxStyle } from '../../utils/styles';
 
 type EnvironmentChipVariant = 'minimized' | 'expanded';
 
 interface EnvironmentChipProps {
     environment: string;
     variant: EnvironmentChipVariant;
+    dense?: boolean;
+    style?: SxStyle;
 }
 
 const envColors: Record<Environment, string> = {
@@ -23,14 +26,25 @@ const envColors: Record<Environment, string> = {
     DCH: '#2E7D32',
 };
 
-const variantStyles: Record<EnvironmentChipVariant, { transform: string; height: string }> = {
+const variantStyles: Record<EnvironmentChipVariant, SxStyle> = {
     minimized: {
-        transform: 'translate(40%, -10%)',
-        height: '12px',
+        top: 0,
+        right: 0,
+        height: 10,
+        fontSize: 6,
+        '& .MuiChip-label': {
+            paddingX: '4.5px',
+        },
     },
+    // above the end of the title, whatever the logo format
     expanded: {
-        transform: 'translate(120%, -10%)',
-        height: '15px',
+        top: -5.5,
+        left: '100%',
+        height: 20,
+        fontSize: 11,
+        '& .MuiChip-label': {
+            paddingX: '8px',
+        },
     },
 };
 
@@ -38,7 +52,7 @@ function isEnvironment(value: string): value is Environment {
     return value in envColors;
 }
 
-export function EnvironmentChip({ environment, variant }: Readonly<EnvironmentChipProps>) {
+export function EnvironmentChip({ environment, variant, dense = false, style }: Readonly<EnvironmentChipProps>) {
     if (!isEnvironment(environment)) {
         return null;
     }
@@ -47,18 +61,20 @@ export function EnvironmentChip({ environment, variant }: Readonly<EnvironmentCh
         <Chip
             label={environment}
             size="small"
-            sx={{
-                position: 'absolute',
-                top: 0,
-                right: 5,
-                fontSize: '0.5rem',
-                backgroundColor: envColors[environment],
-                color: '#ffffff',
-                '& .MuiChip-label': {
-                    padding: '0 4px',
+            sx={mergeSx(
+                {
+                    position: 'absolute',
+                    fontWeight: 600,
+                    backgroundColor: envColors[environment],
+                    color: '#ffffff',
+                    ...(dense && { zoom: 32 / 38 }),
+                    '& .MuiChip-label': {
+                        paddingTop: '0.05em',
+                    },
                 },
-                ...variantStyles[variant],
-            }}
+                variantStyles[variant],
+                style
+            )}
         />
     );
 }
