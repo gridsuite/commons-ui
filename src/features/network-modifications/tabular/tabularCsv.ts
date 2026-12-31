@@ -12,7 +12,7 @@ import { v4 as uuid4 } from 'uuid';
 import { FieldConstants, type GsLang, transformIfFrenchNumber } from '../../../utils';
 import { TABULAR_BOOLEAN, TABULAR_NUMBER, TabularFieldConstants } from './tabular.constants';
 import type { TabularField } from './tabular.types';
-import { isFieldTypeOk, setFieldTypeError } from './tabular.utils';
+import { getFieldTypeErrorMessage, isFieldTypeOk } from './tabular.utils';
 
 export type CsvRow = Record<string, unknown>;
 
@@ -90,48 +90,48 @@ export function findFirstCsvError(rows: CsvRow[], options: FindCsvErrorOptions):
     return error;
 }
 
-const getFieldLabel = (intl: IntlShape, key: string, fieldDef: TabularField | undefined) =>
-    `${intl.formatMessage({ id: fieldDef?.name ?? fieldDef?.id ?? key })}${fieldDef?.index ? ` ${fieldDef.index}` : ''}`;
+const getFieldLabel = (intl: IntlShape, key: string, fieldDef: TabularField | undefined) => {
+    const labelId = fieldDef?.name ?? fieldDef?.id ?? key;
+    // Fall back to the raw column name when it has no translation
+    const label = intl.messages[labelId] === undefined ? labelId : intl.formatMessage({ id: labelId });
+    return `${label}${fieldDef?.index ? ` ${fieldDef.index}` : ''}`;
+};
+
+export function getCsvErrorMessage(error: CsvCellError, intl: IntlShape): string {
+    switch (error.kind) {
+        case 'required':
+            return intl.formatMessage(
+                { id: 'FieldRequired' },
+                { requiredFieldNameInError: getFieldLabel(intl, error.key, error.fieldDef) }
+            );
+        case 'requiredIf':
+            return intl.formatMessage(
+                { id: 'DependantFieldMissing' },
+                {
+                    requiredField: getFieldLabel(intl, error.key, error.fieldDef),
+                    dependantField: getFieldLabel(intl, error.fieldDef.requiredIf?.id ?? '', undefined),
+                }
+            );
+        case 'type':
+        default:
+            return getFieldTypeErrorMessage(
+                getFieldLabel(intl, error.key, error.fieldDef),
+                error.fieldDef?.type ?? '',
+                intl,
+                error.fieldDef?.options
+            );
+    }
+}
 
 export function applyCsvError(
     error: CsvCellError,
     setError: (name: string, error: { type: string; message?: string }) => void,
     intl: IntlShape
 ) {
-    switch (error.kind) {
-        case 'required':
-            setError(TabularFieldConstants.MODIFICATIONS_TABLE, {
-                type: 'custom',
-                message: intl.formatMessage(
-                    { id: 'FieldRequired' },
-                    { requiredFieldNameInError: getFieldLabel(intl, error.key, error.fieldDef) }
-                ),
-            });
-            break;
-        case 'requiredIf':
-            setError(TabularFieldConstants.MODIFICATIONS_TABLE, {
-                type: 'custom',
-                message: intl.formatMessage(
-                    { id: 'DependantFieldMissing' },
-                    {
-                        requiredField: getFieldLabel(intl, error.key, error.fieldDef),
-                        dependantField: getFieldLabel(intl, error.fieldDef.requiredIf?.id ?? '', undefined),
-                    }
-                ),
-            });
-            break;
-        case 'type':
-            setFieldTypeError(
-                getFieldLabel(intl, error.key, error.fieldDef),
-                error.fieldDef?.type ?? '',
-                TabularFieldConstants.MODIFICATIONS_TABLE,
-                setError,
-                intl,
-                error.fieldDef?.options
-            );
-            break;
-        // no default
-    }
+    setError(TabularFieldConstants.MODIFICATIONS_TABLE, {
+        type: 'custom',
+        message: getCsvErrorMessage(error, intl),
+    });
 }
 
 export const makeEmptyRow = (columnIds: string[]): CsvRow => ({

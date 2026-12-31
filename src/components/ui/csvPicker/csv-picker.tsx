@@ -5,9 +5,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { type ChangeEvent, useCallback, useRef, useState } from 'react';
+import { type ChangeEvent, type ReactNode, useCallback, useRef, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Button, Grid, Tooltip, Typography } from '@mui/material';
+import { Button, Grid, IconButton, type SxProps, type Theme, Tooltip, Typography } from '@mui/material';
 import Papa, { type ParseConfig, type ParseResult } from 'papaparse';
 import { getCsvDelimiter, hasNonEmptyRows } from '../../../utils';
 import { CsvPickerConfirmationDialog } from './csv-picker-confirmation-dialog';
@@ -28,6 +28,13 @@ type CsvPickerCallbacks<TData> =
 export type CsvPickerProps<TData = unknown> = {
     label: string;
     /**
+     * When provided, the picker is rendered as an icon button (with `label` as tooltip)
+     * instead of the file name and text button.
+     */
+    icon?: ReactNode;
+    /** Style applied to the icon button, only used with `icon`. */
+    iconButtonSx?: SxProps<Theme>;
+    /**
      * Columns that must be present in the imported file. The file is accepted as soon as it
      * contains every column listed here, in any order; any column that matches none of them is
      * ignored (not rejected). Pass an empty array to accept any header.
@@ -38,13 +45,15 @@ export type CsvPickerProps<TData = unknown> = {
     language: string;
     parseConfig?: Omit<Partial<ParseConfig<TData>>, 'complete' | 'step' | 'chunk'>;
     selectedFile?: File;
-    onFileChange: (file: File | undefined) => void;
+    onFileChange?: (file: File | undefined) => void;
     onFileError: (error: string | undefined) => void;
     getTableData?: () => unknown[];
 } & CsvPickerCallbacks<TData>;
 
 export function CsvPicker<TData = unknown>({
     label,
+    icon,
+    iconButtonSx,
     requiredColumns,
     maxLineNumber,
     disabled = false,
@@ -92,11 +101,11 @@ export function CsvPicker<TData = unknown>({
                         setPendingImport({ results, file: acceptedFile });
                     } else {
                         onReplace(results, acceptedFile);
-                        onFileChange(acceptedFile);
+                        onFileChange?.(acceptedFile);
                     }
                 } else {
                     onComplete?.(results, acceptedFile);
-                    onFileChange(acceptedFile);
+                    onFileChange?.(acceptedFile);
                 }
             }
         },
@@ -125,50 +134,67 @@ export function CsvPicker<TData = unknown>({
         [language, parseConfig, handleUploadAccepted]
     );
 
+    const fileInput = (
+        <input
+            ref={fileInputRef}
+            type="file"
+            accept=".csv,text/csv"
+            hidden
+            disabled={disabled}
+            onChange={handleFileSelected}
+        />
+    );
+
     return (
         <>
-            <Grid
-                container
-                spacing={1}
-                wrap="nowrap"
-                sx={{
-                    alignItems: 'center',
-                    justifyContent: 'right',
-                }}
-            >
-                <Grid>
-                    <Tooltip title={selectedFile?.name}>
-                        <Typography sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
-                        </Typography>
+            {icon ? (
+                !isReadOnly && (
+                    <Tooltip title={<FormattedMessage id={label} />}>
+                        <span>
+                            <IconButton component="label" sx={iconButtonSx} disabled={disabled}>
+                                {icon}
+                                {fileInput}
+                            </IconButton>
+                        </span>
                     </Tooltip>
-                </Grid>
-                {!isReadOnly && (
-                    <Grid size="auto">
-                        <Button component="label" variant={selectedFile ? 'contained' : 'text'} disabled={disabled}>
-                            <FormattedMessage id={label} />
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept=".csv,text/csv"
-                                hidden
-                                disabled={disabled}
-                                onChange={handleFileSelected}
-                            />
-                        </Button>
+                )
+            ) : (
+                <Grid
+                    container
+                    spacing={1}
+                    wrap="nowrap"
+                    sx={{
+                        alignItems: 'center',
+                        justifyContent: 'right',
+                    }}
+                >
+                    <Grid>
+                        <Tooltip title={selectedFile?.name}>
+                            <Typography sx={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                {selectedFile ? selectedFile.name : <FormattedMessage id="uploadMessage" />}
+                            </Typography>
+                        </Tooltip>
                     </Grid>
-                )}
-            </Grid>
+                    {!isReadOnly && (
+                        <Grid size="auto">
+                            <Button component="label" variant={selectedFile ? 'contained' : 'text'} disabled={disabled}>
+                                <FormattedMessage id={label} />
+                                {fileInput}
+                            </Button>
+                        </Grid>
+                    )}
+                </Grid>
+            )}
             {!isReadOnly && onAppend && onReplace && (
                 <CsvPickerConfirmationDialog
                     pendingImport={pendingImport}
                     onReplace={(r, f) => {
                         onReplace(r, f);
-                        onFileChange(f);
+                        onFileChange?.(f);
                     }}
                     onAppend={(r, f) => {
                         onAppend(r, f);
-                        onFileChange(f);
+                        onFileChange?.(f);
                     }}
                     onClose={() => setPendingImport(null)}
                 />

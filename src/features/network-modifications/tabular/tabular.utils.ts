@@ -156,6 +156,28 @@ export const convertReactiveCapabilityCurvePointsFromFrontToBack = (modification
 };
 /* eslint-enable no-param-reassign */
 
+export const getFieldTypeErrorMessage = (
+    fieldTypeInError: string,
+    expectedTypeForFieldInError: string,
+    intl: IntlShape,
+    expectedValues?: string[]
+): string =>
+    expectedTypeForFieldInError === TABULAR_ENUM
+        ? intl.formatMessage(
+              { id: 'WrongEnumValue' },
+              {
+                  field: fieldTypeInError,
+                  expectedValues: expectedValues?.join(', ') ?? '',
+              }
+          )
+        : intl.formatMessage(
+              { id: 'WrongFieldType' },
+              {
+                  field: fieldTypeInError,
+                  type: intl.formatMessage({ id: `fieldType.${expectedTypeForFieldInError}` }),
+              }
+          );
+
 export const setFieldTypeError = (
     fieldTypeInError: string,
     expectedTypeForFieldInError: string,
@@ -164,29 +186,10 @@ export const setFieldTypeError = (
     intl: IntlShape,
     expectedValues?: string[]
 ) => {
-    if (expectedTypeForFieldInError === TABULAR_ENUM) {
-        setError(tableName, {
-            type: 'custom',
-            message: intl.formatMessage(
-                { id: 'WrongEnumValue' },
-                {
-                    field: fieldTypeInError,
-                    expectedValues: expectedValues?.join(', ') ?? '',
-                }
-            ),
-        });
-    } else {
-        setError(tableName, {
-            type: 'custom',
-            message: intl.formatMessage(
-                { id: 'WrongFieldType' },
-                {
-                    field: fieldTypeInError,
-                    type: intl.formatMessage({ id: `fieldType.${expectedTypeForFieldInError}` }),
-                }
-            ),
-        });
-    }
+    setError(tableName, {
+        type: 'custom',
+        message: getFieldTypeErrorMessage(fieldTypeInError, expectedTypeForFieldInError, intl, expectedValues),
+    });
 };
 
 export const isFieldTypeOk = (value: any, fieldDefinition: { type?: string; options?: any[] } | undefined): boolean => {
