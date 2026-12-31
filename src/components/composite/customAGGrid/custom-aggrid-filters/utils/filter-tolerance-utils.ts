@@ -10,6 +10,9 @@ import {
     FilterConfig,
     FilterDataTypes,
     FilterNumberComparators,
+    FilterRange,
+    isFilterRange,
+    isIncompleteRange,
     UndisplayedFilterNumberComparators,
 } from '../../custom-aggrid-types';
 
@@ -34,6 +37,34 @@ export const computeTolerance = (value: unknown) => {
     return (1 / 10 ** decimalPrecision) * 0.5;
 };
 
+const rangeToConditions = (filter: FilterConfig, range: FilterRange, tolerance?: number): FilterConfig[] => {
+    if (isIncompleteRange(range)) {
+        return [];
+    }
+    const { min, max } = range;
+    // in case the user entered min > max, we swap them
+    const [lower, upper] = parseFloat(min) <= parseFloat(max) ? [min, max] : [max, min];
+    // it's either BETWEEN or NOT_IN
+    const isBetween = filter.type === FilterNumberComparators.BETWEEN;
+    // the direction for the min bound is always -1 and for the max bound 1
+    const toCondition = (bound: string, type: string, direction: 1 | -1): FilterConfig => {
+        const boundTolerance = tolerance ?? computeTolerance(bound);
+        return { ...filter, type, originalType: filter.type, value: parseFloat(bound) + direction * boundTolerance };
+    };
+    return [
+        toCondition(
+            lower,
+            isBetween ? FilterNumberComparators.GREATER_THAN_OR_EQUAL : UndisplayedFilterNumberComparators.LESS_THAN,
+            -1
+        ),
+        toCondition(
+            upper,
+            isBetween ? FilterNumberComparators.LESS_THAN_OR_EQUAL : UndisplayedFilterNumberComparators.GREATER_THAN,
+            1
+        ),
+    ];
+};
+
 export const addToleranceToFilter = (
     filters: FilterConfig[],
     tolerance: number | undefined = undefined
@@ -44,6 +75,9 @@ export const addToleranceToFilter = (
     }
     return filters
         .map((filter): FilterConfig | FilterConfig[] => {
+            if (filter.dataType === FilterDataTypes.NUMBER && isFilterRange(filter.value)) {
+                return rangeToConditions(filter, filter.value, tolerance);
+            }
             // Attempt to convert filter value to a number if it's a string, otherwise keep it as is
             const valueAsNumber = typeof filter.value === 'string' ? parseFloat(filter.value) : filter.value;
             // If the value is successfully converted to a number, apply tolerance adjustments

@@ -6,12 +6,20 @@
  */
 import { IconButton, Stack } from '@mui/material';
 import { Close as CloseIcon } from '@mui/icons-material';
+import { useIntl } from 'react-intl';
 import { CustomAggridComparatorSelector } from './custom-aggrid-comparator-selector';
 import { CustomAggridTextFilter } from './custom-aggrid-text-filter';
-import { CustomAggridFilterParams, FilterTextComparators } from '../custom-aggrid-types';
+import {
+    CustomAggridFilterParams,
+    FilterTextComparators,
+    isFilterRange,
+    isRangeComparator,
+} from '../custom-aggrid-types';
 import { useCustomAggridComparatorFilter } from './hooks';
+import { countDecimalPlacesFromString } from '../../../../utils/rounding';
 
 export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggridFilterParams) {
+    const intl = useIntl();
     const {
         selectedFilterData,
         selectedFilterComparator,
@@ -20,6 +28,7 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
         handleFilterComparatorChange,
         handleFilterTextChange,
         handleClearFilter,
+        handleRangeChange,
     } = useCustomAggridComparatorFilter(colId, filterParams);
 
     const {
@@ -29,6 +38,8 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
     const isComparatorWithoutValue =
         selectedFilterComparator === FilterTextComparators.IS_EMPTY ||
         selectedFilterComparator === FilterTextComparators.IS_NOT_EMPTY;
+
+    const isRange = isRangeComparator(selectedFilterComparator);
 
     return (
         <Stack
@@ -52,7 +63,31 @@ export function CustomAggridComparatorFilter({ colId, filterParams }: CustomAggr
                     </IconButton>
                 )}
             </div>
-            {!isComparatorWithoutValue && (
+
+            {isRange && (
+                <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 0.5, width: '250px' }}>
+                    {(['min', 'max'] as const).map((bound) => {
+                        const value = isFilterRange(selectedFilterData) ? selectedFilterData[bound] : '';
+                        return (
+                            <CustomAggridTextFilter
+                                key={bound}
+                                value={value}
+                                onChange={handleRangeChange(bound)}
+                                isNumberInput
+                                decimalAfterDot={countDecimalPlacesFromString(value)}
+                                placeholder={intl.formatMessage({ id: `filter.${bound}` })}
+                                sx={{ minWidth: 0, maxWidth: '100%' }}
+                            />
+                        );
+                    })}
+                    {selectedFilterData !== undefined && (
+                        <IconButton size="small" onClick={handleClearFilter} aria-label="clear filter">
+                            <CloseIcon />
+                        </IconButton>
+                    )}
+                </Stack>
+            )}
+            {!isComparatorWithoutValue && !isRange && (
                 <CustomAggridTextFilter
                     value={selectedFilterData}
                     onChange={handleFilterTextChange}

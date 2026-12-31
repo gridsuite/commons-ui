@@ -16,8 +16,13 @@ export const customAggridFilterFr = {
     'filter.greaterThan': 'Supérieur',
     'filter.blank': 'Est vide',
     'filter.notBlank': "N'est pas vide",
+    'filter.between': 'Entre',
+    'filter.notIn': 'En dehors',
+    'filter.notContains': 'Ne contient pas',
     'filter.filterOoo': 'Filtrer...',
     'filter.rounded': 'Précision du filtrage à',
     'filter.roundedToOne': "Précision du filtrage à l'unité.",
     'filter.warnRounding': 'À partir de 13 décimales après la virgule, les filtres deviennent imprécis.',
+    'filter.min': 'Min',
+    'filter.max': 'Max',
 };

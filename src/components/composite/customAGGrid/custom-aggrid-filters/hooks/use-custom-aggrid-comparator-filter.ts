@@ -7,7 +7,13 @@
 import { ChangeEvent, useMemo } from 'react';
 import { SelectChangeEvent } from '@mui/material';
 import { useSnackMessage } from '../../../../../hooks';
-import { FilterDataTypes, FilterParams, FilterTextComparators } from '../../custom-aggrid-types';
+import {
+    FilterDataTypes,
+    FilterParams,
+    FilterRange,
+    FilterTextComparators,
+    isFilterRange,
+} from '../../custom-aggrid-types';
 import { countDecimalPlacesFromString } from '../../../../../utils/rounding';
 import { computeTolerance } from '../utils/filter-tolerance-utils';
 import { useCustomAggridColumnFilter } from './use-custom-aggrid-column-filter';
@@ -49,6 +55,12 @@ export const useCustomAggridComparatorFilter = (colId: string, filterParams: Fil
         });
     };
 
+    const handleRangeChange = (bound: keyof FilterRange) => (event: ChangeEvent<HTMLInputElement>) => {
+        const range = isFilterRange(selectedFilterData) ? selectedFilterData : { min: '', max: '' };
+        const next = { ...range, [bound]: event.target.value };
+        handleChangeFilterValue({ value: next.min || next.max ? next : undefined });
+    };
+
     const decimalAfterDot = useMemo(() => {
         if (isNumberInput) {
             const countDecimalAfterDot: number = countDecimalPlacesFromString(String(selectedFilterData));
@@ -70,5 +82,6 @@ export const useCustomAggridComparatorFilter = (colId: string, filterParams: Fil
         handleFilterComparatorChange,
         handleFilterTextChange,
         handleClearFilter,
+        handleRangeChange,
     };
 };

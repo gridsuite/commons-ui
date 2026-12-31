@@ -8,7 +8,7 @@ import React, { MouseEventHandler } from 'react';
 import { Badge, Grid, IconButton } from '@mui/material';
 import { FilterAlt } from '@mui/icons-material';
 import { isNonEmptyStringOrArray, MuiStyles } from '../../../../utils';
-import { FilterTextComparators } from '../custom-aggrid-types';
+import { FilterTextComparators, isFilterRange, isIncompleteRange } from '../custom-aggrid-types';
 
 const styles = {
     iconSize: { fontSize: '1rem' },
@@ -27,12 +27,14 @@ export function CustomFilterIcon({
     selectedFilterComparator,
 }: CustomFilterIconProps) {
     // a filter is active if it has data or if it's using IS_EMPTY or IS_NOT_EMPTY comparators
+    // it needs both values if it's a range comparator such as BETWEEN and NOT_IN
     const isFilterActive =
         selectedFilterData !== undefined &&
         selectedFilterData !== null &&
         (isNonEmptyStringOrArray(selectedFilterData) ||
             selectedFilterComparator === FilterTextComparators.IS_EMPTY ||
-            selectedFilterComparator === FilterTextComparators.IS_NOT_EMPTY);
+            selectedFilterComparator === FilterTextComparators.IS_NOT_EMPTY ||
+            (isFilterRange(selectedFilterData) && !isIncompleteRange(selectedFilterData)));
 
     return (
         <Grid sx={styles.gridRoot}>

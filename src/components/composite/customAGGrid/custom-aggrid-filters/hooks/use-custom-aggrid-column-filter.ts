@@ -12,6 +12,9 @@ import {
     FilterDataTypes,
     FilterParams,
     FilterTextComparators,
+    isFilterRange,
+    isIncompleteRange,
+    isRangeComparator,
 } from '../../custom-aggrid-types';
 import { useCustomAggridFilterContext } from '../../context/custom-aggrid-context';
 import { computeTolerance } from '../utils/filter-tolerance-utils';
@@ -47,6 +50,14 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
     const { getFilters, updateFilter: contextUpdateFilter } = useCustomAggridFilterContext();
     const filters = getFilters({ type, tab });
 
+    // A ref because the debounced function below keeps the `filters` of the first render.
+    // Also updated on send, as the saved filters may only be refreshed later by the server.
+    const hasSavedFilterRef = useRef(false);
+    const hasSavedFilter = filters?.some((filter) => filter.column === colId);
+    useEffect(() => {
+        hasSavedFilterRef.current = hasSavedFilter;
+    }, [hasSavedFilter]);
+
     const updateFilter = useCallback(
         (data: FilterData): void => {
             const newFilter: FilterConfig = {
@@ -55,7 +66,8 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
                 tolerance:
                     data.dataType === FilterDataTypes.NUMBER &&
                     data.type !== FilterTextComparators.IS_EMPTY &&
-                    data.type !== FilterTextComparators.IS_NOT_EMPTY
+                    data.type !== FilterTextComparators.IS_NOT_EMPTY &&
+                    !isFilterRange(data.value) // each bound of a range gets its own tolerance
                         ? computeTolerance(data.value)
                         : undefined,
                 type: data.type,
@@ -65,13 +77,17 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
             let updatedFilters: FilterConfig[];
             const filterWithoutValue =
                 data.type === FilterTextComparators.IS_EMPTY || data.type === FilterTextComparators.IS_NOT_EMPTY;
-            if (!data.value && !filterWithoutValue) {
+            if ((!data.value || isIncompleteRange(data.value)) && !filterWithoutValue) {
+                if (!hasSavedFilterRef.current) {
+                    return; // nothing to remove
+                }
                 updatedFilters = removeElementFromArrayWithFieldValue(filters, colId);
             } else {
                 updatedFilters = changeValueFromArrayWithFieldValue(filters, colId, newFilter);
             }
 
             const colFilter = updatedFilters.find((f) => f.column === colId);
+            hasSavedFilterRef.current = !!colFilter;
             contextUpdateFilter(colId, filterParams, updatedFilters, colFilter);
         },
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -117,13 +133,15 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
                 // IS_EMPTY || IS_NOT_EMPTY
                 setSelectedFilterData(true);
                 debouncedUpdateFilter({ value: true, type: newType, dataType, tolerance });
-            } else if (selectedFilterData === true) {
-                // reset filter
-                setSelectedFilterData(undefined);
-                debouncedUpdateFilter({ value: undefined, type: newType, dataType, tolerance });
             } else if (selectedFilterData) {
-                // filter with value
-                debouncedUpdateFilter({ value: selectedFilterData, type: newType, dataType, tolerance });
+                if (selectedFilterData === true || isRangeComparator(newType) !== isFilterRange(selectedFilterData)) {
+                    // reset filter
+                    setSelectedFilterData(undefined);
+                    debouncedUpdateFilter({ value: undefined, type: newType, dataType, tolerance });
+                } else {
+                    // filter with value
+                    debouncedUpdateFilter({ value: selectedFilterData, type: newType, dataType, tolerance });
+                }
             }
         },
         [dataType, selectedFilterData, tolerance, debouncedUpdateFilter]
@@ -147,7 +165,8 @@ export const useCustomAggridColumnFilter = (colId: string, filterParams: FilterP
             setSelectedFilterData(filterObject.value);
             setSelectedFilterComparator(filterObject.type ?? '');
         } else {
-            setSelectedFilterData(undefined);
+            // an incomplete range is never saved, so it must not be erased while the user is filling it
+            setSelectedFilterData((data: unknown) => (isIncompleteRange(data) ? data : undefined));
         }
     }, [filters, colId]);
 
